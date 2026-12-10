@@ -1,0 +1,15 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+build/
+# Blender and tools
+tools/blender/out/
+tools/blender/previews/
+tools/paths.local.json
+*.blend1
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

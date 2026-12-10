@@ -1,0 +1,24 @@
+{
+  "_readme": "Single source of truth for every setting name borrowed from another franchise (see CLAUDE.md section 10). Game code, UI, dialogue and Blender signage scripts read names from here by key and never hardcode them. To rename the whole game for a public release, set 'active' to 'original' and rebuild.",
+  "active": "borrowed",
+  "sets": {
+    "borrowed": {
+      "corp": "Biotechnica",
+      "city": "Night City",
+      "clinic": "Ripperdoc",
+      "hack": "Quickhack",
+      "hack_plural": "Quickhacks",
+      "hack_vendor": "Quickhack Vendor",
+      "av": "Zetatech AV"
+    },
+    "original": {
+      "corp": "Ashgrove Biotech",
+      "city": "Kestrel Arcology",
+      "clinic": "Chrome Clinic",
+      "hack": "Subroutine",
+      "hack_plural": "Subroutines",
+      "hack_vendor": "Subroutine Broker",
+      "av": "Corvid"
+    }
+  }
+}
