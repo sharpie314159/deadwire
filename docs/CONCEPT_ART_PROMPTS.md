@@ -537,7 +537,7 @@ How concept art turns into Blender-built, Godot-ready assets. Everything marked 
 
 ## 16. Standard proportions and real-world dimensions
 
-Scale rule **(from docs)**: 1 Blender unit = 1 metre, characters about 1.8 m tall, Godot is Y-up and models face −Z.
+Scale rule **(from docs)**: 1 Blender unit = 1 metre, characters about 1.8 m tall, Godot is Y-up and models face −Z (forward). In Blender, models face +Y, which exports to −Z.
 
 | Subject | Height / size | Notes |
 |---|---|---|
@@ -710,6 +710,6 @@ Pose sheet for a giant low-poly boss on a dark grey background, three exaggerate
 - [ ] Built by a `tools/blender/build_<asset>.py` script
 - [ ] Within the poly budget in §15 (the export validates it)
 - [ ] Palette swatches only, shared material
-- [ ] Correct scale, origin and forward axis (faces −Y in Blender)
+- [ ] Correct scale, origin and forward axis (faces +Y in Blender, which exports to −Z in Godot)
 - [ ] LODs if required, animation names as in §21
 - [ ] Preview PNG rendered and checked against the orthographic sheet

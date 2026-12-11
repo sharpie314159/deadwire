@@ -117,7 +117,7 @@ Grounded firearm archetypes in a retro-futuristic cyberpunk skin (chunky 1980s s
 | **Grinder** | LMG | Cache only | Big mag, slow reload |
 | **Hammerfall** | Revolver | Cache only | Big damage, slow |
 | **Flux Launcher** | Explosive | Cache only | Splash; self-damage |
-| **Static Lance** | Wonder weapon | Cache (rare) / secret quest | Chain-lightning arc built from salvaged substation parts; signature map weapon |
+| **Static Lance** | Wonder weapon | **Side quest** (build it from salvaged substation parts, §18); not in the Supply Cache | Chain-lightning arc; signature map weapon |
 
 Weapon stats are `WeaponData` resources: damage, head/limb multipliers, fire mode, ROF, mag size, reserve, reload time, spread, range falloff, penetration, upgrade variant.
 
@@ -261,7 +261,7 @@ A multi-level neon night market, hub-and-spoke, about 6 zones, each a set of bar
 
 Map hazards use the elemental system: puddles (water), fuse boxes (electric), steam vents (fire plus water), gas lines (fire), cooling fans (air).
 
-**Main Easter egg (outline):** collect three data shards, re-aim the uplink dish, broadcast a counter-signal → unlocks the Static Lance and an ending. Full Easter egg design in §18.
+**Main Easter egg (outline):** collect three data shards, re-aim the uplink dish, broadcast a counter-signal → unlocks the Ghost Choir finale, an ending and a unique camo. (The Static Lance is a separate side-quest reward, §18.) Full Easter egg design in §18.
 
 ## 12. Interactables
 

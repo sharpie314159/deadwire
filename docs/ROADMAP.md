@@ -12,16 +12,29 @@ The order puts the shared foundations (modes, modifiers, movement, profile) in e
 ## M0 — Foundations (setup)
 Goal: an empty but correctly structured project that boots, tests and exports assets.
 
-- [ ] Confirm Godot **4.7.2** and Blender **5.2.3** run on the dev machine (`godot --version`, `blender --version`); record the toolchain paths in `tools/paths.local.json` (git-ignored); the dev machine is Windows 11 / 7800X3D / RTX 4080 Super / 32 GB
-- [ ] Verify the Blender 5.2.3 glTF exporter parameters and `bpy` calls used in `tools/blender/lib/`; update `docs/ART_PIPELINE.md` §3 with any differences
-- [ ] Create folder layout from CLAUDE.md §2; `.gitignore` (`.godot/`, `tools/blender/out/`)
-- [ ] Project settings: typed-GDScript warnings as errors, collision layer names, input map actions with **keyboard/mouse and gamepad bindings**, Forward+, 60 Hz physics tick
-- [ ] `data/localization/setting_names.json` + `Names` accessor with both name sets; GUT lint test that fails on borrowed terms outside the allowed files (`CLAUDE.md` §10)
-- [ ] Install GUT (decided) and record its version; one passing sample test; headless test command works
-- [ ] Autoloads: `Events`, `Settings`, `SceneLoader`, `NetSession` (offline, `is_authority() == true`), `ProgressionService` (stub: empty profile, versioned save/load + test), `EntitlementService` (unlock-by-play only)
-- [ ] Blender headless works; `tools/blender/lib/` skeleton (`palette.py`, `mesh_utils.py`, `export.py`) with validation
-- [ ] Cyberpunk palette PNG (neon, dark environment, element and Wired rows) + `mat_palette.tres` and emissive variant; one test cube exported and imported with the shared material
-- [ ] Smoke-run script: boot → title screen → quit, zero errors; second smoke run skips the hub with `--mode=survival --map=...`
+M0 was first run against an older copy of these docs, so it is split in two. **M0a** is what Isaac reports as done from that first run (verify quickly, don't redo). **M0b** is the scope added since, which is still to do. M0 is complete only when both are checked.
+
+### M0a — first run (reported done; verify)
+- [x] Godot **4.7.2** and Blender **5.2.3** run on the dev machine
+- [x] Blender 5.2.3 glTF exporter and `bpy` calls verified; model facing confirmed as **+Y in Blender** (exports to −Z, Godot forward)
+- [x] Folder layout from CLAUDE.md §2; `.gitignore`
+- [x] Project settings: typed-GDScript warnings as errors, collision layer names, keyboard/mouse input actions, Forward+
+- [x] GUT installed; one passing sample test; headless test command works
+- [x] Autoloads: `Events`, `Settings`, `SceneLoader`, `NetSession` (offline, `is_authority() == true`)
+- [x] Blender headless works; `tools/blender/lib/` skeleton (`palette.py`, `mesh_utils.py`, `export.py`) with validation
+- [x] One test cube exported and imported
+- [x] Smoke run: boot → main menu → quit, zero errors
+
+### M0b — added scope (to do)
+- [ ] **Re-sync docs:** pull the latest `CLAUDE.md` and `docs/` from the repo. The current `CLAUDE.md` has §10 (borrowed names swap table) and the updated §1. If your copy has no §10, it is stale.
+- [ ] **Setting names:** `data/localization/setting_names.json` + `Names` accessor with both name sets, plus a GUT lint test that fails if a borrowed term appears outside the allowed files (`CLAUDE.md` §10)
+- [ ] **Gamepad bindings** for every input action (keyboard/mouse bindings already exist), and an **explicit 60 Hz physics tick** (`physics/common/physics_ticks_per_second = 60`) with a test or startup assertion that reads it
+- [ ] **`ProgressionService`** (stub: empty profile, versioned `schema_version`, atomic save/load + test) and **`EntitlementService`** (unlock-by-play only) as autoloads
+- [ ] **Neon palette:** cyberpunk palette PNG (neon, dark environment, element and Wired rows) + `mat_palette.tres` and the **emissive (glow) material variant**; re-export the test cube with the new palette and confirm the glow renders
+- [ ] **Title screen** reading "DEADWIRE" (title from `Names`/project name, not hardcoded in scenes), with Play (opens a placeholder until the hub stub in M1), Settings and Quit
+- [ ] **`tools/paths.local.json`** (git-ignored) recording the `godot` and `blender` executable paths, with scripts reading it
+- [ ] **Smoke runs:** (1) boot → title screen → quit, and (2) a second run that skips the hub with `--mode=survival --map=...` (loads a placeholder test map, then quits)
+- [ ] Update `docs/ROADMAP.md` boxes and record the pinned GUT version in `CLAUDE.md` §8
 
 ## M1 — Playable prototype ("one room, endless rounds")
 Goal: the core Survival loop is fun in grey-box. Shoot, earn, buy, survive, die, see your round.
@@ -88,7 +101,7 @@ Goal: the full first map with progression through zones.
 - [ ] Holster Frame and Spring Legs cyberware
 - [ ] `QuestData` / `QuestStepData` / `QuestDirector` / `QuestTrigger` with tests
 - [ ] Small secrets on Lantern Row (jukebox song, neon cat figurines, lore notes)
-- [ ] Side quests (Static Lance build, sysadmin log fragments, one more)
+- [ ] Side quests (Static Lance build, sysadmin log fragments, one more). Decision to confirm with Isaac at M4: the Static Lance is a side-quest reward only (not a Cache drop and not the main-quest prize)
 - [ ] Main quest steps up to the final defend; final boss is a placeholder until M7 delivers the Ghost Choir
 - [ ] Main menu, pause, game-over stats
 

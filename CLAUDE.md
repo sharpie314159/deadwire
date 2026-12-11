@@ -2,6 +2,8 @@
 
 > Title: **DEADWIRE**. An original, round-based zombie survival shooter in a **cyberpunk, retro-futuristic** setting, built in **Godot 4** with a minimalist low-poly neon look. Claude Code writes the game code **and** produces every 3D asset in Blender via Python scripts. Targets **Windows and Linux**, mouse and keyboard first, gamepad planned.
 
+**Docs revision: 2026-12-11 (r4).** This file must contain §10 "Borrowed setting names". If it does not, your copy is stale: re-pull `CLAUDE.md` and `docs/` before doing anything.
+
 Read this file at the start of every session. Then read the doc that matches the task:
 
 | Task | Read |
