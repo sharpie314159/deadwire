@@ -35,7 +35,6 @@ Autoloads are *services*, not state about a specific player.
 | `Settings` | User settings (graphics, audio, input bindings); load/save. |
 | `SceneLoader` | Threaded scene loading + transitions. |
 | `NetSession` | Wraps `multiplayer` API. Single-player: offline peer, `is_authority() == true`. |
-| `EntitlementService` | Answers "does this player own cosmetic X?". v1.0 implementation: unlock-by-play only, from the profile. Exists so cosmetic purchases could be added later without touching gameplay. Never gates gameplay items. |
 | `ProgressionService` | Loads/saves the local player profile (levels, skill tree, Gunsmith builds, camos, secrets). Never read during a match; see §5.11. |
 
 Game state (`GameState`, `GameModeController`, `WaveDirector`, `Economy`, `PlayerRegistry`, `QuestDirector`, `PoolManager`) lives as children of the **`GameRoot`** scene, not as autoloads, so a match can be torn down and rebuilt cleanly and later instanced on a server.
@@ -181,7 +180,7 @@ func apply_damage(amount: float, source_id: int, hit_zone: StringName) -> void:
 - **Player profile** in `user://profile.json`: player level/XP, skill points, unlocked and equipped skill nodes, skill presets, weapon XP and unlocked parts, saved Gunsmith builds, owned cyberware and tiers, 3 cyberware loadout presets, camo challenge progress, unlocked cosmetics, discovered secrets, best results per mode/map, Cipher Chips.
 - Profile has a `schema_version: int`; every change to its shape adds a migration function in `scripts/meta/profile_migrations.gd` and a test. Never break old saves.
 - Write atomically (write to `profile.json.tmp`, then rename) and keep one rolling backup.
-- Cosmetic ownership is always read through `EntitlementService` (autoload), never straight from the profile, so cosmetic purchases can be added in the future without gameplay changes. Gameplay items (weapons, parts, skill nodes, cyberware) are never behind it: they are earned only.
+- Cosmetic ownership is a set of unlock ids in the profile (`unlocked_cosmetics`). Every cosmetic is **earned** (challenges, achievements, bosses, Easter eggs, map clears, leaderboard rank); there is no purchase path, no store and no real-money currency.
 - No mid-match saves for v1. Static Run may later add "suspend run" (serialise run state + seed).
 
 ### 5.7 Game modes
@@ -336,6 +335,28 @@ The hub is a normal map run by a normal mode, so it uses the same player, input,
 - **Multiplayer later:** the hub is an ordinary server-hosted lobby; each client opens its own service UIs (they read and write that client's profile); only mission select is party-leader-owned.
 - **Tests:** `MatchConfig` built by `MissionSelectUI` is valid and deterministic; firing is rejected in `HubMode`; meal buffs expire and are ignored in Pure; loadout validator catches over-Load and empty required slots.
 
+### 5.19 Leaderboards and score cards
+- `RunRecord` (built from the `RunSummary`): mode id, map id, difficulty, Heat, ruleset (Pure/Modded), seed, result metrics (rounds, time, hits taken, kills), game version, build id, timestamp, player name.
+- `LeaderboardStore` (meta layer, not match state): local boards per `(mode, map, ruleset, difficulty)` in `user://leaderboards/*.json`, with rank queries and the per-mode ordering rules from the design doc §26.1. Friends boards are separate files fed by imported cards.
+- `ScoreCard`: `RunRecord` + `replay` (command stream, delta-encoded and compressed) + `checksum`. Export as a file (`.dwcard`) and as a short text code (base64 of the compressed bytes). Import validates the schema version, checksum and game version.
+- **Verification:** `tools/verify_card.gd` (headless) loads the card, boots a `MatchConfig` from the seed, feeds the recorded commands through the normal simulation, and compares the result. This depends on the deterministic-simulation rules (CLAUDE.md §1.11): fixed ticks, seeded RNG, no wall-clock reads, no presentation influence. A determinism test exists from M1 and is run for every mode before leaderboards ship.
+- **Replay recording:** `ReplayRecorder` (simulation-side, optional) stores each tick's `PlayerCommand` only when it differs from the last one. Size limits (for example 30 minutes) and compression keep cards small.
+- **Optional server (M13, only if Isaac wants it):** `tools/leaderboard_server/` is one small script with SQLite. The client talks to it through `LeaderboardClient` only when a URL is set in `Settings`, over HTTPS, with no accounts. The server re-verifies replays with the same headless tool.
+- **Tests:** ordering per mode, Pure/Modded separation, card round-trip and tamper detection, replay verification of a recorded run, version mismatch handling.
+
+### 5.20 Achievements
+- `AchievementData` Resource (`data/achievements/`): id, name/description keys, icon, tier, hidden flag, condition (the same event-filter format as `ChallengeData`), target count, reward (cosmetic id).
+- `AchievementTracker` (meta layer) subscribes to the same `Events` stream as `ChallengeTracker` during a match and also evaluates the `RunSummary` at the end. State is stored in the profile (`achievements: {id: {progress, unlocked_at}}`), versioned with migrations.
+- UI: toast during play (presentation only), trophy wall and Achievements page in the hub. Rewards are granted by `ProgressionService`.
+- No external platform sync. If the game is ever released commercially, platform achievements are a separate project.
+- **Tests:** condition matching, hidden achievements, progress persistence, reward granting once, profile migration.
+
+### 5.21 Map content contract and enemy behaviour modules
+- A map is complete when its `MapData`, scene, kit, zones, spawn points, hazards, quest, boss, enemy pool, Static Run layout options, challenges, achievements and leaderboard keys all exist (design doc §25.1). A validation script (`tools/validate_map.gd`) checks this list for every `MapData` and fails CI if something is missing.
+- Enemy types are data (`EnemyData`) plus a **behaviour module** chosen by id: `melee_chaser` (default), `ranged_lobber` (Spitter; uses the projectile pool), `leaper` (uses nav links and a ballistic jump), `support_buffer` (Screamer; area buff and stagger), `shield_front` (Shieldbearer; directional hit filter on the shield part), `swarm_flyer` (Gnat Swarm; one entity steering N boids, capped, no navmesh), `heavy_slammer` (Hauler), `healer` (Mender; picks wounded allies), `jam_field` (Jammer; area effect on player Charge regeneration and quickhack use). Modules only use public simulation APIs.
+- Flying and swarm entities are capped by the same `MAX_ALIVE` budget (a swarm counts as several slots) and use staggered ticks like other enemies.
+- **Tests:** each module's core behaviour, wave composition per map and round, jam field effect on Charge, shield filter angles, healer targeting.
+
 ## 6. Performance practices for hordes
 
 **Budget:** 24 alive enemies (raise to 32–40 later if profiling allows), 60 FPS, < 4 ms sim/frame, < 150 draw calls in the worst room.
@@ -379,7 +400,7 @@ The hub is a normal map run by a normal mode, so it uses the same player, input,
 ## 8. Path to multiplayer (later, not now)
 
 Prepared by the rules above. When it is time:
-1. Godot high-level multiplayer (`ENetMultiplayerPeer`, later Steam via an addon if desired). Server-authoritative; host can be a listen server.
+1. Godot high-level multiplayer (`ENetMultiplayerPeer`, direct connect by IP; no Steam integration). Server-authoritative; host can be a listen server.
 2. Players send `PlayerCommand`s; server simulates; `MultiplayerSynchronizer` replicates player transforms/state; enemies replicated with low-rate snapshots + client interpolation.
 3. Events (`enemy_killed`, `round_started`, `purchase_made`) sent as reliable RPCs to clients, which drive presentation.
 4. Client-side prediction for local player movement and weapon fire; server reconciliation.

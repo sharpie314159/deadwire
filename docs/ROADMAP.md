@@ -3,7 +3,7 @@
 Each milestone ends with something playable. Close a milestone only when every box is checked, the stress map holds 60 FPS on target spec, and the smoke/unit tests pass. Claude Code checks boxes as work lands.
 
 **Launch scope (v1.0)** = M0–M9: Survival, Static Run (roguelike) and Gauntlet (boss rush), advanced movement, dismemberment, five-element system, Gunsmith, skill tree and Easter eggs, single-player, first-person, Windows and Linux with controller support.
-**Post-launch** = M10 third-person, M11 co-op multiplayer.
+**Post-launch** = M10 third-person, M11 co-op multiplayer, then the content milestones M12–M19 (achievements, leaderboards, enemy expansion, maps 2–5, cosmetics expansion).
 
 The order puts the shared foundations (modes, modifiers, movement, profile) in early so later features plug in instead of forcing rewrites.
 
@@ -29,7 +29,7 @@ M0 was first run against an older copy of these docs, so it is split in two. **M
 - [ ] **Re-sync docs:** pull the latest `CLAUDE.md` and `docs/` from the repo. The current `CLAUDE.md` has §10 (borrowed names swap table) and the updated §1. If your copy has no §10, it is stale.
 - [ ] **Setting names:** `data/localization/setting_names.json` + `Names` accessor with both name sets, plus a GUT lint test that fails if a borrowed term appears outside the allowed files (`CLAUDE.md` §10)
 - [ ] **Gamepad bindings** for every input action (keyboard/mouse bindings already exist), and an **explicit 60 Hz physics tick** (`physics/common/physics_ticks_per_second = 60`) with a test or startup assertion that reads it
-- [ ] **`ProgressionService`** (stub: empty profile, versioned `schema_version`, atomic save/load + test) and **`EntitlementService`** (unlock-by-play only) as autoloads
+- [ ] **`ProgressionService`** (stub: empty profile, versioned `schema_version`, atomic save/load + test) as an autoload (cosmetic ownership is just unlock ids in the profile; there is no purchase path, so **no `EntitlementService`**)
 - [ ] **Neon palette:** cyberpunk palette PNG (neon, dark environment, element and Wired rows) + `mat_palette.tres` and the **emissive (glow) material variant**; re-export the test cube with the new palette and confirm the glow renders
 - [ ] **Title screen** reading "DEADWIRE" (title from `Names`/project name, not hardcoded in scenes), with Play (opens a placeholder until the hub stub in M1), Settings and Quit
 - [ ] **`tools/paths.local.json`** (git-ignored) recording the `godot` and `blender` executable paths, with scripts reading it
@@ -193,7 +193,7 @@ Goal: the safe hub described in design doc §24, built on the services from M5, 
 - [ ] Accessibility options (subtitles, colour-blind accents, shake toggle, hold/toggle for sprint/crouch/ADS)
 - [ ] **Controller support:** default layouts, rebinding, aim assist (strength and curve in Settings), focus navigation in every menu, on-screen glyphs that follow the last-used device
 - [ ] **Original audio pass:** Claude develops the soundtrack, stingers and SFX by script (`tools/audio/`), replacing CC0 placeholders; update `assets/audio/CREDITS.md`
-- [ ] Cosmetics: confirm all go through `EntitlementService` (unlock-by-play only in v1.0)
+- [ ] Cosmetics: confirm every cosmetic has an earn path and that no purchase path exists anywhere
 - [ ] Perf pass on all maps and boss arenas; stress map at 60 FPS
 - [ ] **Release gate:** `setting_names.json` switched to `original`, signage rebuilt, lint test green, docs searched, trademark check of title and names (required before any public release or sale)
 - [ ] Export builds for **Windows and Linux** (no console or Steam Deck target); smoke-tested on both
@@ -214,7 +214,60 @@ Goal: the safe hub described in design doc §24, built on the services from M5, 
 - [ ] Soak test: 4 players, round 25, latency simulation 100 ms
 
 ## Later / backlog
-- Additional maps, Steam integration and online leaderboards (Pure ruleset), achievements, more enemy types, more elements and reactions, an escape mode, daily seeded Static Run, more skins and camos, optional cosmetic-only purchases (never gameplay-affecting; via `EntitlementService`).
+- More elements and reactions, an escape mode, daily seeded Static Run, maps beyond the planned five. **Not planned:** Steam integration, online accounts, purchases of any kind.
+
+---
+
+## Post-launch content milestones (v1.x)
+
+These come after the v1.0 launch scope (M0–M9). They can be reordered, and M10 (third-person) and M11 (co-op) can run alongside them. Decisions behind them: **no Steam integration, 5 maps in total, local leaderboards and achievements, more enemy types, more skins and camos, no purchases of any kind.**
+
+## M12 — Achievements (local)
+- [ ] `AchievementData` + `AchievementTracker` sharing the challenge event filters (architecture §5.20), profile storage with migration, tests
+- [ ] Toast UI, hub trophy wall, Achievements page on the Contracts board, hidden "???" entries
+- [ ] ~60 achievements across the categories in design doc §27, with cosmetic rewards
+- [ ] Achievement hooks for every system that exists at this point (modes, elements, dismemberment, cyberware, Easter eggs, hub secrets)
+
+## M13 — Leaderboards (no Steam)
+- [ ] `RunRecord`, `LeaderboardStore`, local boards per mode × map × ruleset × difficulty (design doc §26.1), shown in the hub and on the AV console
+- [ ] `ReplayRecorder` and `ScoreCard` export/import (file and text code), Friends board
+- [ ] `tools/verify_card.gd` headless verification; determinism test passes for every mode first
+- [ ] Pure / Modded separation, version-mismatch handling
+- [ ] **Decision for Isaac:** add the optional self-hosted board server (§26.3) now, or only if exporting cards proves annoying. Recommended: wait.
+
+## M14 — Enemy expansion I
+- [ ] Behaviour modules framework (architecture §5.21) and the Wave Director enemy-pool-per-map weights
+- [ ] **Spitter**, **Leaper**, **Screamer**, **Shieldbearer**: Blender rigs and parts, dismemberment data, affinities, sounds, behaviours, tests
+- [ ] **Frostbound Husk** variant
+- [ ] Balance pass with the existing enemies on Lantern Row (optional enemy pool entries for testing)
+
+## M15 — Map 2: Cold Aisle
+- [ ] Map kit extension, palette accent, 5 zones, nav, occlusion, hazards (coolant, fans, busbars), 5+ wall-buys, Ripperdoc clinics, Workbench
+- [ ] The Archivist boss with phases and affinities; "restore the last backup" quest; small and side secrets; unique camo
+- [ ] Static Run layout options, map challenges and achievements, leaderboard keys, hub mission hologram and unlock rule
+- [ ] `tools/validate_map.gd` passes; 60 FPS in the heaviest zone
+
+## M16 — Map 3: Helipad 9
+- [ ] Same map package as M15, with wind gusts (push), lightning rods, fuel drums
+- [ ] **Gnat Swarm** (flying), plus Screamer and Shieldbearer in the pool
+- [ ] The Windlass boss; "bring the Zetatech AV home" quest
+
+## M17 — Map 4: Undertow
+- [ ] Same map package, with rising water levels per round, soak/conduct hazards, gas pockets
+- [ ] **Hauler** and **Mender** enemies, Spitter in the pool
+- [ ] The Siphon boss; "drain the Cistern" quest
+
+## M18 — Map 5: The Glasshouse (finale)
+- [ ] Same map package, with sprinklers, containment lasers and vents
+- [ ] **Jammer** enemy; all earlier enemies in the pool
+- [ ] **Patient Zero** final boss; "purge Strain G" quest and two endings
+- [ ] **Extended Gauntlet** (ten bosses) with its own leaderboards and achievements
+
+## M19 — Cosmetics expansion (earned only)
+- [ ] 25+ camos per weapon (up from 10) and 3+ skins per weapon (up from 1), with new challenge ladders
+- [ ] Cyberware chrome finishes (8) and trim colours (16), first-person arm and body skins
+- [ ] Zetatech AV liveries, calling cards, movement trails, weapon charms
+- [ ] Every cosmetic has an earn path (challenge, achievement, boss, Easter egg, map clear or leaderboard rank). **No cosmetic is purchasable.**
 
 ---
 
@@ -236,3 +289,11 @@ Goal: the safe hub described in design doc §24, built on the services from M5, 
 | M9 Launch polish | Not started | |
 | M10 Third-person | Not started | |
 | M11 Co-op | Not started | |
+| M12 Achievements | Not started | |
+| M13 Leaderboards | Not started | Self-hosted server decision |
+| M14 Enemy expansion I | Not started | |
+| M15 Map 2: Cold Aisle | Not started | |
+| M16 Map 3: Helipad 9 | Not started | |
+| M17 Map 4: Undertow | Not started | |
+| M18 Map 5: The Glasshouse | Not started | |
+| M19 Cosmetics expansion | Not started | |

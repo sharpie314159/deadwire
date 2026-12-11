@@ -26,7 +26,7 @@ Hold out against endless, escalating rounds of the Wired, people turned by a rog
 - Tone: neon-noir, rainy, lonely, dark humour. Pulpy rather than realistic; low-poly abstraction and stylised glowing fluid keep the gore comic-book.
 - Palette: near-black blues, wet asphalt, steel; neon **magenta** and **cyan** as the key accents, **amber** for warm interiors and signage; the Wired glow with cold cyan circuit veins. Element colours are in §20.6 and the art doc.
 - Weather and light: rain, bloom on neon, wet-floor reflections (cheap fake by default, screen-space reflections as a High option). No volumetric fog by default.
-- Map 1 is **Lantern Row**, a multi-level night market. Later maps (ideas only): **Cold Aisle** (a server farm), **Helipad 9** (rooftop), **Drainworks** (undercity), **Corporate Core** (the executive floors).
+- Map 1 is **Lantern Row**, a multi-level night market. Five maps in total: Lantern Row, **Cold Aisle** (server farm), **Helipad 9** (rooftop storm), **Undertow** (flooded undercity) and **The Glasshouse** (executive bio-labs). See §25.
 
 **Borrowed names:** five setting terms (Night City, Biotechnica, Ripperdoc, Quickhacks, Zetatech AV) are borrowed from Cyberpunk 2077 for Isaac's private build, with original replacements ready (`CLAUDE.md` §10). Everything else in this doc is original.
 
@@ -102,6 +102,25 @@ All enemies are built from separable body parts so they can lose limbs and chunk
 | **Glitcher** | Rare elite (round 20+) | Flickers in neon static, blinks short distances, drops extra points |
 
 Readability rules: each type has a unique silhouette, a unique idle sound, and a colour accent. Weaknesses show through a subtle coloured glow on the affected body part once the player has hit that enemy type with the matching element.
+
+### 7.1 Expansion enemies (post-launch, M14–M18) (editable assumption)
+
+Eight more enemy types and a few map variants. Each has the same package as launch enemies: separable body parts (§21), affinities (§20.3), unique silhouette, sound and colour accent, and a short readable telegraph.
+
+| Enemy | Role | Notes | Map |
+|---|---|---|---|
+| **Spitter** | Ranged | Lobs corrosive globs that eat armour and leave short-lived ground puddles; pops a visible fluid sac on its jaw (a weak point) | Cold Aisle, Undertow |
+| **Leaper** | Mobility | Cyber-legged; jumps barricades and ledges quickly; a lost leg ends the leap | Cold Aisle |
+| **Screamer** | Support | Fragile; its scream staggers aiming players and makes nearby Husks sprint; kill it first | Helipad 9 |
+| **Shieldbearer** | Frontline | Carries a riot shield that blocks frontal hits; flank it or sever the shield arm | Helipad 9 |
+| **Gnat Swarm** | Flying | A cloud of drone insects that harasses the player; hit it with area effects | Helipad 9 |
+| **Hauler** | Heavy | Slow, plated, piston-armed brute with ground slams; plates must come off | Undertow |
+| **Mender** | Support | Heals nearby Wired; priority target; fragile | Undertow |
+| **Jammer** | Anti-cyberware | Its field stops Charge regeneration and disables Quickhacks within 10 m; kill it or leave the field | The Glasshouse |
+| **Frostbound Husk** (variant) | Variant | Husk slowed by ice, resists Water, weak to Fire | Cold Aisle |
+
+Wave rules: each map has an enemy pool and weights per round range, so the Wave Director mixes the new types in by round without special cases. Roles are chosen so no single build trivialises them.
+
 
 ## 8. Weapons (editable assumption)
 
@@ -394,7 +413,12 @@ A weapon can be rechambered into a small set of compatible calibers, each with t
 - **Skins** replace parts of the model (e.g. a "Rust-chrome" Hornet with different stock and handguard shapes). Cosmetic only.
 - **Camos** recolour the weapon. Low-poly friendly: palette swaps and simple procedural patterns (stripes, tiger, digital, hex, circuit-trace), plus animated "signal" camos (pulsing emissive) at the top.
 - **Camo challenges:** per weapon, a ladder of challenges (e.g. 100 headshots, 50 slide kills, 25 kills while Overclocked). Clearing all base camos on a weapon unlocks its prestige camo. Clearing prestige on every weapon in a class unlocks the class's top camo. Easter egg completions unlock secret camos.
-- **No in-game purchases, ever, except cosmetics, and only in the future.** v1.0 has none; every cosmetic is earned. If cosmetic purchases are added later they must never affect gameplay, and the code keeps cosmetic ownership behind an `EntitlementService` so the store can be added without touching game rules (architecture §5.6).
+- **No purchases of any kind, ever** (confirmed by Isaac 2026-12-11). Every skin, camo and cosmetic is **earned** through challenges, achievements, bosses, Easter eggs, map clears or leaderboard rank. There is no store, no real-money currency and no purchase UI.
+
+### 17.5 Cosmetic scale
+- **At launch (M5):** 10+ camos per weapon and at least 1 skin per weapon.
+- **Expansion (M19):** 25+ camos and 3+ skins per weapon, 8 cyberware chrome finishes, 16 trim colours, Zetatech AV liveries, calling cards, movement trails and weapon charms.
+- Camos and finishes are data (palettes × patterns), so adding more does not need new code.
 
 ## 18. Easter eggs
 
@@ -447,7 +471,7 @@ Five branches (editable assumption). Each has ~12 nodes: small passives, a few *
 
 ### 19.4 Balance guardrails
 - The tree has **both** kinds of node: small permanent boosts (+5–10% each) and sidegrades or unlocks (new moves, new options, trade-off choice nodes). Total tree power is capped so a max-level player is stronger, not invincible. Skill and builds matter more than level.
-- **Pure ruleset** toggle per mode: skill tree, loadout cyberware and Gunsmith stat parts off (cosmetics on; Ripperdoc installs stay). Leaderboards (future) are split Pure / Modded.
+- **Pure ruleset** toggle per mode: skill tree, loadout cyberware and Gunsmith stat parts off (cosmetics on; Ripperdoc installs stay). Leaderboards (§26) are split Pure / Modded.
 - Difficulty is tuned assuming **zero** skill points on Normal.
 
 ## 20. Elemental system
@@ -482,6 +506,20 @@ Each subtype has stat modifiers, a status effect, a Gunsmith budget cost, and a 
 | Capacitor | Water (Soak shorts it out) | Electric | Electric rounds feed it: bigger death blast |
 | Glitcher | Electric (EMP, Shock) | Air | EMP and Shock lock its blink |
 
+Expansion enemies (§7.1):
+
+| Enemy | Weak to (×1.5) | Resists (×0.5) | Notes |
+|---|---|---|---|
+| Spitter | Fire | Water | Fire burns off its corrosive sac |
+| Leaper | Earth (Seismic) | Air | Seismic knocks it out of a leap |
+| Screamer | Fire | Air (Sonic) | Fragile; any element kills it fast |
+| Shieldbearer | Electric (Arc chains around the shield) | Earth | Sever the shield arm to drop the shield |
+| Gnat Swarm | Air (Vacuum), Fire | Electric | Area effects clear whole swarms |
+| Hauler | Earth (Corrosive plate breaking) | Fire | Plasma ignores the Fire resistance |
+| Mender | Electric | Water | Shock interrupts its healing |
+| Jammer | Earth | Electric | Its field also blocks Static buildup from Electric abilities |
+| Frostbound Husk | Fire | Water | Slowed; fire removes the ice |
+
 Bosses (§15.3) also have affinities, and some change per phase:
 
 | Boss | Weak to | Resists |
@@ -492,6 +530,10 @@ Bosses (§15.3) also have affinities, and some change per phase:
 | Twin Sentinels | One is weak to Fire, the other to Water | Each resists the other's weakness |
 | The Metronome | Electric (EMP breaks its rhythm) | Earth |
 | The Ghost Choir | Rotates every phase | Rotates every phase |
+| The Archivist | Fire | Water |
+| The Windlass | Earth | Air |
+| The Siphon | Electric | Water |
+| Patient Zero | Rotates every phase | Rotates every phase |
 
 ### 20.4 Reactions
 When a second element lands on a target that already has a status, a reaction can fire. Each target has a short reaction cooldown so reactions cannot be spammed.
@@ -562,9 +604,9 @@ Part health and a severed-parts bitmask live in the simulation (authoritative); 
 
 - **Third-person camera** (over-shoulder) with the same controls.
 - **Co-op multiplayer, 2–4 players:** downs/revives, shared doors, per-player points, enemy count scaling, spectate while dead.
-- More maps, more enemy types, more modes (e.g. a fixed-length "escape" mode, daily seeded roguelike runs).
-- Online leaderboards for Pure-ruleset runs (§19.4).
-- **Cosmetic-only purchases** (never gameplay-affecting), behind `EntitlementService`.
+- More modes (e.g. a fixed-length "escape" mode, daily seeded roguelike runs) and more elements and reactions.
+- Maps beyond the planned five. (Leaderboards, achievements, more enemies, skins and camos are now planned: §25–§27, §7.1, §17.5.)
+- Explicitly **not planned:** Steam integration, online accounts, purchases of any kind.
 
 ## 23. Decisions and remaining questions
 
@@ -580,7 +622,7 @@ Part health and a severed-parts bitmask live in the simulation (authoritative); 
 | 7 | Boss Rush: six bosses plus a hidden seventh |
 | 8 | Skill tree: both small boosts and sidegrades/unlocks |
 | 9 | Special ammo: full elemental system. Elements: fire, water, earth, electric, air, each with subtypes, with bonus damage against enemy types weak to them |
-| 10 | No in-game purchases, except possibly cosmetics in the future |
+| 10 | **No purchases of any kind** (updated 2026-12-11: previously "cosmetics maybe later"); cosmetics are earned only |
 | 11 | Audio: placeholders now, Claude develops original audio later |
 | 12 | Test framework: GUT. Godot version pinned in M0 |
 | 13 | Title: **DEADWIRE** |
@@ -589,8 +631,16 @@ Part health and a severed-parts bitmask live in the simulation (authoritative); 
 | 16 | Safe **hub map** the player loads into on Play (§24): top floors of a megabuilding with gun shop, cyberware clinic, hack-program vendor, food stands, and a rooftop AV for mission and mode select |
 | 17 | Hack programs: an active-ability category (Quickhacks, §9.9) sold by a vendor in the hub |
 | 18 | Setting names (Night City, Biotechnica, Ripperdoc, Quickhacks, Zetatech AV) borrowed from Cyberpunk 2077 for the private build only; swap table in `CLAUDE.md` §10; replace before any public release |
+| 19 | No Steam integration |
+| 20 | **5 maps total**: Lantern Row, Cold Aisle, Helipad 9, Undertow, The Glasshouse (§25) |
+| 21 | Leaderboards: local boards plus shareable score cards with replay verification; optional self-hosted server only if wanted (§26) |
+| 22 | Local achievements, no Steam (§27) |
+| 23 | More enemy types (§7.1), more skins and camos (§17.5) |
 
 ### Still open (drafts Isaac may want to approve)
+- Leaderboards: confirm the approach in §26 (local boards and shareable score cards first; optional self-hosted server later). Decision due at M13.
+- Map names, bosses, story beats and the two endings for maps 2–5 are drafts.
+- Static Lance: confirm it is a side-quest reward only (M4).
 - Names of the world, map, enemies, bosses, weapons, cyberware and modes are drafts. Rename freely.
 - Elemental balance: the affinity multipliers and subtype list are a starting point; tune in playtesting.
 - Gore: how graphic should the Full setting get, and do you want the Off/Reduced options?
@@ -661,3 +711,78 @@ Only one map ships for testing and launch, but many more are planned, so maps ar
 
 ### 24.8 Future
 Third-person and multiplayer (shared hub, party up at the AV), more maps appearing as mission holograms, seasonal decorations (cosmetic).
+
+## 25. Map roster (5 maps total)
+
+Five maps in total, each a data-driven `MapData` (§24.7b). Lantern Row ships at launch; the other four follow in post-launch milestones. All names are drafts **(editable assumption)**. All maps share the same systems, modes and enemy framework; a new map is content, not code.
+
+| # | Map | Theme | Zones | Hazards (element) | New enemies | Boss and quest |
+|---|---|---|---|---|---|---|
+| 1 | **Lantern Row** (launch) | Neon night market | Turnstile Plaza, Substation, Noodle Atrium, Skybridge, Antenna Spire Base, Drainworks | Puddles (water), fuse boxes (electric), steam vents, gas lines (fire), fans (air) | Husk, Scuttler, Plated Husk, Capacitor, Glitcher | Ghost Choir finale; main quest, side quests |
+| 2 | **Cold Aisle** | Freezing server farm | Intake Hall, Rack Canyons, Coolant Plant, Control Room, Cold Vault | Coolant leaks (water, frost), cooling fans (air), live busbars (electric) | Frostbound Husk (variant), Spitter, Leaper | **The Archivist** (boss); quest "restore the last backup" |
+| 3 | **Helipad 9** | Rooftop storm and antenna forest | Landing Deck, Maintenance Gantry, Hangar, Antenna Forest, Beacon Tower | Wind gusts (air, push), lightning rods (electric), fuel drums (fire) | Gnat Swarm, Screamer, Shieldbearer | **The Windlass** (boss); quest "bring the Zetatech AV home" |
+| 4 | **Undertow** | Flooded undercity canals | Pump Station, Tidal Locks, Canal Market, Reactor Cistern, The Sink | Water everywhere (soak, conduct), gas pockets (fire), water level rises each round | Hauler, Mender, Spitter | **The Siphon** (boss); quest "drain the Cistern" |
+| 5 | **The Glasshouse** | Executive atrium and bio-labs where Strain G began (Biotechnica's own tower) | Atrium Gardens, Cold Labs, Specimen Wing, Boardroom, Origin Vault | Greenhouse sprinklers (water), containment lasers (fire, electric), vent systems (air) | Jammer, plus all earlier types | **Patient Zero** (final boss); quest "purge Strain G", the story ending |
+
+### 25.1 What every map ships with
+- `MapData` entry, modular kit extension and a palette accent (so each map reads differently), 5–6 zones with nav regions, spawn points, barricades, at least 5 wall-buys, a power setup, Ripperdoc clinics and a Workbench.
+- Easter eggs in all three tiers (§18), including one main quest with its own unique camo reward.
+- One boss usable in Survival events, Static Run elite rounds and an extended Gauntlet.
+- 2–3 map-specific enemy types or variants, with affinities, dismemberment data and art.
+- Static Run layout options per zone, map challenges, map achievements (§27) and leaderboard keys (§26).
+- A hub mission hologram, with a loading silhouette until unlocked.
+
+### 25.2 Unlocking
+Maps unlock in order: reach round 20 in Survival (or clear Static Run) on the previous map. Locked maps stay visible as silhouettes in the AV console with the unlock hint.
+
+### 25.3 Story thread
+Lantern Row introduces Strain G and the Ghost Signal. Each later map reveals more about Biotechnica's cover-up (data logs, audio tapes, terminals). The Glasshouse is the origin and the story ending, with a choice between two endings.
+
+### 25.4 Extended Gauntlet
+Once all five maps exist, the Gauntlet gains an **extended** option: ten bosses in a row (the six launch bosses plus The Archivist, The Windlass, The Siphon and Patient Zero), with its own leaderboards.
+
+## 26. Leaderboards
+
+**No Steam and no purchases.** Isaac and a few friends play it, so leaderboards need to work without any platform service. Two tiers, built in order:
+
+### 26.1 Local leaderboards (always on)
+- Boards per **mode × map × ruleset (Pure / Modded) × difficulty**, using the leaderboard keys in §15: Survival = highest round, then time; Static Run = fastest clear, then highest Heat; Gauntlet = fastest clear, then fewest hits taken.
+- Each entry stores player name, date, game version, result, and build summary (weapons, cyberware, skill preset).
+- Shown on the hub's Contracts board and on the mission console.
+
+### 26.2 Score cards (shareable, no server)
+- At the end of a run the player can **export a score card**: a small file (and a short copy-paste text code) with the result, version and a verification payload.
+- Friends **import** cards into a **Friends board** (also local). Anyone can host a shared folder or chat channel to collect cards.
+- **Verification:** all runs are deterministic, so a card for a seeded mode (Static Run, Gauntlet, and Survival with a fixed seed) includes the **seed and a compact replay** (the command stream). A **Verify card** tool re-simulates the run headless and checks the result; verified entries show a tick. Cards without a replay show as **unverified**.
+- The Pure ruleset and Modded boards are separate. Cards from other game versions are flagged and kept on a separate board.
+
+### 26.3 Optional: tiny self-hosted board (Isaac's call)
+A single small server script (a few endpoints, a database file) that Isaac can run for the friend group, so scores appear on one shared board automatically. Off by default; the game only contacts a server if a URL is set in Settings. No accounts, just player names and score cards verified by the same replay check. **Recommended order:** ship 26.1 and 26.2 first and add 26.3 only if exporting cards turns out to be annoying.
+
+### 26.4 Honest limits
+This is for a friend group. Replay verification stops most cheating, but it is not hardened against a determined attacker. There are no global rankings.
+
+## 27. Achievements
+
+Local achievements, no Steam. They live in the player profile, pop up as toasts in-game, and show on the hub's **trophy wall** and an Achievements page at the Contracts board.
+
+- **Data-driven:** each achievement is a resource (name, description, icon, hidden or not, tier, condition, reward). Conditions reuse the challenge event filters (§19) so achievements and challenges share one tracker.
+- **Tiers:** Bronze, Silver, Gold, plus hidden Easter egg achievements. About 60 at launch of the system, growing with each map.
+- **Rewards:** cosmetics only (calling cards, camos, skins, trails, AV liveries). Never power, and never purchasable.
+- **Categories and examples** (names are drafts):
+
+| Category | Examples |
+|---|---|
+| Survival | **First Shift** (reach round 5), **Long Night** (round 25), **Dawn Patrol** (round 50) |
+| Movement | **Slide Rule** (50 slide kills), **Rooftop Runner** (finish the hub parkour loop under a target time), **Wallflower** (20 mantle kills) |
+| Gunsmith | **Tinkerer** (build one weapon of every class), **Full Spectrum** (kill with all five elements in one run) |
+| Cyberware | **Chromed Out** (fill all body slots), **Redline Rider** (survive 60 s in Overdrive), **Hands Free** (clear round 10 using only implants) |
+| Elements | **Conductor** (50 Conduct reactions), **Shatterproof** (100 Shatter kills), **Weather Report** (trigger every reaction) |
+| Dismemberment | **Armless Argument** (sever 500 arms), **Headcase** (200 head chunk kills) |
+| Bosses | One per boss, plus **Flawless** (no damage taken) variants |
+| Easter eggs | One per main quest and side quest, plus hidden ones (cat figurines, arcade high score) |
+| Maps and modes | Clear each mode on each map, Heat milestones, extended Gauntlet |
+| Social | Import a score card, beat a friend's card |
+
+- A **Secrets** rule: hidden achievements show as "???" until unlocked.
+- Achievement progress is saved with the profile (versioned) and exported with the profile backup.

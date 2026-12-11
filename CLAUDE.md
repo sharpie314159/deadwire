@@ -2,7 +2,7 @@
 
 > Title: **DEADWIRE**. An original, round-based zombie survival shooter in a **cyberpunk, retro-futuristic** setting, built in **Godot 4** with a minimalist low-poly neon look. Claude Code writes the game code **and** produces every 3D asset in Blender via Python scripts. Targets **Windows and Linux**, mouse and keyboard first, gamepad planned.
 
-**Docs revision: 2026-12-11 (r4).** This file must contain §10 "Borrowed setting names". If it does not, your copy is stale: re-pull `CLAUDE.md` and `docs/` before doing anything.
+**Docs revision: 2026-12-11 (r5).** This file must contain §10 "Borrowed setting names". If it does not, your copy is stale: re-pull `CLAUDE.md` and `docs/` before doing anything.
 
 Read this file at the start of every session. Then read the doc that matches the task:
 
@@ -30,7 +30,7 @@ Read this file at the start of every session. Then read the doc that matches the
 11. **Movement is deterministic.** Movement runs on fixed ticks from `PlayerCommand`s only, with no frame-time or `Input` reads (needed for multiplayer prediction later).
 12. **Elements and dismemberment are rules, not VFX.** Damage is a `DamagePacket` handled by `HealthComponent`, `StatusComponent` and `DismemberComponent` in the simulation; presentation only reacts to events (architecture §5.14, §5.15). Enemies are one skinned mesh each; severing collapses bones and never adds draw calls.
 13. **Gamepad-ready input.** Every action has keyboard/mouse and gamepad bindings through `InputMap`; no device checks in gameplay; every menu is focus-navigable.
-14. **No pay-to-win, ever.** No in-game purchases except possibly cosmetics in the future. Cosmetic ownership is read via `EntitlementService`; gameplay items are earned only.
+14. **No purchases, ever.** No real-money purchases, store, premium currency or purchase UI of any kind. Every item and cosmetic is earned through play. Cosmetic ownership is just unlock ids in the profile.
 15. **Setting names come from one file.** Read borrowed names through `Names.get(&"city")` (a thin accessor over `data/localization/setting_names.json`); Blender signage scripts read the same JSON. A test fails if a borrowed term appears anywhere outside that file, the docs, or `CLAUDE.md`.
 
 ## 2. Repository layout
@@ -54,7 +54,8 @@ Read this file at the start of every session. Then read the doc that matches the
 │   ├── skills/         skill tree nodes and branches
 │   ├── progression/    XP curve, challenges
 │   ├── quests/<map>/   Easter egg quests
-│   ├── maps/           MapData for each playable map
+│   ├── maps/           MapData for each playable map (5 planned)
+│   ├── achievements/   AchievementData
 │   ├── config/         economy, movement
 │   └── localization/   setting_names.json (the only place borrowed names may appear)
 ├── scenes/
@@ -75,7 +76,9 @@ Read this file at the start of every session. Then read the doc that matches the
 ├── tests/              GUT test suites
 └── tools/
     ├── blender/        Blender Python scripts + shared lib, one script per asset
-    └── audio/          Scripts that synthesise and render original music and SFX (from milestone M9)
+    ├── audio/          Scripts that synthesise and render original music and SFX (from milestone M9)
+    ├── verify_card.gd  Headless replay verification for leaderboard score cards (M13)
+    └── validate_map.gd Checks that a map ships everything required (M15 onward)
 ```
 
 ## 3. Naming conventions
@@ -134,7 +137,7 @@ A feature is done when:
 - Changing the setting, title, tone, or any item marked **(editable assumption)**.
 - Balance changes that make the skill tree or attachments required to beat Normal difficulty.
 - Adding a third-party addon or dependency.
-- Anything touching online services or telemetry, or any real-money feature (the only allowed future exception is cosmetic-only purchases, and not before post-launch).
+- Anything touching online services or telemetry, or any real-money feature (not planned at all), or Steam or other platform integration (not planned).
 - Raising the Godot version.
 
 ## 8. Tooling versions
@@ -164,7 +167,12 @@ Do not re-open these without asking.
 | Elements | Fire, water, earth, electric, air, each with subtypes; bonus damage against enemies weak to an element (design doc §20) |
 | Skill tree | Both small boosts and sidegrades/unlocks, with a Pure ruleset toggle |
 | Platforms | Windows and Linux. Gamepad planned. No console or Steam Deck |
-| Money | No in-game purchases, except possibly cosmetics in the future |
+| Money | **No purchases of any kind** (updated 2026-12-11). Cosmetics are earned only |
+| Steam | No Steam integration |
+| Maps | **5 maps total**: Lantern Row (launch), Cold Aisle, Helipad 9, Undertow, The Glasshouse (design doc §25) |
+| Leaderboards | Local boards plus shareable score cards verified by deterministic replay; optional self-hosted server only if Isaac wants it (§26, decide at M13) |
+| Achievements | Local, no Steam (§27) |
+| Content growth | More enemy types (§7.1) and more skins and camos (§17.5) after launch (roadmap M12–M19) |
 | Audio | Placeholders now; Claude develops original audio later (M9) |
 | Tests | GUT |
 | Tools | Godot **4.7.2**, Blender **5.2.3** |
