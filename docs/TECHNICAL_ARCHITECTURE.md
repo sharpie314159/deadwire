@@ -357,6 +357,15 @@ The hub is a normal map run by a normal mode, so it uses the same player, input,
 - Flying and swarm entities are capped by the same `MAX_ALIVE` budget (a swarm counts as several slots) and use staggered ticks like other enemies.
 - **Tests:** each module's core behaviour, wave composition per map and round, jam field effect on Charge, shield filter angles, healer targeting.
 
+### 5.22 UI theme and menu screens
+- **One Theme, built in code.** `scripts/presentation/ui/neon_theme.gd` (`NeonTheme`) holds the palette, fonts and every StyleBox (cut corners come from `StyleBoxFlat.corner_detail = 1`). Screens choose looks by `theme_type_variation` (`NeonPanel`, `StripPanel`, `RowButton`, `TileButton`, `ChosenTile`, `TabButton`, `AccentButton`, `TitleMenuButton`, `ScreenTitle`, `SectionLabel`, `ValueLabel` and so on), never by overriding colours one by one.
+- **Installed into the default theme.** `main.gd` calls `NeonTheme.install()`, which merges it into `ThemeDB.get_default_theme()`. *Godot 4.7.2 difference:* a Theme set on the root `Window` does not reach Controls under a plain `Node` or `CanvasLayer` (theme propagation stops there), so the root-window approach left most screens unthemed. Tests that build panels without `main` see the stock theme, which is fine.
+- **Fonts.** No font files yet: the display face is a `FontVariation` of Godot's built-in font (emboldened and slanted), the body face the same font. Swapping in an OFL font is a change to `NeonTheme._build()` only (needs Isaac's OK as a new asset dependency).
+- **Shared frame.** `ProgressPanel` draws the top bar (wordmark, screen title, tabs, counters via `set_stats()`), two titled panels and a footer with key hints and Back. Screens with their own layout (Gunsmith, Skills, Cyberware) call `custom_body()` and fill it. Esc or the gamepad cancel button closes any of them.
+- **Widgets** in `scripts/presentation/ui/`: `NeonBackdrop`, `SegmentBar` (Load, Static, XP, budget), `StatBar` (Gunsmith stat with the build's change in green or red), `NeonIcon` (lock, plus, tick, chevrons), `BodyFigure` (cyberware slots on a wireframe body), `SkillTreeView` (nodes laid out from `requires`, so new skill data needs no code), `MapHologramView` (draws `MapData.footprint`).
+- **Brand art** (`assets/ui/brand/`): the logo and backdrop are painted on black; `assets/shaders/ui_key_black.gdshader` turns black into transparency at draw time, so the source images stay untouched.
+- **Reviewing UI without playing:** `godot --path . res://tools/ui_screens.tscn --resolution 1920x1080 -- <folder> [--demo]` saves a PNG of every menu (needs a renderer, not `--headless`). `--demo` fills an in-memory profile, never saved, so locked, unlocked and equipped states all show.
+
 ## 6. Performance practices for hordes
 
 **Budget:** 24 alive enemies (raise to 32–40 later if profiling allows), 60 FPS, < 4 ms sim/frame, < 150 draw calls in the worst room.

@@ -239,7 +239,8 @@ Enemies must support limb and chunk loss with **one draw call per enemy** (archi
 
 ## 9. Non-3D assets
 
-- **UI:** vector-ish flat UI built in Godot (`Theme` resource), fonts under OFL licence.
+- **UI:** flat neon UI built in Godot from one Theme made in code (`NeonTheme`, architecture doc §5.22); icons and meters are drawn in code. Fonts, when added, under OFL licence.
+- **Brand art:** `assets/ui/brand/` holds Isaac's logo (`logo_full.png`), icon mark (`icon_mark.png`, also the project icon) and title backdrop (`menu_backdrop.png`). These are 2D art supplied by Isaac, not generated, so the "every asset from a script" rule for `.glb` files does not cover them; keep the originals unedited (black is keyed out by `ui_key_black.gdshader`).
 - **VFX:** Godot `GPUParticles3D` with simple quad/low-poly meshes in palette colours; dissolve and emissive via small shaders in `assets/shaders/`.
 - **Audio:** CC0 placeholders for now; record every source and licence in `assets/audio/CREDITS.md`. Original music and SFX are generated later by scripts under `tools/audio/` (milestone M9).
 - **Icons** (cyberware, power-ups): render from Blender with an orthographic camera to PNG, or draw as SVG.

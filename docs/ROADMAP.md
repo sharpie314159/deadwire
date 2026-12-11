@@ -329,3 +329,4 @@ Built, awaiting play test. 34 camos; three skins per weapon fitted to each model
 | M17 Map 4: Undertow | Built, awaiting play test | |
 | M18 Map 5: The Glasshouse | Built, awaiting play test | |
 | M19 Cosmetics expansion | Built, awaiting play test | |
+| UI restyle (after M19) | Built, awaiting play test | Neon theme, title logo and backdrop, tabbed settings, new Gunsmith, Skills, Cyberware, Contracts and mission select layouts from Isaac's concept art. Check on real hardware and with a gamepad |

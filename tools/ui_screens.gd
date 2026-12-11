@@ -1,7 +1,9 @@
 extends Node
 ## Saves a PNG of every menu screen, for reviewing UI changes without playing.
 ## Needs a real renderer (not --headless):
-##   godot --path . res://tools/ui_screens.tscn --resolution 1920x1080 -- <folder>
+##   godot --path . res://tools/ui_screens.tscn --resolution 1920x1080 -- <folder> [--demo]
+## --demo fills the in-memory profile with some progress (never saved) so locked,
+## unlocked and equipped states all show.
 
 const MAIN: String = "res://scenes/main/main.tscn"
 
@@ -10,8 +12,10 @@ var _out: String = "res://build/ui_screens"
 
 func _ready() -> void:
 	var arguments: PackedStringArray = OS.get_cmdline_user_args()
-	if not arguments.is_empty():
+	if not arguments.is_empty() and not arguments[0].begins_with("--"):
 		_out = arguments[0]
+	if arguments.has("--demo"):
+		_demo_profile()
 	DirAccess.make_dir_recursive_absolute(_out)
 	DisplayServer.window_set_size(Vector2i(1920, 1080))
 	var main: Node = (load(MAIN) as PackedScene).instantiate()
@@ -42,3 +46,21 @@ func _shot(name: String) -> void:
 	var path: String = _out.path_join(name + ".png")
 	get_viewport().get_texture().get_image().save_png(path)
 	print("saved ", ProjectSettings.globalize_path(path))
+
+
+func _demo_profile() -> void:
+	var profile: Dictionary = ProgressionService.profile.duplicate(true)
+	profile["xp"] = MetaProgress.xp_to_reach(14) + 420
+	profile["chips"] = 40
+	for id: StringName in [&"run_legs", &"run_pace", &"run_slide", &"run_stride", &"run_spring",
+			&"run_dodge"]:
+		MetaProgress.unlock_skill(profile, id)
+	for id: StringName in [&"run_legs", &"run_pace", &"run_slide"]:
+		MetaProgress.toggle_equip(profile, 0, id)
+	var owned: Dictionary = profile["implants"]
+	for id: String in ["rapid_pulse", "scope_lens", "hack_arc_jolt", "ballistics_daemon",
+			"spring_legs", "subdermal_plating"]:
+		owned[id] = 2 if id == "rapid_pulse" else 1
+	for id: StringName in [&"rapid_pulse", &"scope_lens", &"hack_arc_jolt", &"spring_legs"]:
+		MetaProgress.toggle_implant(profile, 0, id, [])
+	ProgressionService.profile = profile
