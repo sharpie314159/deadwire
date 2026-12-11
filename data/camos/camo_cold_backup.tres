@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"camo_cold_backup"
+display_name = "Cold Backup"
+pattern = 4
+base = Color(0.75, 0.9, 1.0, 1)
+accent = Color(0.1, 0.4, 0.8, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.0
+requirement = &"secret"
+amount = 0
+order = 15

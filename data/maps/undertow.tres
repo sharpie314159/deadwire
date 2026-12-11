@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/map_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"undertow"
+display_name = "Undertow"
+description = "Canals under the city. The water climbs every round."
+modes = Array[StringName]([&"survival", &"static_run"])
+unlock_round = 20
+unlock_after = &"helipad_9"
+unlock_hint = "Reach round 20 on Helipad 9"
+order = 3
+footprint = Array[Rect2]([Rect2(-9, -9, 18, 18), Rect2(9, -5, 20, 10), Rect2(-31, -9, 22, 18), Rect2(-12, -31, 24, 22), Rect2(-6, -49, 12, 18)])

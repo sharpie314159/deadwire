@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"master_at_arms"
+title = "Master at Arms"
+description = "Take a weapon to level 20"
+tier = 1
+stat = &"weapon_level"
+goal = 20
+reward = &"card_master_at_arms"
+order = 19

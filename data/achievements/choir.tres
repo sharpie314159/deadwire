@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"choir"
+title = "Curtain Call"
+description = "Silence the Ghost Choir"
+tier = 2
+stat = &"boss_boss_choir"
+goal = 1
+reward = &"card_choir"
+order = 38

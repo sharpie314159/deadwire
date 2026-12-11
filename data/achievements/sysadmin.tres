@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sysadmin"
+title = "The Sysadmin"
+description = "Read every log"
+tier = 3
+stat = &"quest_sysadmin_logs"
+goal = 1
+reward = &"card_sysadmin"
+order = 46

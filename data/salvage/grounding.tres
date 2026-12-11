@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("mod")
+stat_id = &"player.arc_taken"
+op = 1
+value = -0.4
+
+[resource]
+script = ExtResource("card")
+id = &"grounding"
+title = "Grounding Strap"
+description = "Arc clouds hurt 40% less"
+rarity = 0
+max_stacks = 2
+tags = PackedStringArray("Shock")
+modifiers = Array[ExtResource("mod")]([SubResource("m0")])

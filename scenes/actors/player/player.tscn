@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/player_sim.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/actors/player_movement.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/core/modifier_stack.gd" id="3"]
+[ext_resource type="Resource" path="res://data/config/movement_config.tres" id="4"]
+
+[ext_resource type="Script" path="res://scripts/actors/health_component.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/actors/inventory_component.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/actors/weapon_controller.gd" id="7"]
+
+[ext_resource type="Script" path="res://scripts/actors/interactor_component.gd" id="8"]
+
+[ext_resource type="Script" path="res://scripts/actors/traversal_component.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/actors/cyberware_component.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/actors/special_moves.gd" id="40"]
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("movement", "modifiers", "collision", "view_pivot", "health", "inventory", "weapons", "interactor", "traversal", "cyberware", "moves")]
+collision_layer = 2
+collision_mask = 133
+script = ExtResource("1")
+movement = NodePath("Movement")
+modifiers = NodePath("Modifiers")
+collision = NodePath("Collision")
+view_pivot = NodePath("ViewPivot")
+health = NodePath("Health")
+inventory = NodePath("Inventory")
+weapons = NodePath("WeaponController")
+interactor = NodePath("Interactor")
+traversal = NodePath("Traversal")
+moves = NodePath("Moves")
+cyberware = NodePath("Cyberware")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+
+[node name="Movement" type="Node" parent="." node_paths=PackedStringArray("modifiers")]
+script = ExtResource("2")
+config = ExtResource("4")
+modifiers = NodePath("../Modifiers")
+
+[node name="Modifiers" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="ViewPivot" type="Node3D" parent="."]
+
+[node name="WeaponMount" type="Node3D" parent="ViewPivot"]
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("modifiers")]
+script = ExtResource("5")
+regen_enabled = true
+modifiers = NodePath("../Modifiers")
+
+[node name="Inventory" type="Node" parent="." node_paths=PackedStringArray("modifiers")]
+script = ExtResource("6")
+modifiers = NodePath("../Modifiers")
+
+[node name="WeaponController" type="Node" parent="." node_paths=PackedStringArray("inventory", "modifiers")]
+script = ExtResource("7")
+inventory = NodePath("../Inventory")
+modifiers = NodePath("../Modifiers")
+
+[node name="Interactor" type="Node" parent="."]
+script = ExtResource("8")
+
+[node name="Traversal" type="Node" parent="."]
+script = ExtResource("9")
+
+[node name="Cyberware" type="Node" parent="." node_paths=PackedStringArray("modifiers", "health")]
+script = ExtResource("10")
+modifiers = NodePath("../Modifiers")
+health = NodePath("../Health")
+
+[node name="Moves" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("40")
+player = NodePath("..")

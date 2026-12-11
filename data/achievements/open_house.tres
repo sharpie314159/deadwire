@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"open_house"
+title = "Open House"
+description = "Open 50 shutters"
+tier = 0
+stat = &"doors"
+goal = 50
+reward = &""
+order = 56

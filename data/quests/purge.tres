@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/quest_step_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/bosses/boss_patient_zero.tres" id="3"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2")
+id = &"gather"
+hint = "Recover three samples"
+kind = 0
+triggers = Array[StringName]([&"sample_1", &"sample_2", &"sample_3"])
+defend_seconds = 60.0
+needs_power = false
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+id = &"load"
+hint = "Start the purge in the Origin Vault"
+kind = 0
+triggers = Array[StringName]([&"origin_console"])
+defend_seconds = 60.0
+needs_power = true
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+id = &"hold"
+hint = "Defend the purge"
+kind = 1
+triggers = Array[StringName]([&"origin_console"])
+defend_seconds = 60.0
+needs_power = false
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+id = &"boss"
+hint = "He is awake"
+kind = 2
+triggers = Array[StringName]([&"origin_console"])
+defend_seconds = 60.0
+needs_power = false
+boss = ExtResource("3")
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("2")
+id = &"ending"
+hint = "Burn the vault, or keep a sample"
+kind = 0
+triggers = Array[StringName]([&"ending_burn", &"ending_keep"])
+any_one = true
+outcome_cosmetics = PackedStringArray("card_ending_ashes", "card_ending_keeper")
+outcome_lines = PackedStringArray("The vault burns. Nobody will make this again.", "The sample goes in your coat. Someone will pay. Someone always does.")
+
+[resource]
+script = ExtResource("1")
+id = &"purge"
+title = "Purge Strain G"
+is_main = true
+steps = Array[ExtResource("2")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4")])
+reward_points = 5000
+reward_cosmetic = &"camo_origin"

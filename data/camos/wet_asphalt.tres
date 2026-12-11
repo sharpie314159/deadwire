@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wet_asphalt"
+display_name = "Wet Asphalt"
+pattern = 0
+base = Color(0.07, 0.09, 0.13, 1)
+accent = Color(0.07, 0.09, 0.13, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.0
+requirement = &"kills"
+amount = 25
+order = 1

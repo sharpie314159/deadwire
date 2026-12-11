@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dodger"
+title = "Signal Dodger"
+description = "Score 50 on the arcade cabinet"
+tier = 3
+stat = &"arcade_best"
+goal = 50
+reward = &"card_dodger"
+order = 48

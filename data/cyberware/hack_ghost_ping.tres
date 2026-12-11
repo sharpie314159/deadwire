@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CyberwareData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cyberware_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hack_ghost_ping"
+display_name = "Ghost Ping"
+slot = &"cortex"
+description = "Tag every enemy and show weaknesses"
+install_cost = 2500
+load_cost = 2
+static_load = 1
+unlock_chips = 6
+modifiers = Array[ExtResource("2")]([])
+revives = 0
+perk = &""
+ability = &"ghost_ping"
+charge_cost = 15.0
+cooldown = 6.0
+duration = 8.0

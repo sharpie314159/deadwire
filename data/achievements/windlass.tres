@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"windlass"
+title = "Cut the Line"
+description = "Beat The Windlass"
+tier = 2
+stat = &"boss_boss_windlass"
+goal = 1
+reward = &"card_windlass"
+order = 68

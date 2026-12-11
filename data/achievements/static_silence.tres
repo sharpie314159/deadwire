@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"static_silence"
+title = "Silence the Static"
+description = "Take down 10,000 Wired"
+tier = 2
+stat = &"kills"
+goal = 10000
+reward = &"card_static_silence"
+order = 8

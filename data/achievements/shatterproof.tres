@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shatterproof"
+title = "Shatterproof"
+description = "Set off 100 Shatter reactions"
+tier = 2
+stat = &"reaction_shatter"
+goal = 100
+reward = &"card_shatterproof"
+order = 27

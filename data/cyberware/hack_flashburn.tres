@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CyberwareData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cyberware_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hack_flashburn"
+display_name = "Flashburn"
+slot = &"cortex"
+description = "Set the target alight"
+install_cost = 2500
+load_cost = 3
+static_load = 2
+unlock_chips = 6
+modifiers = Array[ExtResource("2")]([])
+revives = 0
+perk = &""
+ability = &"flashburn"
+charge_cost = 25.0
+cooldown = 3.0
+duration = 0.0

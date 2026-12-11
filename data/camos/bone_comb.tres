@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bone_comb"
+display_name = "Bone Comb"
+pattern = 4
+base = Color(0.82, 0.79, 0.68, 1)
+accent = Color(0.45, 0.4, 0.3, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.1
+requirement = &"level"
+amount = 8
+order = 33

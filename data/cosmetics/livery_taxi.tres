@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cosmetic_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"livery_taxi"
+kind = &"livery"
+title = "Night cab"
+how = "Play 5 matches"
+stat = &"matches"
+goal = 5
+colour = Color(0.95, 0.7, 0.05, 1)
+order = 35

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GameModeData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_mode_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/systems/modes/hub_mode.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hub"
+display_name = "Aerie"
+controller = ExtResource("2")
+map_ids = Array[StringName]([&"aerie"])
+combat_enabled = false

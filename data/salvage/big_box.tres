@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("mod")
+stat_id = &"weapon.mag_size"
+op = 1
+value = 0.25
+
+[resource]
+script = ExtResource("card")
+id = &"big_box"
+title = "Bigger Box"
+description = "+25% magazine"
+rarity = 0
+max_stacks = 4
+modifiers = Array[ExtResource("mod")]([SubResource("m0")])

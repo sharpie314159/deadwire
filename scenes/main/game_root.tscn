@@ -1,0 +1,430 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_root.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/game_state.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/core/player_registry.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/presentation/camera_rig.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/input/local_input_provider.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/presentation/pause_menu.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/presentation/hud.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/presentation/view_model.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/presentation/impact_pool.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/presentation/game_over_screen.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/systems/economy.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/systems/enemy_registry.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/systems/pool_manager.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/systems/wave_director.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/presentation/mission_select.gd" id="16"]
+[ext_resource type="Script" path="res://scripts/presentation/sound_player.gd" id="20"]
+[ext_resource type="Script" path="res://scripts/presentation/settings_panel.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/presentation/chunk_spawner.gd" id="22"]
+[ext_resource type="Script" path="res://scripts/systems/grenade_system.gd" id="23"]
+[ext_resource type="Script" path="res://scripts/presentation/grenade_view.gd" id="24"]
+[ext_resource type="Script" path="res://scripts/systems/power_up_system.gd" id="25"]
+[ext_resource type="Script" path="res://scripts/presentation/power_up_view.gd" id="26"]
+[ext_resource type="Script" path="res://scripts/systems/arc_cloud_system.gd" id="27"]
+[ext_resource type="Script" path="res://scripts/presentation/arc_cloud_view.gd" id="28"]
+[ext_resource type="Script" path="res://scripts/systems/quest_director.gd" id="29"]
+[ext_resource type="Script" path="res://scripts/systems/element_system.gd" id="30"]
+[ext_resource type="Script" path="res://scripts/presentation/element_view.gd" id="31"]
+[ext_resource type="Resource" path="res://data/elements/element_chart.tres" id="32"]
+[ext_resource type="Script" path="res://scripts/systems/ability_system.gd" id="33"]
+[ext_resource type="Script" path="res://scripts/presentation/ability_view.gd" id="34"]
+
+[node name="GameRoot" type="Node" node_paths=PackedStringArray("simulation", "game_state", "players", "actors", "map_holder", "camera_rig", "input_provider", "hud", "pause_menu", "view_model", "impacts", "game_over_screen", "economy", "enemies", "pool", "waves", "mission_select", "sounds", "grenades", "power_ups", "arc_clouds", "quests", "elements", "abilities")]
+script = ExtResource("1")
+simulation = NodePath("Simulation")
+game_state = NodePath("Simulation/GameState")
+players = NodePath("Simulation/PlayerRegistry")
+actors = NodePath("Actors")
+map_holder = NodePath("Map")
+camera_rig = NodePath("Presentation/CameraRig")
+input_provider = NodePath("Input/LocalInputProvider")
+hud = NodePath("UI/HUD")
+pause_menu = NodePath("UI/PauseMenu")
+view_model = NodePath("Presentation/CameraRig/Camera/ViewModel")
+impacts = NodePath("Presentation/ImpactPool")
+game_over_screen = NodePath("UI/GameOver")
+economy = NodePath("Simulation/Economy")
+enemies = NodePath("Simulation/EnemyRegistry")
+pool = NodePath("Simulation/PoolManager")
+grenades = NodePath("Simulation/Grenades")
+power_ups = NodePath("Simulation/PowerUps")
+arc_clouds = NodePath("Simulation/ArcClouds")
+quests = NodePath("Simulation/Quests")
+elements = NodePath("Simulation/Elements")
+abilities = NodePath("Simulation/Abilities")
+waves = NodePath("Simulation/WaveDirector")
+mission_select = NodePath("UI/MissionSelect")
+sounds = NodePath("Presentation/Sounds")
+
+[node name="Simulation" type="Node" parent="."]
+
+[node name="Grenades" type="Node3D" parent="Simulation"]
+script = ExtResource("23")
+
+[node name="PowerUps" type="Node" parent="Simulation"]
+script = ExtResource("25")
+
+[node name="ArcClouds" type="Node" parent="Simulation"]
+script = ExtResource("27")
+
+[node name="Quests" type="Node" parent="Simulation"]
+script = ExtResource("29")
+
+[node name="Elements" type="Node3D" parent="Simulation"]
+script = ExtResource("30")
+chart = ExtResource("32")
+
+[node name="Abilities" type="Node" parent="Simulation"]
+script = ExtResource("33")
+
+[node name="GameState" type="Node" parent="Simulation"]
+script = ExtResource("2")
+
+[node name="PlayerRegistry" type="Node" parent="Simulation"]
+script = ExtResource("3")
+
+[node name="Economy" type="Node" parent="Simulation"]
+script = ExtResource("11")
+
+[node name="EnemyRegistry" type="Node" parent="Simulation"]
+script = ExtResource("12")
+
+[node name="PoolManager" type="Node" parent="Simulation"]
+script = ExtResource("13")
+
+[node name="WaveDirector" type="Node" parent="Simulation"]
+script = ExtResource("14")
+
+[node name="Map" type="Node3D" parent="."]
+
+[node name="Actors" type="Node3D" parent="."]
+
+[node name="Presentation" type="Node" parent="."]
+
+[node name="Chunks" type="Node3D" parent="Presentation"]
+script = ExtResource("22")
+
+[node name="GrenadeView" type="Node3D" parent="Presentation" node_paths=PackedStringArray("system")]
+script = ExtResource("24")
+system = NodePath("../../Simulation/Grenades")
+
+[node name="PowerUpView" type="Node3D" parent="Presentation" node_paths=PackedStringArray("system")]
+script = ExtResource("26")
+system = NodePath("../../Simulation/PowerUps")
+
+[node name="ArcCloudView" type="Node3D" parent="Presentation" node_paths=PackedStringArray("system")]
+script = ExtResource("28")
+system = NodePath("../../Simulation/ArcClouds")
+
+[node name="ElementView" type="Node3D" parent="Presentation" node_paths=PackedStringArray("system")]
+script = ExtResource("31")
+system = NodePath("../../Simulation/Elements")
+
+[node name="AbilityView" type="Node3D" parent="Presentation" node_paths=PackedStringArray("system", "game")]
+script = ExtResource("34")
+system = NodePath("../../Simulation/Abilities")
+game = NodePath("../..")
+
+[node name="CameraRig" type="Node3D" parent="Presentation" node_paths=PackedStringArray("camera")]
+physics_interpolation_mode = 2
+script = ExtResource("4")
+camera = NodePath("Camera")
+
+[node name="Camera" type="Camera3D" parent="Presentation/CameraRig"]
+keep_aspect = 0
+near = 0.05
+
+[node name="ViewModel" type="Node3D" parent="Presentation/CameraRig/Camera"]
+script = ExtResource("8")
+
+[node name="ImpactPool" type="Node3D" parent="Presentation"]
+script = ExtResource("9")
+
+[node name="Sounds" type="Node" parent="Presentation"]
+script = ExtResource("20")
+
+[node name="Input" type="Node" parent="."]
+
+[node name="LocalInputProvider" type="Node" parent="Input"]
+process_mode = 3
+script = ExtResource("5")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("7")
+
+[node name="HurtTint" type="ColorRect" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.1, 0.1, 0)
+
+[node name="HealthLabel" type="Label" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -100.0
+offset_right = 348.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 44
+text = "HP 100"
+horizontal_alignment = 0
+
+[node name="AmmoLabel" type="Label" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -348.0
+offset_top = -100.0
+offset_right = -48.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 44
+text = "0 / 0"
+horizontal_alignment = 2
+
+[node name="ReloadLabel" type="Label" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 40.0
+offset_right = 150.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 28
+text = "Reloading"
+horizontal_alignment = 1
+visible = false
+
+[node name="HitMarker" type="Label" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -34.0
+offset_right = 30.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 52
+text = "×"
+horizontal_alignment = 1
+visible = false
+
+[node name="Crosshair" type="ColorRect" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.8)
+
+[node name="HudRoundLabel" type="Label" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 48
+offset_top = -170
+offset_right = 348
+offset_bottom = -110
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 0
+
+[node name="PointsLabel" type="Label" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -348
+offset_top = -170
+offset_right = -48
+offset_bottom = -110
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 2
+
+[node name="PromptLabel" type="Label" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500
+offset_top = 100
+offset_right = 500
+offset_bottom = 150
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="UI/HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+
+[node name="PauseMenu" type="Control" parent="UI"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("6")
+
+[node name="Shade" type="ColorRect" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PauseItems" type="VBoxContainer" parent="UI/PauseMenu/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ResumeButton" type="Button" parent="UI/PauseMenu/Center/PauseItems"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Resume"
+
+[node name="PauseSettingsButton" type="Button" parent="UI/PauseMenu/Center/PauseItems"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Settings"
+
+[node name="PauseHubButton" type="Button" parent="UI/PauseMenu/Center/PauseItems"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Return to hub"
+
+[node name="QuitToTitleButton" type="Button" parent="UI/PauseMenu/Center/PauseItems"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Quit to title"
+
+[node name="PauseSettings" type="VBoxContainer" parent="UI/PauseMenu/Center"]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+layout_mode = 2
+script = ExtResource("21")
+
+[node name="GameOver" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("10")
+
+[node name="Shade" type="ColorRect" parent="UI/GameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0, 0.02, 0.8)
+
+[node name="Center" type="CenterContainer" parent="UI/GameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Items" type="VBoxContainer" parent="UI/GameOver/Center"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="UI/GameOver/Center/Items"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Game over"
+horizontal_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="UI/GameOver/Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="FinalPointsLabel" type="Label" parent="UI/GameOver/Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="HubButton" type="Button" parent="UI/GameOver/Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Return to hub"
+
+[node name="RestartButton" type="Button" parent="UI/GameOver/Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Play again"
+
+[node name="GameOverQuitButton" type="Button" parent="UI/GameOver/Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Quit to title"
+
+[node name="MissionSelect" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("16")
+

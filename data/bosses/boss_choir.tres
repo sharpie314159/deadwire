@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_data.gd" id="boss"]
+[ext_resource type="Script" path="res://scripts/core/boss_attack_data.gd" id="attack"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemies/boss_choir.tscn" id="scene"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_scuttler.tres" id="scuttler"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("attack")
+kind = 0
+title = "Chorus"
+telegraph = 1.0
+cooldown = 8.0
+radius = 8.0
+damage = 40.0
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("attack")
+kind = 1
+title = "Solo"
+telegraph = 0.9
+cooldown = 5.0
+radius = 3.0
+damage = 45.0
+
+[sub_resource type="Resource" id="a2"]
+script = ExtResource("attack")
+kind = 3
+title = "Voices"
+telegraph = 1.2
+cooldown = 15.0
+radius = 1.0
+damage = 0.0
+count = 4
+summon = ExtResource("scuttler")
+min_phase = 1
+
+[sub_resource type="Resource" id="a3"]
+script = ExtResource("attack")
+kind = 4
+title = "Drone"
+telegraph = 0.5
+cooldown = 12.0
+radius = 1.4
+damage = 30.0
+min_phase = 1
+seconds = 5.0
+
+[sub_resource type="Resource" id="a4"]
+script = ExtResource("attack")
+kind = 6
+title = "Refrain"
+telegraph = 0.8
+cooldown = 11.0
+radius = 7.0
+damage = 30.0
+count = 4
+min_phase = 2
+
+[sub_resource type="Resource" id="a5"]
+script = ExtResource("attack")
+kind = 2
+title = "Crescendo"
+telegraph = 0.7
+cooldown = 9.0
+radius = 1.5
+damage = 45.0
+reach_min = 5.0
+min_phase = 2
+
+[sub_resource type="Resource" id="a6"]
+script = ExtResource("attack")
+kind = 5
+title = "Dissonance"
+telegraph = 1.1
+cooldown = 10.0
+radius = 2.5
+damage = 35.0
+count = 6
+min_difficulty = 1
+
+[resource]
+script = ExtResource("boss")
+id = &"boss_choir"
+scene = ExtResource("scene")
+title = "The Ghost Choir"
+health = 12000.0
+body_scale = 1.8
+height = 3.24
+speed_multiplier = 1.0
+attack_damage = 50.0
+attack_range = 2.6
+attack_windup = 0.7
+max_alive = 1
+bonus_points = 1000
+weak_location = &"head"
+weak_hint = "it changes its weakness"
+attacks = Array[ExtResource("attack")]([SubResource("a0"), SubResource("a1"), SubResource("a2"), SubResource("a3"), SubResource("a4"), SubResource("a5"), SubResource("a6")])
+phase_affinities = PackedStringArray("boss_klaxon", "boss_brood", "boss_lineman")

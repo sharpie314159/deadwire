@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cosmetic_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"charm_tiny_av"
+kind = &"charm"
+title = "Tiny AV"
+how = "Clear a Static Run"
+stat = &"clears_static_run"
+goal = 1
+colour = Color(1.0, 0.65, 0.19, 1)
+order = 10

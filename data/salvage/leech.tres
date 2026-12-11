@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[resource]
+script = ExtResource("card")
+id = &"leech"
+title = "Leech Rounds"
+description = "Kills restore 6 health"
+rarity = 1
+max_stacks = 3
+effect = &"vampire"
+amount = 6.0

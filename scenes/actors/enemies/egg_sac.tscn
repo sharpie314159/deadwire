@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/enemy_sim.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/actors/enemy_brain.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/actors/health_component.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/actors/hitbox_component.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/actors/dismember_component.gd" id="7"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_egg_sac.glb" id="6"]
+
+[sub_resource type="BoxShape3D" id="torso"]
+size = Vector3(0.7, 0.8, 0.7)
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.35
+height = 0.8
+
+[node name="EggSac" type="CharacterBody3D" node_paths=PackedStringArray("health", "brain", "hitboxes", "agent", "dismember", "shape")]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1")
+health = NodePath("Health")
+brain = NodePath("Brain")
+hitboxes = NodePath("Hitboxes")
+agent = NodePath("Agent")
+dismember = NodePath("Parts")
+shape = NodePath("Shape")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Parts" type="Node" parent="."]
+script = ExtResource("7")
+
+[node name="Brain" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("2")
+enemy = NodePath("..")
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+
+[node name="Model" parent="." instance=ExtResource("6")]
+
+[node name="Hitboxes" type="Node3D" parent="."]
+
+[node name="Torso" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/Torso"]
+shape = SubResource("torso")

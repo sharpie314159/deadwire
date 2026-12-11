@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"regular"
+title = "Regular"
+description = "Finish 25 missions"
+tier = 0
+stat = &"matches"
+goal = 25
+reward = &""
+order = 5

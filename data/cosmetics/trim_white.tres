@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cosmetic_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"trim_white"
+kind = &"trim"
+title = "Cold white"
+how = "Reach level 15"
+stat = &"level"
+goal = 15
+colour = Color(0.95, 0.98, 1.0, 1)
+order = 24

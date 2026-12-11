@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/quest_step_data.gd" id="2"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2")
+id = &"cats"
+hint = "Three neon cats are hiding"
+kind = 0
+triggers = Array[StringName]([&"glass_cat_1", &"glass_cat_2", &"glass_cat_3"])
+defend_seconds = 60.0
+needs_power = false
+
+[resource]
+script = ExtResource("1")
+id = &"glass_cats"
+title = "House cats"
+is_main = false
+steps = Array[ExtResource("2")]([SubResource("s0")])
+reward_points = 1000
+reward_cosmetic = &"charm_glass_cat"

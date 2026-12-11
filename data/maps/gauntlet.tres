@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/map_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gauntlet"
+display_name = "The Gauntlet"
+description = "The plaza, sealed off. Six of them, one after another."
+modes = Array[StringName]([&"boss_rush", &"gauntlet_extended"])
+order = 10

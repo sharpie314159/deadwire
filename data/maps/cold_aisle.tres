@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/map_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cold_aisle"
+display_name = "Cold Aisle"
+description = "A server farm left to freeze. Something is still keeping records."
+modes = Array[StringName]([&"survival", &"static_run"])
+unlock_round = 20
+unlock_after = &"lantern_row"
+unlock_hint = "Reach round 20 on Lantern Row"
+order = 1
+footprint = Array[Rect2]([Rect2(-8, -6, 16, 14), Rect2(-24, -14, 16, 22), Rect2(8, -6, 16, 14), Rect2(-8, -22, 16, 16), Rect2(-8, -38, 16, 16)])

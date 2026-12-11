@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/quest_step_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/bosses/boss_windlass.tres" id="3"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2")
+id = &"gather"
+hint = "Recover three AV parts"
+kind = 0
+triggers = Array[StringName]([&"av_part_1", &"av_part_2", &"av_part_3"])
+defend_seconds = 60.0
+needs_power = false
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+id = &"load"
+hint = "Call the AV from the beacon tower"
+kind = 0
+triggers = Array[StringName]([&"av_console"])
+defend_seconds = 60.0
+needs_power = true
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+id = &"hold"
+hint = "Keep the beacon alive"
+kind = 1
+triggers = Array[StringName]([&"av_console"])
+defend_seconds = 60.0
+needs_power = false
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+id = &"boss"
+hint = "Something has hold of it"
+kind = 2
+triggers = Array[StringName]([&"av_console"])
+defend_seconds = 60.0
+needs_power = false
+boss = ExtResource("3")
+
+[resource]
+script = ExtResource("1")
+id = &"homecoming"
+title = "Bring the AV home"
+is_main = true
+steps = Array[ExtResource("2")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3")])
+reward_points = 5000
+reward_cosmetic = &"camo_storm_front"

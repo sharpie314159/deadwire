@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/dismember_husk.tres" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemies/husk.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"husk"
+scene = ExtResource("2")
+dismember = ExtResource("9")

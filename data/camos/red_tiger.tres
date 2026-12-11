@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"red_tiger"
+display_name = "Red Tiger"
+pattern = 2
+base = Color(0.35, 0.03, 0.05, 1)
+accent = Color(0.05, 0.02, 0.02, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.0
+requirement = &"headshots"
+amount = 500
+order = 25

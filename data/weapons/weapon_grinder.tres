@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_block.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/weapons/weapon_grinder_base.glb" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/grinder_fire.wav" id="4"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+values = Dictionary[StringName, float]({
+&"weapon.aim_time": 0.35,
+&"weapon.aim_zoom": 0.75,
+&"weapon.aim_spread_multiplier": 0.35,
+&"weapon.recoil_up_degrees": 0.8,
+&"weapon.recoil_side_degrees": 0.7,
+&"weapon.force": 1.5,
+&"weapon.damage": 45.0,
+&"weapon.head_multiplier": 2.5,
+&"weapon.limb_multiplier": 0.75,
+&"weapon.rounds_per_minute": 620.0,
+&"weapon.mag_size": 100.0,
+&"weapon.reserve": 300.0,
+&"weapon.reload_time": 4.6,
+&"weapon.spread_degrees": 2.4,
+&"weapon.range": 100.0,
+&"weapon.falloff_start": 30.0,
+&"weapon.falloff_end": 60.0,
+&"weapon.falloff_minimum": 0.6,
+&"weapon.penetration": 1.0
+})
+
+[resource]
+script = ExtResource("1")
+id = &"grinder"
+display_name = "Grinder"
+overclock_name = "Grinder Mk II: Meatspace"
+stats = SubResource("stats")
+view_model = ExtResource("3")
+fire_sound = ExtResource("4")
+fire_mode = 1
+sight_height = 0.12
+aim_distance = 0.55
+muzzle_offset = Vector3(0, 0.066, -0.665)
+right_hand = Vector3(0, -0.035, 0.03)
+left_hand = Vector3(0, 0.055, -0.32)
+right_hand_part = &"Grinder"
+left_hand_part = &"GrinderMag"

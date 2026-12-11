@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("mod")
+stat_id = &"move.jump_height"
+op = 1
+value = 0.2
+
+[resource]
+script = ExtResource("card")
+id = &"springs"
+title = "Springs"
+description = "+20% jump height"
+rarity = 0
+max_stacks = 2
+tags = PackedStringArray("Mobility")
+modifiers = Array[ExtResource("mod")]([SubResource("m0")])

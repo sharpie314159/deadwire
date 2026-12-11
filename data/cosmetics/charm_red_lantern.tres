@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cosmetic_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"charm_red_lantern"
+kind = &"charm"
+title = "Red lantern"
+how = "Reach round 10"
+stat = &"best_round"
+goal = 10
+colour = Color(1.0, 0.2, 0.15, 1)
+order = 8

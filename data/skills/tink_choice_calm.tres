@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="SkillNodeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/skill_node_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("2")
+stat_id = &"cyber.static_gain"
+op = 1
+value = -0.3
+source_type = 2
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat_id = &"cyber.charge_regen"
+op = 1
+value = -0.15
+source_type = 2
+
+[resource]
+script = ExtResource("1")
+id = &"tink_choice_calm"
+display_name = "Grounded"
+description = "30% less Static, Charge 15% slower"
+branch = &"tinkerer"
+order = 310
+cost = 1
+chips = 0
+requires = &"tink_charge"
+choice_group = &"tink_choice"
+modifiers = Array[ExtResource("2")]([SubResource("m0"), SubResource("m1")])
+perk = &""

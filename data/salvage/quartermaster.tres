@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[resource]
+script = ExtResource("card")
+id = &"quartermaster"
+title = "Quartermaster"
+description = "Reserve ammunition tops up 25% each round"
+rarity = 0
+max_stacks = 3
+effect = &"quartermaster"
+amount = 0.25

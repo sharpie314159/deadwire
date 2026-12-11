@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CyberwareData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cyberware_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("2")
+stat_id = &"inventory.slots"
+op = 0
+value = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"holster_frame"
+display_name = "Holster Frame"
+slot = &"frame"
+description = "Carry a third weapon"
+install_cost = 4000
+load_cost = 4
+static_load = 1
+unlock_chips = 10
+modifiers = Array[ExtResource("2")]([SubResource("m0")])
+revives = 0
+perk = &""
+ability = &""
+charge_cost = 0.0
+cooldown = 1.0
+duration = 0.0

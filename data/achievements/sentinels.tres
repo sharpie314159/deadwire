@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sentinels"
+title = "Divide and Conquer"
+description = "Put down both Sentinels"
+tier = 1
+stat = &"boss_boss_sentinel_b"
+goal = 1
+reward = &"card_sentinels"
+order = 36

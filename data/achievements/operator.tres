@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"operator"
+title = "Hung Up"
+description = "Answer the Dead Operator"
+tier = 3
+stat = &"boss_boss_operator"
+goal = 1
+reward = &"card_operator"
+order = 39

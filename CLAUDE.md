@@ -31,7 +31,7 @@ Read this file at the start of every session. Then read the doc that matches the
 12. **Elements and dismemberment are rules, not VFX.** Damage is a `DamagePacket` handled by `HealthComponent`, `StatusComponent` and `DismemberComponent` in the simulation; presentation only reacts to events (architecture §5.14, §5.15). Enemies are one skinned mesh each; severing collapses bones and never adds draw calls.
 13. **Gamepad-ready input.** Every action has keyboard/mouse and gamepad bindings through `InputMap`; no device checks in gameplay; every menu is focus-navigable.
 14. **No purchases, ever.** No real-money purchases, store, premium currency or purchase UI of any kind. Every item and cosmetic is earned through play. Cosmetic ownership is just unlock ids in the profile.
-15. **Setting names come from one file.** Read borrowed names through `Names.get(&"city")` (a thin accessor over `data/localization/setting_names.json`); Blender signage scripts read the same JSON. A test fails if a borrowed term appears anywhere outside that file, the docs, or `CLAUDE.md`.
+15. **Setting names come from one file.** Read borrowed names through `Names.lookup(&"city")` (a thin accessor over `data/localization/setting_names.json`); Blender signage scripts read the same JSON. A test fails if a borrowed term appears anywhere outside that file, the docs, or `CLAUDE.md`.
 
 ## 2. Repository layout
 
@@ -114,8 +114,7 @@ Read this file at the start of every session. Then read the doc that matches the
 2. State a short plan (files to add/change) before coding.
 3. Implement in small, runnable increments. Run the project headless after each increment:
    ```bash
-   godot --headless --path . --quit-after 300        # smoke run
-   godot --headless --path . -s addons/gut/gut_cmdln.gd -gexit   # tests
+   python tools/run.py all      # assets, import, tests, both smoke runs (or: assets|import|test|smoke)
    ```
 4. For any new or changed asset: edit/add `tools/blender/build_<asset>.py`, run it headless, re-import, and check it in the test map (see `docs/ART_PIPELINE.md`).
 5. Add or update tests for rules logic in `scripts/core/`, `scripts/systems/` and `scripts/meta/` (damage, economy, round scaling, wave composition, modifiers, movement, weapon builds, progression, quests, profile migrations). Presentation code does not need unit tests.
@@ -143,9 +142,9 @@ A feature is done when:
 ## 8. Tooling versions
 
 - **Godot:** **4.7.2** (confirmed by Isaac). Do not upgrade mid-milestone. These versions are newer than much of the reference material, so verify every API against the installed version's docs and `--help` output before relying on it, and record any differences in the architecture doc.
-- **Blender:** **5.2.3** (confirmed by Isaac), run headless (`blender --background --python ...`). Check the glTF exporter's parameter names and the Python API (`bpy`) against the installed build on first use and record differences in `docs/ART_PIPELINE.md` §3.
+- **Blender:** **5.2.3** (confirmed by Isaac), run headless (`blender --background --factory-startup --python-exit-code 1 --python ...`; without the exit-code flag a failed script still exits 0). Check the glTF exporter's parameter names and the Python API (`bpy`) against the installed build on first use and record differences in `docs/ART_PIPELINE.md` §3.
 - **Renderer:** Forward+ for desktop. Keep Mobile-renderer compatibility in mind (no features we can't fall back from).
-- **Tests:** GUT (decided). Record the pinned GUT version here in milestone 0.
+- **Tests:** GUT (decided). Version **9.7.1**, vendored in `addons/gut`.
 - **Platforms:** Windows and Linux. No console or Steam Deck target.
 - **Dev machine:** Windows 11 (Ryzen 7 7800X3D, RTX 4080 Super, 32 GB DDR5). Write scripts and commands that work on Windows (use `pathlib`/forward slashes in Python, no bash-only tooling in project scripts) and still run on Linux. Resolve `godot` and `blender` executables from an environment variable or a `tools/paths.local.json` (git-ignored) rather than hardcoding install paths. The dev machine is far above the 60 FPS target spec, so check performance against the budgets, not just the feel on this PC.
 
@@ -196,7 +195,7 @@ Isaac approved using these five setting terms from Cyberpunk 2077 while the game
 
 **Rules**
 1. All five live in `data/localization/setting_names.json` (keys `corp`, `city`, `clinic`, `hack`, `hack_plural`, `hack_vendor`, `av`) with two sets: `borrowed` (active) and `original`. Switching `active` to `original` renames the whole game.
-2. Code and scenes reference names by key (`Names.get(&"clinic")`), never by text. Class and file names stay neutral (`ClinicUI`, `HackBrokerUI`, `hub_av.tscn`).
+2. Code and scenes reference names by key (`Names.lookup(&"clinic")`), never by text. Class and file names stay neutral (`ClinicUI`, `HackBrokerUI`, `hub_av.tscn`).
 3. Blender scripts that make neon signs or textures with these words read the same JSON, so signage re-renders with one command.
 4. The docs use the borrowed names for readability; the table above is the translation.
 5. **Before any public release, sale, store page, trailer or distribution beyond Isaac's private group:** set `active` to `original`, rebuild assets and signage, search the repo for the borrowed terms (the lint test must pass), update the docs, and check the title and every remaining name for trademark conflicts. This is a release blocker.

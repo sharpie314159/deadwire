@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cosmetic_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"trail_ember"
+kind = &"trail"
+title = "Embers"
+how = "Beat 15 bosses"
+stat = &"bosses"
+goal = 15
+colour = Color(1.0, 0.45, 0.05, 1)
+order = 43

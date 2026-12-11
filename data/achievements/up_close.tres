@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"up_close"
+title = "Up Close"
+description = "100 knife kills"
+tier = 1
+stat = &"melee_kills"
+goal = 100
+reward = &"card_up_close"
+order = 16

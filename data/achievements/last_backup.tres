@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"last_backup"
+title = "Restored"
+description = "Restore the last backup"
+tier = 2
+stat = &"quest_last_backup"
+goal = 1
+reward = &"card_last_backup"
+order = 64

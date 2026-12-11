@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CyberwareData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cyberware_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("2")
+stat_id = &"cyber.static_decay"
+op = 1
+value = 0.6
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat_id = &"cyber.charge_regen"
+op = 1
+value = 0.25
+
+[resource]
+script = ExtResource("1")
+id = &"coolant_loop"
+display_name = "Coolant Loop"
+slot = &"core"
+description = "Static fades and Charge returns faster"
+install_cost = 3000
+load_cost = 3
+static_load = -2
+unlock_chips = 8
+modifiers = Array[ExtResource("2")]([SubResource("m0"), SubResource("m1")])
+revives = 0
+perk = &""
+ability = &""
+charge_cost = 0.0
+cooldown = 1.0
+duration = 0.0

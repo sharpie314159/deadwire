@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ElementSubtypeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/element_subtype_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/status_effect_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/elements/element_electric.tres" id="3"]
+
+[sub_resource type="Resource" id="status"]
+script = ExtResource("2")
+id = &"shocked"
+seconds = 2.0
+damage_per_second = 20.0
+spread_radius = 3.5
+
+[resource]
+script = ExtResource("1")
+id = &"arc"
+display_name = "Arc"
+element = ExtResource("3")
+status = SubResource("status")
+share = 0.25
+buildup = 20.0
+cost = 2
+unlock_level = 4

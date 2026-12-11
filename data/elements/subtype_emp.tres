@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ElementSubtypeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/element_subtype_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/status_effect_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/elements/element_electric.tres" id="3"]
+
+[sub_resource type="Resource" id="status"]
+script = ExtResource("2")
+id = &"disabled"
+seconds = 6.0
+speed_multiplier = 0.85
+stops_blinking = true
+
+[resource]
+script = ExtResource("1")
+id = &"emp"
+display_name = "EMP"
+element = ExtResource("3")
+status = SubResource("status")
+share = 0.2
+buildup = 26.0
+cost = 3
+unlock_level = 7

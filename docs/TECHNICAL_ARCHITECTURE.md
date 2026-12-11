@@ -149,7 +149,7 @@ func apply_damage(amount: float, source_id: int, hit_zone: StringName) -> void:
 
 ### 5.1 Input and commands
 - `PlayerCommand` (RefCounted, or a packed struct later): `tick: int`, `move: Vector2`, `look_delta: Vector2`, `buttons: int` (bitmask: FIRE, AIM, RELOAD, INTERACT, SPRINT, CROUCH, JUMP, MELEE, GRENADE, SWAP, ABILITY_1, ABILITY_2, ABILITY_3).
-- `LocalInputProvider` samples `Input` in `_physics_process`, builds a command, hands it to the local `PlayerSim`.
+- `LocalInputProvider` builds a command from `Input`; `GameRoot` asks for one each physics tick and hands it to the local `PlayerSim`, so tests and bots can replace the source. Physics interpolation is on, so rendering stays smooth above 60 FPS.
 - **Gamepad-ready from day one:** every action is a Godot `InputMap` action with keyboard/mouse **and** gamepad bindings defined in M0. Look input is analog (stick) or mouse delta and both end up in `look_delta`; never check for a specific device in gameplay code. All menus and the Gunsmith/skill tree UI must be navigable with focus (D-pad/stick), not only the mouse. Aim assist (strength, curves) is added in M9 as a presentation-side modifier on `look_delta` before the command is built.
 - Look is applied to the simulation yaw/pitch; the camera follows. (Later: client-side prediction applies the same command locally while sending it to the server.)
 
@@ -315,7 +315,7 @@ CyberwareLoadout  slot → (cyberware id, tier); validated against load capacity
 
 ### 5.18 Setting names (one-file rename)
 - `data/localization/setting_names.json` holds every borrowed setting term, in two sets (`borrowed`, `original`) with one `active` switch (`CLAUDE.md` §10).
-- `Names` (a small static class, not an autoload with state) loads the file once and exposes `Names.get(key: StringName) -> String`. UI scenes, dialogue, quest text, tooltips, loading screens and the title screen request names by key. Strings in `.tres`/`.tscn` use placeholders such as `{city}` and `{clinic}` that `Names.format()` fills in at runtime.
+- `Names` (a small static class, not an autoload with state) loads the file once and exposes `Names.lookup(key: StringName) -> String` (not `get`: that name is taken by `Object.get` and does not compile in 4.7.2). UI scenes, dialogue, quest text, tooltips, loading screens and the title screen request names by key. Strings in `.tres`/`.tscn` use placeholders such as `{city}` and `{clinic}` that `Names.format()` fills in at runtime.
 - Class names, file names, node names, signal names and data ids never contain the borrowed words (`ClinicUI`, `HackBrokerUI`, `hub_av.tscn`).
 - **Lint test (GUT):** scans `scripts/`, `scenes/`, `data/` (except `data/localization/`) and `tools/` for the borrowed terms and fails the build on any hit. A second test loads both name sets and checks they have identical keys.
 - Blender signage: scripts import the JSON with Python's `json` module so signs are regenerated from the same names.

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"conductor"
+title = "Conductor"
+description = "Set off 50 Conduct reactions"
+tier = 1
+stat = &"reaction_conduct"
+goal = 50
+reward = &"card_conductor"
+order = 26

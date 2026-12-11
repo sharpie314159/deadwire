@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CyberwareData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cyberware_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("2")
+stat_id = &"player.max_health"
+op = 0
+value = 50.0
+
+[resource]
+script = ExtResource("1")
+id = &"subdermal_plating"
+display_name = "Subdermal Plating"
+slot = &"skin"
+description = "Maximum health 150"
+install_cost = 2500
+load_cost = 5
+static_load = 1
+unlock_chips = 0
+modifiers = Array[ExtResource("2")]([SubResource("m0")])
+revives = 0
+perk = &""
+ability = &""
+charge_cost = 0.0
+cooldown = 1.0
+duration = 0.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"long_night"
+title = "Long Night"
+description = "Reach round 25"
+tier = 1
+stat = &"best_round"
+goal = 25
+reward = &"card_long_night"
+order = 2

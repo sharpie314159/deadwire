@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"counter_signal"
+title = "Counter-signal"
+description = "Finish the counter-signal"
+tier = 3
+stat = &"quest_counter_signal"
+goal = 1
+reward = &"card_counter_signal"
+order = 42

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_data.gd" id="boss"]
+[ext_resource type="Script" path="res://scripts/core/boss_attack_data.gd" id="attack"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemies/boss_lineman.tscn" id="scene"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("attack")
+kind = 4
+title = "Live Wire"
+telegraph = 0.5
+cooldown = 9.0
+radius = 1.3
+damage = 30.0
+seconds = 5.0
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("attack")
+kind = 2
+title = "Surge"
+telegraph = 0.6
+cooldown = 6.0
+radius = 1.5
+damage = 40.0
+reach_min = 4.0
+
+[sub_resource type="Resource" id="a2"]
+script = ExtResource("attack")
+kind = 1
+title = "Discharge"
+telegraph = 0.8
+cooldown = 7.0
+radius = 3.0
+damage = 40.0
+min_phase = 1
+
+[sub_resource type="Resource" id="a3"]
+script = ExtResource("attack")
+kind = 0
+title = "Ground Loop"
+telegraph = 0.9
+cooldown = 8.0
+radius = 6.0
+damage = 35.0
+min_difficulty = 1
+
+[resource]
+script = ExtResource("boss")
+id = &"boss_lineman"
+scene = ExtResource("scene")
+title = "The Lineman"
+health = 6500.0
+body_scale = 1.3
+height = 2.34
+speed_multiplier = 1.5
+attack_damage = 35.0
+attack_range = 2.0
+attack_windup = 0.7
+max_alive = 1
+bonus_points = 1000
+weak_location = &"head"
+weak_hint = "stay off the floor he walks"
+attacks = Array[ExtResource("attack")]([SubResource("a0"), SubResource("a1"), SubResource("a2"), SubResource("a3")])

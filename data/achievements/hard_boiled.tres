@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hard_boiled"
+title = "Hard Boiled"
+description = "Clear a mode on the hardest difficulty"
+tier = 2
+stat = &"hard_clears"
+goal = 1
+reward = &"card_hard_boiled"
+order = 54

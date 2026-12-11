@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hang_time"
+title = "Hang Time"
+description = "100 kills in the air"
+tier = 1
+stat = &"air_kills"
+goal = 100
+reward = &"card_hang_time"
+order = 14

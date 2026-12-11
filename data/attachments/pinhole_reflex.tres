@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AttachmentData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/attachment_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/attachments/attachment_pinhole_reflex.glb" id="3"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("2")
+stat_id = &"weapon.aim_time"
+op = 1
+value = 0.05
+source_type = 4
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat_id = &"weapon.aim_zoom"
+op = 1
+value = -0.04
+source_type = 4
+
+[resource]
+script = ExtResource("1")
+id = &"pinhole_reflex"
+display_name = "Pinhole reflex"
+slot = &"optic"
+cost = 1
+unlock_level = 2
+modifiers = Array[ExtResource("2")]([SubResource("m0"), SubResource("m1")])
+aim_height = 0.024
+model = ExtResource("3")

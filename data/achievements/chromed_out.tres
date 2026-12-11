@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chromed_out"
+title = "Chromed Out"
+description = "Wear four implants into a mission"
+tier = 0
+stat = &"best_implants"
+goal = 4
+reward = &""
+order = 22
