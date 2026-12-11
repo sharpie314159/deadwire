@@ -46,6 +46,7 @@ static func titled_panel(title: String, parent: Node, variation: StringName = &"
 	strip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	strip.custom_minimum_size.x = 220.0
 	label(title.to_upper(), &"StripLabel", strip)
+	PanelDecor.attach(frame, strip, "SYS.%03X" % (hash(title) & 0xFFF))
 	return rows
 
 

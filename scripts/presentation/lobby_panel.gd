@@ -63,6 +63,8 @@ func _ready() -> void:
 		_status.text = reason
 		_refresh())
 	_refresh()
+	add_child(NeonFocus.new())
+	add_child(NeonOverlay.new())
 	_host.grab_focus()
 
 

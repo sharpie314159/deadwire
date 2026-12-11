@@ -53,9 +53,18 @@ var filled: Dictionary[StringName, bool] = {}
 var chosen: StringName
 
 
+var _time: float = 0.0
+
+
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(300.0, 600.0)
+
+
+func _process(delta: float) -> void:
+	if is_visible_in_tree():
+		_time += delta
+		queue_redraw()
 
 
 ## Where a slot's joint is, in this control's coordinates.
@@ -79,11 +88,38 @@ func _draw() -> void:
 			points.append(_to_local(point))
 		draw_polyline(points, glow, 9.0, true)
 		draw_polyline(points, edge, 2.0, true)
+	_draw_scan()
 	for slot: StringName in ANCHORS:
 		var at: Vector2 = anchor(slot)
 		var lit: bool = filled.get(slot, false)
 		var color: Color = NeonTheme.MAGENTA if lit else NeonTheme.CYAN
 		var radius: float = 11.0 if slot == chosen else 8.0
+		if slot == chosen:
+			# A ping ring that keeps leaving the chosen joint.
+			var ping: float = fmod(_time * 0.9, 1.0)
+			draw_arc(at, radius + 4.0 + ping * 22.0, 0.0, TAU, 28,
+					Color(color, 0.6 * (1.0 - ping)), 2.0, true)
 		draw_circle(at, radius + 5.0, Color(color, 0.18))
 		draw_arc(at, radius, 0.0, TAU, 20, color, 2.0, true)
 		draw_circle(at, radius * 0.4, color)
+
+
+## A bright line that sweeps down the figure, with a fading trail and a readout.
+func _draw_scan() -> void:
+	var top: Vector2 = _to_local(Vector2(0.0, 0.0))
+	var bottom: Vector2 = _to_local(Vector2(1.0, 2.0))
+	var cycle: float = fmod(_time * 0.22, 1.25)
+	if cycle > 1.0:
+		return
+	var y: float = lerpf(top.y, bottom.y, cycle)
+	var left: float = top.x - 30.0
+	var right: float = bottom.x + 30.0
+	var trail: float = 70.0
+	draw_polygon(PackedVector2Array([Vector2(left, y - trail), Vector2(right, y - trail),
+			Vector2(right, y), Vector2(left, y)]), PackedColorArray([
+			Color(NeonTheme.CYAN, 0.0), Color(NeonTheme.CYAN, 0.0),
+			Color(NeonTheme.CYAN, 0.12), Color(NeonTheme.CYAN, 0.12)]))
+	draw_line(Vector2(left, y), Vector2(right, y), Color(NeonTheme.CYAN, 0.8), 2.0)
+	var font: Font = get_theme_default_font()
+	draw_string(font, Vector2(right + 6.0, y + 4.0), "SCAN %02d%%" % int(cycle * 100.0),
+			HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color(NeonTheme.CYAN, 0.8))

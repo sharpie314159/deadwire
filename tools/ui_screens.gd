@@ -41,6 +41,8 @@ func _ready() -> void:
 
 
 func _shot(name: String) -> void:
+	# Let open animations finish.
+	await get_tree().create_timer(0.6).timeout
 	for i: int in 12:
 		await get_tree().process_frame
 	var path: String = _out.path_join(name + ".png")

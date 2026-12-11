@@ -97,7 +97,7 @@ func _process(delta: float) -> void:
 
 func _weapon_column(row: HBoxContainer) -> void:
 	var box: VBoxContainer = UiKit.titled_panel("Weapon", row)
-	(box.get_parent() as Control).custom_minimum_size.x = 300.0
+	(box.get_parent() as Control).custom_minimum_size.x = 380.0
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -111,11 +111,56 @@ func _weapon_column(row: HBoxContainer) -> void:
 		entry.theme_type_variation = &"TileButton"
 		entry.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		entry.custom_minimum_size.y = 70.0
-		entry.add_theme_font_size_override(&"font_size", 20)
+		entry.add_theme_font_size_override(&"font_size", 19)
 		entry.text = "%s\n%s" % [data.display_name.to_upper(),
 				FIRE_MODES[data.fire_mode] if data.fire_mode < FIRE_MODES.size() else ""]
+		entry.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		entry.pressed.connect(_pick_weapon.bind(i))
 		_weapon_list.add_child(entry)
+		entry.icon = _thumbnail(data, entry)
+	visibility_changed.connect(func() -> void:
+		if is_visible_in_tree():
+			for view: Node in find_children("Thumb", "SubViewport", true, false):
+				(view as SubViewport).render_target_update_mode = SubViewport.UPDATE_ONCE)
+
+
+## A side-on render of a weapon in its factory form, for its list entry. Rendered once
+## each time the screen opens, not every frame.
+func _thumbnail(data: WeaponData, holder: Node) -> Texture2D:
+	var view: SubViewport = SubViewport.new()
+	view.name = "Thumb"
+	view.size = Vector2i(150, 60)
+	view.own_world_3d = true
+	view.transparent_bg = true
+	view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	holder.add_child(view)
+	var model: Node3D = WeaponAssembler.build(ResolvedWeapon.from_data(data))
+	if model == null:
+		return view.get_texture()
+	view.add_child(model)
+	var bounds: AABB = AABB()
+	var first: bool = true
+	for found: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh: MeshInstance3D = found as MeshInstance3D
+		var box: AABB = mesh.global_transform * mesh.get_aabb()
+		bounds = box if first else bounds.merge(box)
+		first = false
+	var camera: Camera3D = Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	var aspect: float = float(view.size.x) / float(view.size.y)
+	camera.size = maxf(bounds.size.y, bounds.size.z / aspect) * 1.1 + 0.01
+	view.add_child(camera)
+	var centre: Vector3 = bounds.get_center()
+	camera.look_at_from_position(centre + Vector3(3.0, 0.0, 0.0), centre, Vector3.UP)
+	var key: DirectionalLight3D = DirectionalLight3D.new()
+	view.add_child(key)
+	key.look_at_from_position(Vector3(1.0, 1.0, 0.4), Vector3.ZERO, Vector3.UP)
+	var rim: DirectionalLight3D = DirectionalLight3D.new()
+	rim.light_color = NeonTheme.MAGENTA
+	rim.light_energy = 0.8
+	view.add_child(rim)
+	rim.look_at_from_position(Vector3(-0.5, -0.3, 1.0), Vector3.ZERO, Vector3.UP)
+	return view.get_texture()
 
 
 func _bench(row: HBoxContainer) -> void:
@@ -127,6 +172,7 @@ func _bench(row: HBoxContainer) -> void:
 	_kind.add_theme_font_size_override(&"font_size", 22)
 	var stage: PanelContainer = UiKit.panel(&"InsetPanel", column)
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stage.draw.connect(_draw_pedestal.bind(stage))
 	stage.add_child(_preview())
 	_categories = UiKit.hbox(column, 6)
 	for category: StringName in WeaponBuild.SLOTS + EXTRAS:
@@ -172,6 +218,49 @@ func _stats_column(row: HBoxContainer) -> void:
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
+## The holo bench under the turning weapon: a floor grid in perspective, projector rings
+## and corner readouts.
+func _draw_pedestal(stage: Control) -> void:
+	var size: Vector2 = stage.size
+	var centre: Vector2 = Vector2(size.x * 0.5, size.y * 0.78)
+	var line: Color = Color(NeonTheme.CYAN, 0.09)
+	var horizon: float = size.y * 0.52
+	for i: int in 17:
+		var x: float = lerpf(-size.x * 0.6, size.x * 1.6, i / 16.0)
+		stage.draw_line(Vector2(size.x * 0.5, horizon), Vector2(x, size.y), line)
+	for i: int in 7:
+		var t: float = pow(i / 6.0, 2.0)
+		var y: float = lerpf(horizon, size.y, t)
+		stage.draw_line(Vector2(0.0, y), Vector2(size.x, y), Color(line, 0.05 + 0.12 * t))
+	stage.draw_polygon(PackedVector2Array([Vector2(0.0, horizon - 2.0),
+			Vector2(size.x, horizon - 2.0), Vector2(size.x, size.y), Vector2(0.0, size.y)]),
+			PackedColorArray([Color(NeonTheme.DEEP, 0.9), Color(NeonTheme.DEEP, 0.9),
+			Color(NeonTheme.DEEP, 0.0), Color(NeonTheme.DEEP, 0.0)]))
+	for i: int in 3:
+		var radius: Vector2 = Vector2(260.0 - i * 70.0, 46.0 - i * 12.0)
+		var points: PackedVector2Array = []
+		for step: int in 49:
+			var a: float = TAU * step / 48.0
+			points.append(centre + Vector2(cos(a), sin(a)) * radius)
+		stage.draw_polyline(points, Color(NeonTheme.MAGENTA if i == 0 else NeonTheme.CYAN,
+				0.5 - i * 0.12), 2.0, true)
+	stage.draw_polygon(PackedVector2Array([centre + Vector2(-120.0, 0.0),
+			centre + Vector2(120.0, 0.0), centre + Vector2(220.0, -size.y * 0.55),
+			centre + Vector2(-220.0, -size.y * 0.55)]), PackedColorArray([
+			Color(NeonTheme.CYAN, 0.08), Color(NeonTheme.CYAN, 0.08), Color(NeonTheme.CYAN, 0.0),
+			Color(NeonTheme.CYAN, 0.0)]))
+	var font: Font = stage.get_theme_default_font()
+	var dim: Color = Color(NeonTheme.CYAN, 0.6)
+	stage.draw_string(font, Vector2(18.0, 30.0), "// LIVE PREVIEW", HORIZONTAL_ALIGNMENT_LEFT,
+			-1.0, 15, dim)
+	stage.draw_string(font, Vector2(size.x - 218.0, 30.0), "ROT AUTO  //  360",
+			HORIZONTAL_ALIGNMENT_RIGHT, 200.0, 15, dim)
+	stage.draw_string(font, Vector2(18.0, size.y - 16.0), "BENCH 01  //  HARDLINE",
+			HORIZONTAL_ALIGNMENT_LEFT, -1.0, 13, Color(NeonTheme.MUTED, 0.7))
+	NeonBackdrop.draw_slashes(stage, Vector2(size.x - 70.0, size.y - 30.0), 4,
+			NeonTheme.MAGENTA)
+
+
 func _preview() -> Control:
 	var holder: SubViewportContainer = SubViewportContainer.new()
 	holder.stretch = true
@@ -181,7 +270,7 @@ func _preview() -> Control:
 	view.transparent_bg = true
 	holder.add_child(view)
 	var camera: Camera3D = Camera3D.new()
-	camera.position = Vector3(0.0, 0.08, 1.0)
+	camera.position = Vector3(0.0, 0.06, 0.9)
 	camera.fov = 42.0
 	view.add_child(camera)
 	var light: DirectionalLight3D = DirectionalLight3D.new()

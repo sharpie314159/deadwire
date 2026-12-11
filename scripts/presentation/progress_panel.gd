@@ -23,6 +23,8 @@ var hints: HBoxContainer
 var back_button: Button
 
 var _columns: HBoxContainer
+var _rows: VBoxContainer
+var _intro: Tween
 
 
 func _ready() -> void:
@@ -30,6 +32,7 @@ func _ready() -> void:
 	add_child(NeonBackdrop.new())
 	var rows: VBoxContainer = UiKit.vbox(self, 0)
 	rows.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_rows = rows
 	_top_bar(rows)
 	body = MarginContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -58,13 +61,29 @@ func _ready() -> void:
 	side_box.add_child(detail)
 	actions = UiKit.hbox(side_box, 12)
 	_footer(rows)
+	add_child(NeonFocus.new())
+	add_child(NeonOverlay.new())
 	visibility_changed.connect(func() -> void:
 		if is_visible_in_tree():
 			refresh()
-			focus_first())
+			focus_first()
+			play_intro())
 	build()
 	refresh()
 	focus_first()
+	play_intro()
+
+
+## Fades the screen in and lifts its content into place.
+func play_intro() -> void:
+	if _intro != null:
+		_intro.kill()
+	_rows.modulate.a = 0.0
+	_rows.position.y = 18.0
+	_intro = create_tween().set_parallel().set_ease(Tween.EASE_OUT) \
+			.set_trans(Tween.TRANS_CUBIC)
+	_intro.tween_property(_rows, ^"modulate:a", 1.0, 0.22)
+	_intro.tween_property(_rows, ^"position:y", 0.0, 0.28)
 
 
 ## Back on Esc or the gamepad's cancel button, also on the title screen where no game

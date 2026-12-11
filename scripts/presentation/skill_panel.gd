@@ -10,6 +10,13 @@ const COLOURS: Dictionary[StringName, Color] = {
 	&"tinkerer": NeonTheme.AMBER, &"seeker": NeonTheme.GOOD,
 }
 
+## Each branch's glyph on its button.
+const BRANCH_ICONS: Dictionary[StringName, NeonIcon.Kind] = {
+	&"runner": NeonIcon.Kind.RUNNER, &"marksman": NeonIcon.Kind.MARKSMAN,
+	&"survivor": NeonIcon.Kind.SURVIVOR, &"tinkerer": NeonIcon.Kind.TINKERER,
+	&"seeker": NeonIcon.Kind.SEEKER,
+}
+
 var _branch: StringName = &"runner"
 var _chosen: StringName
 var _branches: VBoxContainer
@@ -127,6 +134,12 @@ func _sidebar(row: HBoxContainer) -> void:
 			refresh()
 			focus_first())
 		_branches.add_child(tab)
+		var glyph: NeonIcon = NeonIcon.make(BRANCH_ICONS.get(branch, NeonIcon.Kind.DOT), colour,
+				34.0)
+		glyph.size = glyph.custom_minimum_size
+		glyph.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT,
+				Control.PRESET_MODE_KEEP_SIZE, 16)
+		tab.add_child(glyph)
 	var spacer: Control = Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(spacer)

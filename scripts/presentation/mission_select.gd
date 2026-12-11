@@ -60,6 +60,8 @@ func _ready() -> void:
 	_options_panel(left)
 	_mission_list(main)
 	_footer(rows)
+	add_child(NeonFocus.new())
+	add_child(NeonOverlay.new())
 	_fill_maps()
 
 
@@ -76,6 +78,8 @@ func open() -> void:
 	_fill_maps()
 	show()
 	_launch.grab_focus()
+	modulate.a = 0.0
+	create_tween().tween_property(self, ^"modulate:a", 1.0, 0.25)
 
 
 func launch() -> void:

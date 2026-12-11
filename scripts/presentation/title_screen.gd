@@ -36,8 +36,22 @@ func _ready() -> void:
 	_menu.add_child(co_op)
 	_menu.move_child(co_op, _play_button.get_index() + 1)
 	co_op.pressed.connect(open_lobby)
+	add_child(NeonFocus.new())
+	add_child(NeonOverlay.new())
 	visibility_changed.connect(_take_focus)
 	_take_focus()
+	_reveal()
+
+
+## Brings the menu entries in one after another.
+func _reveal() -> void:
+	var tween: Tween = create_tween().set_parallel()
+	var delay: float = 0.15
+	for entry: Node in _menu.get_children():
+		var item: Control = entry as Control
+		item.modulate.a = 0.0
+		tween.tween_property(item, ^"modulate:a", 1.0, 0.25).set_delay(delay)
+		delay += 0.06
 
 
 ## Gamepad navigation needs something focused.
