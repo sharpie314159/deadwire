@@ -86,6 +86,8 @@ The "purge Strain G" quest ends in the Origin Vault with Ada's pattern and two w
 | Hub after | A night without neon: candles and lanterns on the Concourse, Brask's warm last line. | A new sponsor sign over the Concourse, cleaner hub, Moth smiling. |
 | Reward | Its own calling card and camo | Its own calling card and camo |
 
+**After the ending: the Blackwall branch.** Every boss you kill leaves a **Signal Core**, a knot of the Ghost Signal. With all ten cores, Moth can compile something nobody has had before: a key that lets dead-wired chrome run the Blackwall's own code. Kessel fits it, and grumbles that it's the only good thing Biotechnica ever made. Gameplay: a sixth skill branch with its own element, implants and quickhacks (`GAME_DESIGN.md` §19.5). In "Dead Air" you are running the code of a wall you tore down; in "Clean Room" you are running a copy of the wall still standing. Same branch, different flavour lines. **(assumption)**
+
 Both endings can be replayed. The hub shows the most recent one (stored as an unlock id in the profile, cosmetic only). Neither ending removes chrome, progression or modes; the game continues as before.
 
 ## 8. How the modes and Easter eggs fit (assumption)
@@ -150,6 +152,9 @@ Short, skippable, one or two lines per bleep box. Placeholders are filled from `
 
 **Juno Raye, after Act IV:**
 > Somebody cut a door in the {wall} and forgot to tell the rest of us. Funny how that works.
+
+**Moth, when the tenth Signal Core comes in:**
+> Ten cores. Ten songs. Want to hear what happens when I play them backwards? Your chrome is about to learn how to be a wall.
 
 **Loading screen, Helipad 9:**
 > On Shutter Night, nineteen aircraft left {city} from Helipad 9. One came back.

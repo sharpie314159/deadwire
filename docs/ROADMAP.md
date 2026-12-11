@@ -269,6 +269,13 @@ These come after the v1.0 launch scope (M0–M9). They can be reordered, and M10
 - [ ] Zetatech AV liveries, calling cards, movement trails, weapon charms
 - [ ] Every cosmetic has an earn path (challenge, achievement, boss, Easter egg, map clear or leaderboard rank). **No cosmetic is purchasable.**
 
+## M20 — The Blackwall branch (post-game)
+- [ ] Boss-kill tracking (`counts_for_quarantine_unlock` on `BossData`), Signal Core drops, profile fields with migration and test
+- [ ] `quarantine` element: Isolate, Purge, Firebreak subtypes; Severed status; Lockout and Hard Reset reactions; affinities; tests (design doc §19.5.3)
+- [ ] Sixth skill branch with ~12 nodes, two choice nodes and the Zero Day capstone; gate on all ten bosses (§19.5.1–19.5.2)
+- [ ] Five {wall} implants that use Static as a resource and four {wall} quickhacks (§19.5.4–19.5.5); Blender parts for the implants
+- [ ] Hub hooks: locked branch with boss silhouettes, Kessel's shelf, the Broker's tab; Pure ruleset off-switches; Modded boards only
+
 ---
 
 ## Tracking
@@ -297,3 +304,4 @@ These come after the v1.0 launch scope (M0–M9). They can be reordered, and M10
 | M17 Map 4: Undertow | Not started | |
 | M18 Map 5: The Glasshouse | Not started | |
 | M19 Cosmetics expansion | Not started | |
+| M20 Blackwall branch | Not started | Needs all ten bosses (after M18) |

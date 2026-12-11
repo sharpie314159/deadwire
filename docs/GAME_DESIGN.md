@@ -223,6 +223,8 @@ All Mk I values; Load / Static in brackets. "Active" costs Charge.
 
 (Name check: none of these may match an existing game's implant names. Rename if they do.)
 
+Post-game **Blackwall** implants are listed in §19.5.4.
+
 ### 9.6 Interplay with other systems
 - **Movement (§16):** legs and neural ware add options but never replace the movement set; Normal difficulty is beatable with none.
 - **Elements (§20):** Arc Knuckles are Electric; Heat Sink Weave and Insulated Skin counter fire and electric hazards; Threat Overlay reveals enemy affinities.
@@ -254,6 +256,8 @@ Targeting: aim at an enemy or device and activate; the quickhack locks the neare
 | **Pulse Wipe** | Short-range pulse that staggers every enemy within 8 m | 50 | 5 / 3 |
 
 Quickhacks also have Mk I–III tiers (longer duration, bigger radius, lower cost). Names are drafts and must not match any existing game's hack names.
+
+Post-game **Blackwall** quickhacks are listed in §19.5.5.
 
 ## 10. Power-ups (drops)
 
@@ -449,7 +453,7 @@ Persistent progression across all modes that encourages replaying. Everything sa
 - **Cipher Chips** (rare currency): from bosses, elite rounds and challenges. Used for capstone nodes and some cosmetics.
 
 ### 19.2 Tree structure
-Five branches (editable assumption). Each has ~12 nodes: small passives, a few **choice nodes** (pick A or B, respec allowed), and one **capstone**.
+Five branches (editable assumption), plus a sixth post-game branch, **the Blackwall** (§19.5). Each has ~12 nodes: small passives, a few **choice nodes** (pick A or B, respec allowed), and one **capstone**.
 
 | Branch | Theme | Example nodes |
 |---|---|---|
@@ -474,9 +478,80 @@ Five branches (editable assumption). Each has ~12 nodes: small passives, a few *
 - **Pure ruleset** toggle per mode: skill tree, loadout cyberware and Gunsmith stat parts off (cosmetics on; Ripperdoc installs stay). Leaderboards (§26) are split Pure / Modded.
 - Difficulty is tuned assuming **zero** skill points on Normal.
 
+### 19.5 The Blackwall branch (post-game)
+
+A sixth skill branch that opens only after the player has **beaten every boss**. It brings its own element, its own cyberware and its own quickhacks. Requested by Isaac (2026-12-11). Everything below except the name is **(editable assumption)**.
+
+**Naming rule:** "Blackwall" is a borrowed name (`CLAUDE.md` §10, key `wall`). Game text shows it through `{wall}`. Data ids, class names and file names use the neutral id **`quarantine`** (for example `skill_branch_quarantine.tres`, `element_quarantine.tres`, `QuarantineStatus`).
+
+#### 19.5.1 Unlock
+- **Gate:** defeat each of the ten named bosses at least once, in any mode and on any difficulty: the six launch bosses (§15.3) plus The Archivist, The Windlass, The Siphon and Patient Zero (§25). The hidden seventh boss is not required.
+- **In the world:** every boss kill drops a **Signal Core**, which goes into a profile list of boss ids. When the list is complete, the Broker compiles the cores into a key that lets dead-wired chrome run Blackwall code (`docs/STORY.md` §3). The branch then lights up on the skill terminal, Doc Kessel gets a Blackwall shelf, and the Broker gets a Blackwall tab.
+- **Progress shown:** the skill terminal shows the branch locked with ten boss silhouettes that fill in as you go.
+- **Data-driven:** each `BossData` has a `counts_for_quarantine_unlock` flag, and the gate reads that flag. A boss added later only counts if its flag is set, so players who already unlocked the branch keep it.
+- **Profile:** the boss-kill list and the branch unlock are new profile fields, so they need a versioned migration and a test (`CLAUDE.md` §1.10).
+
+#### 19.5.2 The branch
+About 12 nodes like the other branches: small passives, two choice nodes and one capstone. Nodes cost Skill Points plus **Cipher Chips**. They count against the normal equip limit, so taking Blackwall nodes means giving up others.
+
+| Node type | Examples |
+|---|---|
+| Passives | +10% {wall} status buildup; {wall} actives cost 10% less Static; Severed targets stay Severed 1 s longer |
+| Choice node | **Hard Seal** (Isolate also stops enemy movement for 0.5 s) *or* **Soft Seal** (Isolate spreads to one nearby enemy) |
+| Choice node | **Burn Book** (Purge refunds 10 Charge per status it consumes) *or* **Archive** (Purge keeps one status running instead of consuming it) |
+| Unlocks | The {wall} element in the Gunsmith; each {wall} implant and quickhack (§19.5.4, §19.5.5) |
+| Capstone | **Zero Day**: once per round, when Static hits 100% you don't Redline. Static drops to 0 and releases a {wall} pulse that Severs everything within 10 m |
+
+#### 19.5.3 The sixth element
+The Blackwall element works differently from the five base elements, which push statuses onto a target. It **cuts a target off from the Ghost Signal**: no healing, no buffs, no abilities, no help from other Wired. Colour: a black core with a cold violet rim and a hard-edged grid VFX. It has its own icon (§20.6).
+
+| Subtype | Effect |
+|---|---|
+| **Isolate** | Builds up the **Severed** status. A Severed enemy can't be healed (Menders), buffed (Screamers) or linked (Twin Sentinels' shield, Jammer fields), and loses its special ability for the duration (Glitcher blink, Capacitor charge, Leaper jump) |
+| **Purge** | Hits consume every status on the target (burning, frozen, wet, shocked...) for burst damage that grows with the number and strength of the statuses consumed |
+| **Firebreak** | Shots leave a short-lived grid wall segment where they land. The Wired can't cross it for 3 s; it stacks up to 3 segments |
+
+- **Affinities:** the Ghost Signal is the Wired's weak spot, so {wall} is ×1.5 against signal-heavy enemies (Glitcher, Jammer, Mender, the Ghost Choir, Patient Zero) and ×0.5 against pure-muscle ones (Hauler, The Klaxon). Everything else is ×1.0. The §20.2 cap still applies.
+- **Reactions** (they use the usual reaction cooldown):
+
+| Combination | Reaction | Effect |
+|---|---|---|
+| Severed + any base-element status | **Lockout** | That status can't decay or be cleansed for 4 s |
+| Purge on a target with 3 or more statuses | **Hard Reset** | The target staggers, and the Purge burst also hits enemies within 4 m |
+
+- **Budget:** {wall} ammo costs 3–4 Gunsmith budget points, more than base subtypes, so a {wall} build gives up stat parts.
+
+#### 19.5.4 Unique cyberware
+These implants are installed at the Ripperdoc in the Aerie only, not at in-match clinics. Each is unlocked by a branch node. Their hook is that they **use Static as a resource**: high Static powers them up, and some actives spend Static instead of Charge. That turns §9.4 from a risk into a fuel.
+
+| Slot | Implant | Effect | Load / Static |
+|---|---|---|---|
+| Optics | **Signal Lens** | Passive: see the Ghost Signal links between nearby Wired. Hitting a linked enemy with {wall} Severs its link partners a little too | 3 / 1 |
+| Neural | **Air Gap** | Passive: Static can't go past 89%, so no Redline. In exchange, Overdrive's damage bonus is +10% instead of +15% | 4 / 0 |
+| Arms | **Severance Spike** | Active: a forearm spike that applies a full Isolate stack and severs a limb on hit. Costs 25 **Static**, not Charge | 5 / 3 |
+| Skin | **Firebreak Mesh** | Passive: when you take damage at 70%+ Static, a Firebreak wall segment spawns behind you | 3 / 2 |
+| Core | **Quarantine Core** | Active: dump all your Static at once as a {wall} nova. Damage and radius scale with the Static spent; Charge cost 30 | 5 / −1 |
+
+#### 19.5.5 Unique quickhacks
+These are sold by the Broker in the Aerie and run in Cortex slots like other quickhacks (§9.9).
+
+| Quickhack | Effect | Charge | Load / Static |
+|---|---|---|---|
+| **Cutoff** | Fully Severs one target for 5 s | 25 | 3 / 2 |
+| **Wall Up** | Seals a doorway or window with a {wall} grid for 6 s; the Wired can't cross it | 35 | 4 / 2 |
+| **Dead Zone** | A 6 m area for 6 s where no enemy ability works and no Wired can be healed or buffed | 45 | 5 / 3 |
+| **Hard Reset** | Purges every status on the target and every enemy within 5 m (triggers Hard Reset reactions) | 40 | 4 / 3 |
+
+#### 19.5.6 Rules and guardrails
+- **Post-game only.** Normal difficulty is tuned with zero Blackwall content, as with the rest of the tree (§19.4).
+- **Pure ruleset:** the branch, {wall} ammo and {wall} implants are off. {wall} quickhacks are loadout items, so they are off in Pure too.
+- **Modes:** works in every mode with no mode checks (`CLAUDE.md` §1.7). Static Run can offer {wall} Salvage cards only to players who have the branch.
+- **Leaderboards:** Blackwall builds post to the Modded boards, like any skill-tree build (§26).
+- **Name check:** every node, implant and hack name here is original and must not match an existing game's.
+
 ## 20. Elemental system
 
-Five elements, each with subtypes. Elements add a second layer to every fight: pick the right element for the enemy and take bonus damage-out; pick wrong and you do less. Elements are **data-driven** (`ElementData`, `ElementSubtypeData`, `ElementChart`) so more can be added later.
+Five elements, each with subtypes, plus a sixth post-game element, **the Blackwall**, unlocked with its skill branch (§19.5.3). Elements add a second layer to every fight: pick the right element for the enemy and take bonus damage-out; pick wrong and you do less. Elements are **data-driven** (`ElementData`, `ElementSubtypeData`, `ElementChart`) so more can be added later.
 
 ### 20.1 Elements and subtypes (editable assumption)
 
@@ -489,6 +564,8 @@ Five elements, each with subtypes. Elements add a second layer to every fight: p
 | **Air** | Force and crowd control | **Gale** (knockback), **Vacuum** (pulls enemies into a cluster), **Sonic** (stagger that passes through cover, hits groups) |
 
 Each subtype has stat modifiers, a status effect, a Gunsmith budget cost, and a weapon-XP unlock.
+
+The post-game **Blackwall** element (subtypes Isolate, Purge, Firebreak) is defined in §19.5.3.
 
 ### 20.2 Damage rules
 - A hit is a **damage packet**: a physical part plus an elemental part (for example 80% kinetic, 20% elemental; the elemental share comes from the ammo and its subtype).

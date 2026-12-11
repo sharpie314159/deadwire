@@ -165,7 +165,7 @@ Do not re-open these without asking.
 | Modes at launch | Survival, Static Run (roguelike, one map with a shuffled layout), Gauntlet (boss rush, six bosses plus a hidden seventh) |
 | Gore | Dismemberment: limbs blow off, heads lose chunks; models reflect damage. Gore setting Full / Reduced / Off |
 | Elements | Fire, water, earth, electric, air, each with subtypes; bonus damage against enemies weak to an element (design doc §20) |
-| Skill tree | Both small boosts and sidegrades/unlocks, with a Pure ruleset toggle |
+| Skill tree | Both small boosts and sidegrades/unlocks, with a Pure ruleset toggle. Post-game sixth branch, the Blackwall, unlocked by beating every boss, with its own element, cyberware and quickhacks (added 2026-12-11, design doc §19.5) |
 | Platforms | Windows and Linux. Gamepad planned. No console or Steam Deck |
 | Money | **No purchases of any kind** (updated 2026-12-11). Cosmetics are earned only |
 | Steam | No Steam integration |
@@ -193,7 +193,7 @@ Isaac approved using these six setting terms (the Blackwall added 2026-12-11) fr
 | `clinic` | Ripperdoc | Chrome Clinic | The implant shop and in-match clinics, UI, signage |
 | `hack`, `hack_plural`, `hack_vendor` | Quickhack(s), Quickhack Vendor | Subroutine(s), Subroutine Broker | Hack programs, vendor stall, UI |
 | `av` | Zetatech AV | Corvid | The rooftop vehicle and its mission console |
-| `wall` | Blackwall | Quiet Line | The quarantine firewall around the sealed districts' networks (`docs/STORY.md` §3); lore, logs, UI, signage |
+| `wall` | Blackwall | Quiet Line | The quarantine firewall around the sealed districts' networks (`docs/STORY.md` §3), and the post-game skill branch, element, implants and quickhacks (design doc §19.5; neutral data id `quarantine`); lore, logs, UI, signage |
 
 **Rules**
 1. All six live in `data/localization/setting_names.json` (keys `corp`, `city`, `clinic`, `hack`, `hack_plural`, `hack_vendor`, `av`, `wall`) with two sets: `borrowed` (active) and `original`. Switching `active` to `original` renames the whole game.
