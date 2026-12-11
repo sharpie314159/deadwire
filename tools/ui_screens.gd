@@ -23,7 +23,8 @@ func _ready() -> void:
 	await _shot("02_settings")
 	settings.close()
 	for entry: Array in [["03_gunsmith", GunsmithPanel], ["04_skills", SkillPanel],
-			["05_cyberware", CyberwarePanel], ["06_contracts", RecordsPanel]]:
+			["05_cyberware", CyberwarePanel], ["06_contracts", RecordsPanel],
+			["08_stash", StashPanel], ["09_lobby", LobbyPanel]]:
 		var screen: Control = (entry[1] as GDScript).new()
 		title.add_child(screen)
 		await _shot(entry[0])

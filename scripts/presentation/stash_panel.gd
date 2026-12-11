@@ -28,9 +28,10 @@ func refresh() -> void:
 	var open: int = 0
 	for item: CosmeticData in items:
 		open += 1 if Wardrobe.is_unlocked(profile, item) else 0
-	header.text = "STASH   Level %d   Prestige %d   %s %d / %d" % [
-			MetaProgress.level(profile), MetaProgress.number(profile, "prestige"),
-			TITLES[page], open, items.size()]
+	header.text = "STASH"
+	list_title.text = "%s  %d / %d" % [str(TITLES[page]).to_upper(), open, items.size()]
+	set_stats([["Level", MetaProgress.level(profile)],
+			["Prestige", MetaProgress.number(profile, "prestige")]])
 	clear(list)
 	var worn: CosmeticData = Wardrobe.worn(profile, page)
 	button(list, "None" + ("   (worn)" if worn == null else ""), _wear.bind(&""))

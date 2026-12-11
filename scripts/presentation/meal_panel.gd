@@ -5,7 +5,8 @@ extends ProgressPanel
 
 func refresh() -> void:
 	var chosen: String = ProgressionService.profile.get("meal", "")
-	header.text = "FOOD COURT   One dish, for the next mission"
+	header.text = "FOOD COURT"
+	list_title.text = "ONE DISH, FOR THE NEXT MISSION"
 	clear(list)
 	for dish: String in Meals.DISHES:
 		var entry: Array = Meals.DISHES[dish]

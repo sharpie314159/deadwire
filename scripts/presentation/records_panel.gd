@@ -18,7 +18,7 @@ func build() -> void:
 			["Achievements", &"achievements"], ["Leaderboards", &"boards"]]:
 		var title: String = entry[0]
 		var wanted: StringName = entry[1]
-		button(tabs, title, func() -> void:
+		button(tabs, title.to_upper(), func() -> void:
 			page = wanted
 			refresh()
 			focus_first())
@@ -27,6 +27,8 @@ func build() -> void:
 ## Your best runs, then friends' cards, board by board.
 func _refresh_boards() -> void:
 	header.text = "LEADERBOARDS"
+	list_title.text = "BOARDS"
+	detail_title.text = "SCORE CARD"
 	clear(list)
 	var any: bool = false
 	for which: String in [LeaderboardStore.LOCAL, LeaderboardStore.FRIENDS]:
@@ -139,19 +141,25 @@ func _refresh_achievements() -> void:
 		var done: bool = tracker.is_unlocked(data.id)
 		earned += int(done)
 		var text: String = "??????"
-		if done:
-			text = "[x] %s: %s" % [data.title, data.description]
-		elif not data.is_hidden():
-			text = "%s: %s   (%d / %d)" % [data.title, data.description,
-					mini(tracker.value(data.stat), data.goal), data.goal]
-		button(list, text, func() -> void: pass)
-	header.text = "ACHIEVEMENTS   %d / %d" % [earned, AchievementTracker.all().size()]
+		if done or not data.is_hidden():
+			text = "%s: %s" % [data.title, data.description]
+			var row: Button = progress_row(list, text, data.goal if done
+					else tracker.value(data.stat), data.goal, func() -> void: pass)
+			if done:
+				row.add_theme_color_override(&"font_color", NeonTheme.GOOD)
+		else:
+			button(list, text, func() -> void: pass)
+	header.text = "ACHIEVEMENTS"
+	list_title.text = "EARNED %d / %d" % [earned, AchievementTracker.all().size()]
+	detail_title.text = "REWARDS"
 	detail.text = "Every reward is cosmetic."
 
 
 ## Every quest and secret: named once done, a silhouette until then.
 func _refresh_secrets() -> void:
 	header.text = "SECRETS"
+	list_title.text = "QUESTS"
+	detail_title.text = "CLUES"
 	clear(list)
 	var done: Array = ProgressionService.profile.get("quests_done", [])
 	var files: PackedStringArray = ResourceLoader.list_directory("res://data/quests")
@@ -168,6 +176,10 @@ func _refresh_secrets() -> void:
 
 
 func refresh() -> void:
+	var profile_now: Dictionary = ProgressionService.profile
+	set_stats([["Chips", MetaProgress.number(profile_now, "chips")],
+			["Prestige", MetaProgress.number(profile_now, "prestige")]])
+	UiKit.light_tab(tabs, [&"contracts", &"secrets", &"achievements", &"boards"].find(page))
 	if page == &"secrets":
 		_refresh_secrets()
 		return
@@ -179,8 +191,9 @@ func refresh() -> void:
 		_refresh_achievements()
 		return
 	var profile: Dictionary = ProgressionService.profile
-	header.text = "CONTRACTS   Chips %d   Prestige %d" % [
-			MetaProgress.number(profile, "chips"), MetaProgress.number(profile, "prestige")]
+	header.text = "CONTRACTS"
+	list_title.text = "ACTIVE CONTRACTS"
+	detail_title.text = "PAYOUT"
 	clear(list)
 	var counters: Dictionary = profile["counters"]
 	var date: Dictionary = Time.get_date_dict_from_system()
@@ -193,9 +206,8 @@ func refresh() -> void:
 		var done: int = 0 if state.get("key", "") != key \
 				else MetaProgress.number(state, "progress")
 		var goal: int = challenge[2]
-		button(list, "%s: %d %s   (%d / %d)" % [
-				entry[0], goal, challenge[1], mini(done, goal), goal],
-				func() -> void: pass)
+		progress_row(list, "%s: %d %s" % [str(entry[0]).to_upper(), goal, challenge[1]],
+				done, goal, func() -> void: pass)
 	for challenge: Array in MetaProgress.CHALLENGES:
 		var key: String = challenge[0]
 		var count: int = MetaProgress.number(counters, key)
@@ -204,6 +216,7 @@ func refresh() -> void:
 			target = step
 			if count < step:
 				break
-		button(list, "%s   %d / %d" % [challenge[1], mini(count, target), target],
-				func() -> void: pass)
-	detail.text = "Finish contracts to earn Cipher Chips."
+		progress_row(list, str(challenge[1]), count, target, func() -> void: pass)
+	detail.text = ("Finish contracts to earn Cipher Chips.\n\nToday's contract pays %d, "
+			+ "this week's pays %d. Lifetime contracts pay more at every step.") % [
+			MetaProgress.DAILY_CHIPS, MetaProgress.WEEKLY_CHIPS]

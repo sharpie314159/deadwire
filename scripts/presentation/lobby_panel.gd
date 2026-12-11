@@ -20,20 +20,18 @@ var _start: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var back: ColorRect = ColorRect.new()
-	back.color = Color(0.03, 0.04, 0.07)
-	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(back)
+	add_child(NeonBackdrop.new())
+	var frame: PanelContainer = UiKit.panel(&"NeonPanel", self)
+	frame.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	frame.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	frame.grow_vertical = Control.GROW_DIRECTION_BOTH
 	var rows: VBoxContainer = VBoxContainer.new()
-	rows.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	rows.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	rows.grow_vertical = Control.GROW_DIRECTION_BOTH
-	rows.custom_minimum_size.x = 560.0
+	rows.custom_minimum_size.x = 620.0
 	rows.add_theme_constant_override("separation", 12)
-	add_child(rows)
+	frame.add_child(rows)
 	var title: Label = Label.new()
-	title.text = "Co-op (2 to 4)"
-	title.add_theme_font_size_override("font_size", 32)
+	title.text = "CO-OP  //  2 TO 4"
+	title.theme_type_variation = &"ScreenTitle"
 	rows.add_child(title)
 	_name = _field(rows, "Your name", Settings.player_name)
 	_address = _field(rows, "Host address", "127.0.0.1")

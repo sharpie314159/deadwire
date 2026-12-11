@@ -47,7 +47,8 @@ func offer(who: PlayerSim, coming: String, rng: RandomNumberGenerator) -> void:
 func refresh() -> void:
 	if player == null:
 		return
-	header.text = "ARMOURY BREAK   Next: %s" % next_title
+	header.text = "ARMOURY BREAK"
+	set_stats([["Next", next_title]])
 	clear(list)
 	for id: String in _offer:
 		var entry: Array = BUFFS[id]

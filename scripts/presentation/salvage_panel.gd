@@ -10,7 +10,8 @@ var system: SalvageSystem
 func refresh() -> void:
 	if system == null:
 		return
-	header.text = "SALVAGE   Choose one"
+	header.text = "SALVAGE"
+	list_title.text = "CHOOSE ONE"
 	clear(list)
 	for card: SalvageCardData in system.current:
 		var tag: String = "%s%s" % [RARITY[card.rarity], ", cursed" if card.curse else ""]
