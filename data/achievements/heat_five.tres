@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"heat_five"
+title = "Meltdown"
+description = "Clear a Static Run at Heat 5"
+tier = 2
+stat = &"best_heat"
+goal = 5
+reward = &"card_heat_five"
+order = 52

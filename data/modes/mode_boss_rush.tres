@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="GameModeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_mode_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/systems/modes/boss_rush_mode.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/core/boss_data.gd" id="boss"]
+[ext_resource type="Resource" path="res://data/weapons/weapon_tally9.tres" id="w1"]
+[ext_resource type="Resource" path="res://data/weapons/weapon_breaker.tres" id="w2"]
+[ext_resource type="Resource" path="res://data/bosses/boss_klaxon.tres" id="boss_klaxon"]
+[ext_resource type="Resource" path="res://data/bosses/boss_brood.tres" id="boss_brood"]
+[ext_resource type="Resource" path="res://data/bosses/boss_lineman.tres" id="boss_lineman"]
+[ext_resource type="Resource" path="res://data/bosses/boss_sentinel_a.tres" id="boss_sentinel_a"]
+[ext_resource type="Resource" path="res://data/bosses/boss_metronome.tres" id="boss_metronome"]
+[ext_resource type="Resource" path="res://data/bosses/boss_choir.tres" id="boss_choir"]
+[ext_resource type="Resource" path="res://data/bosses/boss_operator.tres" id="boss_operator"]
+
+[resource]
+script = ExtResource("1")
+id = &"boss_rush"
+display_name = "Gauntlet"
+controller = ExtResource("2")
+map_ids = Array[StringName]([&"gauntlet"])
+starting_weapons = Array[Resource]([ExtResource("w1"), ExtResource("w2")])
+economy_enabled = false
+wall_buys_enabled = false
+cache_enabled = false
+pick_weapons = true
+bosses = Array[ExtResource("boss")]([ExtResource("boss_klaxon"), ExtResource("boss_brood"), ExtResource("boss_lineman"), ExtResource("boss_sentinel_a"), ExtResource("boss_metronome"), ExtResource("boss_choir")])
+secret_boss = ExtResource("boss_operator")

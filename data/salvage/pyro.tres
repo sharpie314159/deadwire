@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[resource]
+script = ExtResource("card")
+id = &"pyro"
+title = "Pyromaniac"
+description = "Killing a burning enemy ignites its neighbours"
+rarity = 1
+max_stacks = 1
+tags = PackedStringArray("Fire")
+effect = &"pyro"
+amount = 1.0

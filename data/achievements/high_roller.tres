@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"high_roller"
+title = "High Roller"
+description = "Hold 10,000 points at once"
+tier = 1
+stat = &"best_points"
+goal = 10000
+reward = &"card_high_roller"
+order = 57

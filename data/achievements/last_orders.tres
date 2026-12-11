@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"last_orders"
+title = "Last Orders"
+description = "Light the lanterns"
+tier = 3
+stat = &"quest_lanterns"
+goal = 1
+reward = &"card_last_orders"
+order = 43

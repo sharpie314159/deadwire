@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_block.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/weapons/weapon_breaker_base.glb" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/breaker_fire.wav" id="4"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+values = Dictionary[StringName, float]({
+&"weapon.aim_spread_multiplier": 0.65,
+&"weapon.aim_time": 0.22,
+&"weapon.aim_zoom": 0.88,
+&"weapon.recoil_up_degrees": 5.0,
+&"weapon.recoil_side_degrees": 1.2,
+&"weapon.force": 3.0,
+&"weapon.damage": 30.0,
+&"weapon.pellets": 8.0,
+&"weapon.head_multiplier": 1.5,
+&"weapon.limb_multiplier": 0.75,
+&"weapon.rounds_per_minute": 70.0,
+&"weapon.mag_size": 6.0,
+&"weapon.reserve": 30.0,
+&"weapon.reload_time": 0.5,
+&"weapon.spread_degrees": 4.0,
+&"weapon.range": 40.0,
+&"weapon.falloff_start": 6.0,
+&"weapon.falloff_end": 18.0,
+&"weapon.falloff_minimum": 0.25
+})
+
+[resource]
+script = ExtResource("1")
+id = &"breaker"
+display_name = "Breaker"
+overclock_name = "Breaker Mk II: Housebreaker"
+fire_mode = 0
+reload_one_at_a_time = true
+stats = SubResource("stats")
+view_model = ExtResource("3")
+aim_distance = 0.68
+fire_sound = ExtResource("4")
+sight_height = 0.108
+muzzle_offset = Vector3(0, 0.075, -0.575)
+right_hand = Vector3(0, -0.04, 0.055)
+left_hand = Vector3(0, 0.027, -0.29)
+right_hand_part = &"Breaker"
+left_hand_part = &"BreakerPump"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"black_mirror"
+display_name = "Black Mirror"
+pattern = 0
+base = Color(0.03, 0.03, 0.04, 1)
+accent = Color(0.02, 0.02, 0.03, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 1.0
+requirement = &"level"
+amount = 20
+order = 35

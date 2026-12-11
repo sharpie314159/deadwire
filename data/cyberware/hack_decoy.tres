@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CyberwareData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cyberware_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hack_decoy"
+display_name = "Decoy Beacon"
+slot = &"cortex"
+description = "Enemies near the beacon stop to listen"
+install_cost = 2500
+load_cost = 3
+static_load = 2
+unlock_chips = 6
+modifiers = Array[ExtResource("2")]([])
+revives = 0
+perk = &""
+ability = &"decoy"
+charge_cost = 30.0
+cooldown = 12.0
+duration = 6.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cosmetic_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"trail_cyan"
+kind = &"trail"
+title = "Cyan streak"
+how = "Reach level 3"
+stat = &"level"
+goal = 3
+colour = Color(0.1, 0.9, 1.0, 1)
+order = 41

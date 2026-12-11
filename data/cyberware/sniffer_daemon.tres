@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CyberwareData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cyberware_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sniffer_daemon"
+display_name = "Sniffer Daemon"
+slot = &"cortex"
+description = "Secrets nearby glow"
+install_cost = 1500
+load_cost = 2
+static_load = 0
+unlock_chips = 4
+modifiers = Array[ExtResource("2")]([])
+revives = 0
+perk = &"secret_glow"
+ability = &""
+charge_cost = 0.0
+cooldown = 1.0
+duration = 0.0

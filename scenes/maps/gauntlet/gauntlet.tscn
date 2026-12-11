@@ -1,0 +1,427 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_map.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_red_lantern.glb" id="2"]
+[ext_resource type="Script" path="res://scripts/systems/shoot_target.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/presentation/map_dressing.gd" id="4"]
+
+[sub_resource type="Environment" id="Environment_night"]
+background_mode = 1\nbackground_color = Color(0.03, 0.02, 0.06, 1)\nambient_light_source = 2\nambient_light_color = Color(0.4, 0.4, 0.6, 1)\nambient_light_energy = 0.9\nglow_enabled = true\nfog_enabled = true\nfog_light_color = Color(0.15, 0.05, 0.2, 1)\nfog_density = 0.012
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_nav"]
+agent_radius = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40_0p5_40"]
+size = Vector3(40, 0.5, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.16, 0.18, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_40_0p5_40floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(40, 0.5, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40_4_0p5"]
+size = Vector3(40, 4, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grey"]
+albedo_color = Color(0.29, 0.32, 0.38, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_40_4_0p5grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(40, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0p5_4_40"]
+size = Vector3(0.5, 4, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0p5_4_40grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(0.5, 4, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3_1p4_3"]
+size = Vector3(3, 1.4, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3_1p4_3grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(3, 1.4, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4_1_1"]
+size = Vector3(4, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4_1_1grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(4, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1_1_4"]
+size = Vector3(1, 1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1_1_4grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(1, 1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_36_0p5_36"]
+size = Vector3(36, 0.5, 36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36_0p5_36floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(36, 0.5, 36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_36_4_0p5"]
+size = Vector3(36, 4, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36_4_0p5grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(36, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0p5_4_36"]
+size = Vector3(0.5, 4, 36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0p5_4_36grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(0.5, 4, 36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4_1p4_4"]
+size = Vector3(4, 1.4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4_1p4_4grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(4, 1.4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0p5_0p6_0p5"]
+size = Vector3(0.5, 0.6, 0.5)
+
+[node name="Gauntlet" type="Node3D" node_paths=PackedStringArray("player_spawn", "navigation")]
+script = ExtResource("1")
+player_spawn = NodePath("PlayerSpawn")
+navigation = NodePath("Navigation")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_night")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8, -0.36, 0.48, 0, 0.8, 0.6, -0.6, -0.48, 0.64, 0, 10, 0)
+light_color = Color(0.6, 0.65, 1, 1)
+light_energy = 0.5
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 14)
+
+[node name="BossSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -13)
+
+[node name="FinalPlayer" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0.1, 14)
+
+[node name="FinalSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0.1, -10)
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_nav")
+
+[node name="PlazaFloor" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaFloor"]
+shape = SubResource("BoxShape3D_40_0p5_40")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaFloor"]
+mesh = SubResource("BoxMesh_40_0p5_40floor")
+
+[node name="PlazaWallN" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -20.25)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaWallN"]
+shape = SubResource("BoxShape3D_40_4_0p5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaWallN"]
+mesh = SubResource("BoxMesh_40_4_0p5grey")
+
+[node name="PlazaWallS" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 20.25)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaWallS"]
+shape = SubResource("BoxShape3D_40_4_0p5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaWallS"]
+mesh = SubResource("BoxMesh_40_4_0p5grey")
+
+[node name="PlazaWallW" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 2, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaWallW"]
+shape = SubResource("BoxShape3D_0p5_4_40")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaWallW"]
+mesh = SubResource("BoxMesh_0p5_4_40grey")
+
+[node name="PlazaWallE" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 2, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaWallE"]
+shape = SubResource("BoxShape3D_0p5_4_40")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaWallE"]
+mesh = SubResource("BoxMesh_0p5_4_40grey")
+
+[node name="PlazaCover0" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7, -6)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaCover0"]
+shape = SubResource("BoxShape3D_3_1p4_3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaCover0"]
+mesh = SubResource("BoxMesh_3_1p4_3grey")
+
+[node name="PlazaCover1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.7, -6)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaCover1"]
+shape = SubResource("BoxShape3D_3_1p4_3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaCover1"]
+mesh = SubResource("BoxMesh_3_1p4_3grey")
+
+[node name="PlazaCover2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.7, 8)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaCover2"]
+shape = SubResource("BoxShape3D_3_1p4_3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaCover2"]
+mesh = SubResource("BoxMesh_3_1p4_3grey")
+
+[node name="PlazaCover3" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.7, 8)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaCover3"]
+shape = SubResource("BoxShape3D_3_1p4_3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaCover3"]
+mesh = SubResource("BoxMesh_3_1p4_3grey")
+
+[node name="PlazaCover4" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaCover4"]
+shape = SubResource("BoxShape3D_4_1_1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaCover4"]
+mesh = SubResource("BoxMesh_4_1_1grey")
+
+[node name="PlazaCover5" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.5, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaCover5"]
+shape = SubResource("BoxShape3D_1_1_4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaCover5"]
+mesh = SubResource("BoxMesh_1_1_4grey")
+
+[node name="PlazaCover6" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.5, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaCover6"]
+shape = SubResource("BoxShape3D_1_1_4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaCover6"]
+mesh = SubResource("BoxMesh_1_1_4grey")
+
+[node name="PlazaCover7" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/PlazaCover7"]
+shape = SubResource("BoxShape3D_4_1_1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PlazaCover7"]
+mesh = SubResource("BoxMesh_4_1_1grey")
+
+[node name="PlazaLight0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.6, -10)
+light_color = Color(1, 0.17, 0.84, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="PlazaLight1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.6, -10)
+light_color = Color(0.16, 0.89, 0.95, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="PlazaLight2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.6, 10)
+light_color = Color(1, 0.65, 0.19, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="PlazaLight3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.6, 10)
+light_color = Color(0.6, 0.35, 1, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="FinalFloor" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, -0.25, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalFloor"]
+shape = SubResource("BoxShape3D_36_0p5_36")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalFloor"]
+mesh = SubResource("BoxMesh_36_0p5_36floor")
+
+[node name="FinalWallN" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 2, -18.25)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalWallN"]
+shape = SubResource("BoxShape3D_36_4_0p5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalWallN"]
+mesh = SubResource("BoxMesh_36_4_0p5grey")
+
+[node name="FinalWallS" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 2, 18.25)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalWallS"]
+shape = SubResource("BoxShape3D_36_4_0p5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalWallS"]
+mesh = SubResource("BoxMesh_36_4_0p5grey")
+
+[node name="FinalWallW" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.75, 2, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalWallW"]
+shape = SubResource("BoxShape3D_0p5_4_36")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalWallW"]
+mesh = SubResource("BoxMesh_0p5_4_36grey")
+
+[node name="FinalWallE" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.25, 2, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalWallE"]
+shape = SubResource("BoxShape3D_0p5_4_36")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalWallE"]
+mesh = SubResource("BoxMesh_0p5_4_36grey")
+
+[node name="FinalCover0" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0.7, -8)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalCover0"]
+shape = SubResource("BoxShape3D_4_1p4_4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalCover0"]
+mesh = SubResource("BoxMesh_4_1p4_4grey")
+
+[node name="FinalCover1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0.7, -8)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalCover1"]
+shape = SubResource("BoxShape3D_4_1p4_4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalCover1"]
+mesh = SubResource("BoxMesh_4_1p4_4grey")
+
+[node name="FinalCover2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0.7, 8)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalCover2"]
+shape = SubResource("BoxShape3D_4_1p4_4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalCover2"]
+mesh = SubResource("BoxMesh_4_1p4_4grey")
+
+[node name="FinalCover3" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0.7, 8)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/FinalCover3"]
+shape = SubResource("BoxShape3D_4_1p4_4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FinalCover3"]
+mesh = SubResource("BoxMesh_4_1p4_4grey")
+
+[node name="FinalLight0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 3.6, -10)
+light_color = Color(1, 0.17, 0.84, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="FinalLight1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 3.6, -10)
+light_color = Color(0.16, 0.89, 0.95, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="FinalLight2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 3.6, 10)
+light_color = Color(1, 0.65, 0.19, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="FinalLight3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 3.6, 10)
+light_color = Color(0.6, 0.35, 1, 1)
+light_energy = 2.0
+omni_range = 16.0
+
+[node name="Omen_1" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 2.8, -15)
+script = ExtResource("3")
+trigger_id = &"omen_1"
+
+[node name="Collision" type="CollisionShape3D" parent="Omen_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("BoxShape3D_0p5_0p6_0p5")
+
+[node name="Model" parent="Omen_1" instance=ExtResource("2")]
+
+[node name="Omen_2" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 2.8, 4)
+script = ExtResource("3")
+trigger_id = &"omen_2"
+
+[node name="Collision" type="CollisionShape3D" parent="Omen_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("BoxShape3D_0p5_0p6_0p5")
+
+[node name="Model" parent="Omen_2" instance=ExtResource("2")]
+
+[node name="Omen_3" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 19.4)
+script = ExtResource("3")
+trigger_id = &"omen_3"
+
+[node name="Collision" type="CollisionShape3D" parent="Omen_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("BoxShape3D_0p5_0p6_0p5")
+
+[node name="Model" parent="Omen_3" instance=ExtResource("2")]
+
+[node name="Dressing" type="Node3D" parent="." node_paths=PackedStringArray("map", "environment")]
+script = ExtResource("4")
+map = NodePath("..")
+environment = NodePath("../WorldEnvironment")

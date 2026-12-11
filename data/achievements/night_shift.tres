@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"night_shift"
+title = "Night Shift"
+description = "Reach round 10"
+tier = 0
+stat = &"best_round"
+goal = 10
+reward = &""
+order = 1

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sodium_stripe"
+display_name = "Sodium Stripe"
+pattern = 1
+base = Color(0.12, 0.09, 0.06, 1)
+accent = Color(1.0, 0.65, 0.19, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.0
+requirement = &"kills"
+amount = 500
+order = 20

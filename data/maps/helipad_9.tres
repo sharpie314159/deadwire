@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/map_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"helipad_9"
+display_name = "Helipad 9"
+description = "A rooftop in a storm, a forest of antennae and one AV that never came back."
+modes = Array[StringName]([&"survival", &"static_run"])
+unlock_round = 20
+unlock_after = &"cold_aisle"
+unlock_hint = "Reach round 20 on Cold Aisle"
+order = 2
+footprint = Array[Rect2]([Rect2(-11, -8, 22, 16), Rect2(-29, -4, 18, 8), Rect2(11, -12, 18, 20), Rect2(-11, -30, 22, 22), Rect2(-7, -44, 14, 14)])

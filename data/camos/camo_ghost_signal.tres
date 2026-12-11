@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"camo_ghost_signal"
+display_name = "Ghost Signal"
+pattern = 6
+base = Color(0.1, 0.02, 0.12, 1)
+accent = Color(1.0, 0.2, 0.9, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.0
+requirement = &"secret"
+amount = 0
+order = 14

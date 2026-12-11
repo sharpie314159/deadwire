@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_data.gd" id="boss"]
+[ext_resource type="Script" path="res://scripts/core/boss_attack_data.gd" id="attack"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemies/boss_operator.tscn" id="scene"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("attack")
+kind = 2
+title = "Drop Call"
+telegraph = 0.5
+cooldown = 4.0
+radius = 1.5
+damage = 40.0
+reach_min = 3.0
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("attack")
+kind = 5
+title = "Dead Lines"
+telegraph = 0.9
+cooldown = 7.0
+radius = 2.0
+damage = 35.0
+count = 6
+
+[sub_resource type="Resource" id="a2"]
+script = ExtResource("attack")
+kind = 4
+title = "Open Circuit"
+telegraph = 0.4
+cooldown = 10.0
+radius = 1.1
+damage = 30.0
+seconds = 6.0
+
+[sub_resource type="Resource" id="a3"]
+script = ExtResource("attack")
+kind = 6
+title = "Redial"
+telegraph = 0.7
+cooldown = 9.0
+radius = 5.0
+damage = 30.0
+count = 3
+
+[resource]
+script = ExtResource("boss")
+id = &"boss_operator"
+scene = ExtResource("scene")
+title = "The Dead Operator"
+health = 10000.0
+body_scale = 1.2
+height = 2.16
+speed_multiplier = 1.7
+attack_damage = 40.0
+attack_range = 1.8
+attack_windup = 0.7
+max_alive = 1
+bonus_points = 1000
+weak_location = &"head"
+weak_hint = "it never stands still"
+attacks = Array[ExtResource("attack")]([SubResource("a0"), SubResource("a1"), SubResource("a2"), SubResource("a3")])
+phase_affinities = PackedStringArray("boss_metronome", "boss_klaxon", "boss_brood")

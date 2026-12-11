@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/map_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glasshouse"
+display_name = "The Glasshouse"
+description = "Where Strain G began. Atrium, labs and the vault under them."
+modes = Array[StringName]([&"survival", &"static_run"])
+unlock_round = 20
+unlock_after = &"undertow"
+unlock_hint = "Reach round 20 in Undertow"
+order = 4
+footprint = Array[Rect2]([Rect2(-12, -10, 24, 20), Rect2(-28, -10, 16, 16), Rect2(12, -10, 16, 16), Rect2(-8, -26, 16, 16), Rect2(-12, -46, 24, 20)])

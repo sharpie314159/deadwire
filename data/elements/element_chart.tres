@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="ElementChart" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/element_chart.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weak = Dictionary[StringName, PackedStringArray]({
+&"scuttler": PackedStringArray("fire", "air"),
+&"plated_husk": PackedStringArray("shrapnel", "seismic", "corrosive"),
+&"capacitor": PackedStringArray("water"),
+&"glitcher": PackedStringArray("electric"),
+&"boss_klaxon": PackedStringArray("earth"),
+&"boss_brood": PackedStringArray("fire"),
+&"boss_lineman": PackedStringArray("water"),
+&"boss_sentinel_a": PackedStringArray("fire"),
+&"boss_sentinel_b": PackedStringArray("water"),
+&"boss_metronome": PackedStringArray("electric"),
+&"egg_sac": PackedStringArray("fire"),
+&"spitter": PackedStringArray("fire"),
+&"leaper": PackedStringArray("seismic"),
+&"screamer": PackedStringArray("fire"),
+&"shieldbearer": PackedStringArray("electric"),
+&"frostbound": PackedStringArray("fire"),
+&"gnats": PackedStringArray("electric"),
+&"hauler": PackedStringArray("electric"),
+&"mender": PackedStringArray("fire"),
+&"jammer": PackedStringArray("water"),
+&"boss_archivist": PackedStringArray("fire"),
+&"boss_windlass": PackedStringArray("seismic"),
+&"boss_siphon": PackedStringArray("electric")
+})
+resist = Dictionary[StringName, PackedStringArray]({
+&"scuttler": PackedStringArray("earth"),
+&"plated_husk": PackedStringArray("fire"),
+&"capacitor": PackedStringArray("electric"),
+&"glitcher": PackedStringArray("air"),
+&"boss_klaxon": PackedStringArray("air"),
+&"boss_brood": PackedStringArray("water"),
+&"boss_lineman": PackedStringArray("electric"),
+&"boss_sentinel_a": PackedStringArray("water"),
+&"boss_sentinel_b": PackedStringArray("fire"),
+&"boss_metronome": PackedStringArray("earth"),
+&"spitter": PackedStringArray("water"),
+&"leaper": PackedStringArray("air"),
+&"screamer": PackedStringArray("air"),
+&"shieldbearer": PackedStringArray("earth"),
+&"frostbound": PackedStringArray("water"),
+&"gnats": PackedStringArray("earth"),
+&"hauler": PackedStringArray("air"),
+&"mender": PackedStringArray("water"),
+&"jammer": PackedStringArray("electric"),
+&"boss_archivist": PackedStringArray("water"),
+&"boss_windlass": PackedStringArray("air"),
+&"boss_siphon": PackedStringArray("water")
+})

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ultraviolet"
+display_name = "Ultraviolet"
+pattern = 6
+base = Color(0.05, 0.0, 0.12, 1)
+accent = Color(0.6, 0.2, 1.0, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.2
+requirement = &"overclocked_kills"
+amount = 400
+order = 30

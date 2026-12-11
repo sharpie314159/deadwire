@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="GameModeData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_mode_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/systems/modes/static_run_mode.gd" id="2"]
+[ext_resource type="Resource" path="res://data/weapons/weapon_tally9.tres" id="3"]
+[ext_resource type="Resource" path="res://data/modes/round_curve_survival.tres" id="4"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_husk.tres" id="5"]
+[ext_resource type="Resource" path="res://data/config/economy.tres" id="6"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_scuttler.tres" id="7"]
+[ext_resource type="Script" path="res://scripts/core/enemy_data.gd" id="8"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_plated_husk.tres" id="9"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_capacitor.tres" id="10"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_glitcher.tres" id="11"]
+[ext_resource type="Script" path="res://scripts/core/boss_data.gd" id="boss"]
+[ext_resource type="Resource" path="res://data/bosses/boss_klaxon.tres" id="boss_klaxon"]
+[ext_resource type="Resource" path="res://data/bosses/boss_lineman.tres" id="boss_lineman"]
+[ext_resource type="Resource" path="res://data/bosses/boss_metronome.tres" id="boss_metronome"]
+
+[resource]
+script = ExtResource("1")
+id = &"static_run"
+display_name = "Static Run"
+controller = ExtResource("2")
+map_ids = Array[StringName]([&"lantern_row", &"cold_aisle", &"helipad_9", &"undertow", &"glasshouse", &"test_room", &"test_map", &"stress"])
+starting_weapons = [ExtResource("3")]
+round_curve = ExtResource("4")
+enemy = ExtResource("5")
+swarm_enemy = ExtResource("7")
+extra_enemies = Array[ExtResource("8")]([ExtResource("9"), ExtResource("10"), ExtResource("11")])
+economy = ExtResource("6")
+event_bosses = Array[ExtResource("boss")]([ExtResource("boss_klaxon"), ExtResource("boss_lineman"), ExtResource("boss_metronome")])
+salvage_run = true
+quests_enabled = false

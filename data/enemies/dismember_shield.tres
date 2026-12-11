@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="DismemberData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/dismember_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/part_data.gd" id="2"]
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+id = &"head"
+health_fraction = 0.0
+sever_force = 2.5
+needs_kill = true
+
+[sub_resource type="Resource" id="crown"]
+script = ExtResource("2")
+id = &"crown"
+parent = &"head"
+health_fraction = 0.35
+sever_force = 1.0
+
+[sub_resource type="Resource" id="jaw"]
+script = ExtResource("2")
+id = &"jaw"
+parent = &"head"
+health_fraction = 0.65
+sever_force = 1.0
+
+[sub_resource type="Resource" id="upper_arm_l"]
+script = ExtResource("2")
+id = &"upper_arm_l"
+health_fraction = 0.45
+sever_force = 2.0
+
+[sub_resource type="Resource" id="forearm_l"]
+script = ExtResource("2")
+id = &"forearm_l"
+parent = &"upper_arm_l"
+health_fraction = 0.28
+sever_force = 1.0
+
+[sub_resource type="Resource" id="thigh_l"]
+script = ExtResource("2")
+id = &"thigh_l"
+health_fraction = 0.55
+sever_force = 2.0
+
+[sub_resource type="Resource" id="shin_l"]
+script = ExtResource("2")
+id = &"shin_l"
+parent = &"thigh_l"
+health_fraction = 0.35
+sever_force = 1.0
+
+[sub_resource type="Resource" id="upper_arm_r"]
+script = ExtResource("2")
+id = &"upper_arm_r"
+health_fraction = 0.45
+sever_force = 2.0
+
+[sub_resource type="Resource" id="forearm_r"]
+script = ExtResource("2")
+id = &"forearm_r"
+parent = &"upper_arm_r"
+health_fraction = 0.28
+sever_force = 1.0
+
+[sub_resource type="Resource" id="thigh_r"]
+script = ExtResource("2")
+id = &"thigh_r"
+health_fraction = 0.55
+sever_force = 2.0
+
+[sub_resource type="Resource" id="shin_r"]
+script = ExtResource("2")
+id = &"shin_r"
+parent = &"thigh_r"
+health_fraction = 0.35
+sever_force = 1.0
+
+[sub_resource type="Resource" id="shield"]
+script = ExtResource("2")
+id = &"plate_shield"
+parent = &"forearm_l"
+health_fraction = 99.0
+sever_force = 99.0
+
+[resource]
+script = ExtResource("1")
+parts = Array[ExtResource("2")]([SubResource("head"), SubResource("crown"), SubResource("jaw"), SubResource("upper_arm_l"), SubResource("forearm_l"), SubResource("thigh_l"), SubResource("shin_l"), SubResource("upper_arm_r"), SubResource("forearm_r"), SubResource("thigh_r"), SubResource("shin_r"), SubResource("shield")])
+also_damages = Dictionary[StringName, PackedStringArray]({
+&"head": PackedStringArray("crown", "jaw")
+})

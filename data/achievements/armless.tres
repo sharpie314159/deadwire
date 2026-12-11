@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"armless"
+title = "Armless Argument"
+description = "Sever 500 arms"
+tier = 1
+stat = &"severed_arms"
+goal = 500
+reward = &"card_armless"
+order = 30

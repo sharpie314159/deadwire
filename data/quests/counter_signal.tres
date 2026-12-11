@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/quest_step_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/bosses/boss_choir.tres" id="3"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2")
+id = &"shards"
+hint = "Collect three data shards"
+kind = 0
+triggers = Array[StringName]([&"shard_atrium", &"shard_drains", &"shard_spire"])
+defend_seconds = 60.0
+needs_power = false
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+id = &"dish"
+hint = "Re-aim the uplink dish on the spire"
+kind = 0
+triggers = Array[StringName]([&"uplink_dish"])
+defend_seconds = 60.0
+needs_power = true
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+id = &"broadcast"
+hint = "Start the broadcast and hold out"
+kind = 1
+triggers = Array[StringName]([&"uplink_console"])
+defend_seconds = 60.0
+needs_power = false
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+id = &"choir"
+hint = "Silence what answered"
+kind = 2
+triggers = Array[StringName]([&"uplink_dish"])
+defend_seconds = 60.0
+needs_power = false
+boss = ExtResource("3")
+
+[resource]
+script = ExtResource("1")
+id = &"counter_signal"
+title = "Counter-signal"
+is_main = true
+steps = Array[ExtResource("2")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3")])
+reward_points = 5000
+reward_cosmetic = &"camo_ghost_signal"

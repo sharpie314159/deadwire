@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/dismember_husk.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemies/frostbound.tscn" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"frostbound"
+scene = ExtResource("3")
+dismember = ExtResource("2")
+behaviour = &"frostbound"
+min_round = 4
+spawn_weight = 0.35
+speed_multiplier = 0.7
+health_multiplier = 1.2

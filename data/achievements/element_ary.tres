@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"element_ary"
+title = "Elementary"
+description = "500 elemental kills"
+tier = 1
+stat = &"element_kills"
+goal = 500
+reward = &"card_element_ary"
+order = 29

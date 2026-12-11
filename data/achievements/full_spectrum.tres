@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"full_spectrum"
+title = "Full Spectrum"
+description = "Kill with all five elements in one mission"
+tier = 2
+stat = &"best_elements_run"
+goal = 5
+reward = &"card_full_spectrum"
+order = 21

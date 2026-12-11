@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glass_survivor"
+title = "Stone Thrower"
+description = "Reach round 20 in the Glasshouse"
+tier = 2
+stat = &"round_glasshouse"
+goal = 20
+reward = &"card_glass_survivor"
+order = 75

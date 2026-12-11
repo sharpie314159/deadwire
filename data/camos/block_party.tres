@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"block_party"
+display_name = "Block Party"
+pattern = 3
+base = Color(0.2, 0.24, 0.2, 1)
+accent = Color(0.1, 0.14, 0.12, 1)
+detail = Color(0.34, 0.36, 0.26, 1)
+metallic = 0.0
+requirement = &"headshots"
+amount = 25
+order = 3

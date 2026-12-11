@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"collector"
+title = "Collector"
+description = "Own 8 implants"
+tier = 1
+stat = &"implants_owned"
+goal = 8
+reward = &"card_collector"
+order = 25

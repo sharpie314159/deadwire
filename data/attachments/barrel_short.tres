@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="AttachmentData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/attachment_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("2")
+stat_id = &"weapon.aim_time"
+op = 1
+value = -0.12
+source_type = 4
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("2")
+stat_id = &"weapon.falloff_start"
+op = 1
+value = -0.25
+source_type = 4
+
+[sub_resource type="Resource" id="m2"]
+script = ExtResource("2")
+stat_id = &"weapon.falloff_end"
+op = 1
+value = -0.2
+source_type = 4
+
+[sub_resource type="Resource" id="m3"]
+script = ExtResource("2")
+stat_id = &"weapon.spread_degrees"
+op = 1
+value = 0.15
+source_type = 4
+
+[resource]
+script = ExtResource("1")
+id = &"barrel_short"
+display_name = "Short barrel"
+slot = &"barrel"
+cost = 1
+unlock_level = 2
+modifiers = Array[ExtResource("2")]([SubResource("m0"), SubResource("m1"), SubResource("m2"), SubResource("m3")])

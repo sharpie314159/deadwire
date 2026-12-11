@@ -110,7 +110,7 @@ bpy.ops.export_scene.gltf(
     export_normals=True,
     export_tangents=False,
     export_materials="EXPORT",
-    export_image_format="AUTO",
+    export_image_format="NONE",     # the post-import script supplies the shared materials
     export_animations=True,
     export_skins=True,
     export_morph=False,
@@ -118,7 +118,7 @@ bpy.ops.export_scene.gltf(
     export_lights=False,
 )
 ```
-Verify parameter names against the installed Blender version's exporter on first use; record any differences here.
+All parameter names above were checked against the Blender 5.2.3 exporter. Models do not embed the palette image; `tools/godot/post_import.gd` swaps `mat_palette` and `mat_palette_emissive` for the shared Godot materials. A mesh with any glowing face uses the emissive material for all faces (one surface, one draw call).
 
 ## 4. Godot import
 
@@ -133,7 +133,7 @@ Verify parameter names against the installed Blender version's exporter on first
 ## 5. Collision
 
 - Use Godot's glTF name suffixes: `-col` (trimesh static body), `-convcol` (convex), `-colonly` (collision only, no mesh). Map geometry uses simplified `-colonly` boxes, not render meshes.
-- Enemy hitboxes are **not** exported from Blender; they are `Area3D` shapes in the Godot enemy scene attached to `BoneAttachment3D`s (head, torso, limbs, armour plates). One hitbox per severable part.
+- Enemy hitboxes are **not** exported from Blender; they are `Area3D` shapes in the Godot enemy scene (head, torso, limbs, armour plates), one per severable part. They are posed by the simulation (standing or crawling), **not** attached to animated bones, so animation level-of-detail and the renderer can never change what a shot hits (replays depend on this).
 
 ## 6. Rigging and animation
 
@@ -202,7 +202,7 @@ Enemies must support limb and chunk loss with **one draw call per enemy** (archi
 
 - **One skinned mesh per enemy** (per LOD), with **rigid weights**: each body part is 100% weighted to its own bone, no blending across joints. Low-poly flat shading hides the stiffness and it lets Godot collapse a part by scaling its bone to zero.
 - **Dismemberment bones** (on top of the base humanoid rig): `jaw`, `crown` (head chunks), `forearm`/`upper_arm`/`shin`/`thigh` already separate per side, and `plate_head`, `plate_chest`, `plate_arm.L/R` for Plated Husks. Up to ~28 bones.
-- **Stump caps:** for every severable joint, the build script exports a tiny closed cap mesh named `<Name>_cap_<joint>` (flat-coloured, with exposed cyber parts or wires in the palette). They are separate objects, parented to the parent bone, hidden by default and instanced by the game only when a part is severed.
+- **Stump caps:** for every severable joint, the build script exports a tiny closed cap mesh named `<Name>_cap_<joint>` (flat-coloured, with exposed cyber parts or wires in the palette). They are separate objects, skinned rigidly to the parent bone, hidden by default and instanced by the game only when a part is severed.
 - **Chunks:** a shared chunk library at `assets/models/gore/` built by `tools/blender/enemies/build_chunks.py`: `chunk_arm`, `chunk_forearm`, `chunk_leg`, `chunk_foot`, `chunk_head_a/b/c`, `chunk_torso`, `chunk_plate`, `shard_small`. Each ≤ 150 tris, palette-textured, one version with flesh swatches and one with chrome swatches.
 - **Damage states:** a second palette row ("damaged": charred, frosted, wet) is selected by a shader parameter, not by a different mesh. Wound glow (exposed cyber parts, sparks) is emissive on dedicated faces marked in vertex colour.
 - **LOD rule:** LOD0, LOD1 and LOD2 must use identical bone names and bone hierarchy so a severed part stays severed at every LOD.
@@ -239,7 +239,9 @@ Enemies must support limb and chunk loss with **one draw call per enemy** (archi
 
 ## 9. Non-3D assets
 
-- **UI:** vector-ish flat UI built in Godot (`Theme` resource), fonts under OFL licence.
+- **UI:** flat neon UI built in Godot from one Theme made in code (`NeonTheme`, architecture doc §5.22); icons and meters are drawn in code. Fonts are OFL only (Chakra Petch now), each with its licence file and a line in `assets/fonts/CREDITS.md`.
+- **Cyberware and skill icons:** `assets/ui/icons/cyberware/<id>.png` and `assets/ui/icons/skills/<id>.png` (256 px, mipmapped) are drawn by `tools/icons/build_icons.tscn` (`python tools/run.py icons`, then `import`). Each icon is rendered at 1024 px: a plate (`IconPlate`: cut square for implants, octagon for skill nodes, in the slot or branch colour, with seeded circuit traces and a scale ring), a glyph layer (rim plus the item's glyph, every stroke with a hot white core) and two bloom passes (`icon_premul.gdshader`), then scaled down 4x. Glyphs are hand-written per id in `cyberware_glyphs.gd` and `skill_glyphs.gd` from shared motifs in `icon_motifs.gd`; ranked skill nodes (`*2`) reuse their first rank's glyph with rank pips. Marks added from data: a bolt for implants with an active ability, a spark for skill nodes that unlock a rule (`perk`), a fork for either-or choices. A new implant or node without a glyph renders a chip stand-in and the builder warns; `tests/unit/test_ui_icons.gd` fails if any implant or node has no icon file. The builder needs a renderer, so it is not part of `all`.
+- **Brand art:** `assets/ui/brand/` holds Isaac's logo (`logo_full.png`), icon mark (`icon_mark.png`, also the project icon) and title backdrop (`menu_backdrop.png`). These are 2D art supplied by Isaac, not generated, so the "every asset from a script" rule for `.glb` files does not cover them; keep the originals unedited (black is keyed out by `ui_key_black.gdshader`).
 - **VFX:** Godot `GPUParticles3D` with simple quad/low-poly meshes in palette colours; dissolve and emissive via small shaders in `assets/shaders/`.
 - **Audio:** CC0 placeholders for now; record every source and licence in `assets/audio/CREDITS.md`. Original music and SFX are generated later by scripts under `tools/audio/` (milestone M9).
 - **Icons** (cyberware, power-ups): render from Blender with an orthographic camera to PNG, or draw as SVG.

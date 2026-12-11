@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"redline"
+display_name = "Redline"
+pattern = 6
+base = Color(0.1, 0.0, 0.0, 1)
+accent = Color(1.0, 0.1, 0.05, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.2
+requirement = &"overclocked_kills"
+amount = 150
+order = 29

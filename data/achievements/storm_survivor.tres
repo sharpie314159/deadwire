@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"storm_survivor"
+title = "Weathered"
+description = "Reach round 20 on Helipad 9"
+tier = 2
+stat = &"round_helipad_9"
+goal = 20
+reward = &"card_storm_survivor"
+order = 69

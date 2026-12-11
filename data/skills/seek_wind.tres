@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillNodeData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/skill_node_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("2")
+stat_id = &"move.sprint_stamina"
+op = 1
+value = 0.12
+source_type = 2
+
+[resource]
+script = ExtResource("1")
+id = &"seek_wind"
+display_name = "Explorer"
+description = "Sprint 12% longer"
+branch = &"seeker"
+order = 406
+cost = 1
+chips = 0
+requires = &"seek_feet"
+choice_group = &""
+modifiers = Array[ExtResource("2")]([SubResource("m0")])
+perk = &""

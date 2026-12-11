@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/quest_step_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/weapons/weapon_static_lance.tres" id="4"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2")
+id = &"parts"
+hint = "Salvage the coil, emitter and grip"
+kind = 0
+triggers = Array[StringName]([&"lance_coil", &"lance_emitter", &"lance_grip"])
+defend_seconds = 60.0
+needs_power = false
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+id = &"assemble"
+hint = "Assemble the lance in the substation"
+kind = 0
+triggers = Array[StringName]([&"lance_bench"])
+defend_seconds = 60.0
+needs_power = true
+
+[resource]
+script = ExtResource("1")
+id = &"static_lance"
+title = "Static Lance"
+is_main = false
+steps = Array[ExtResource("2")]([SubResource("s0"), SubResource("s1")])
+reward_weapon = ExtResource("4")

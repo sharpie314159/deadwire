@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hands_free"
+title = "Hands Free"
+description = "Clear a round past 10 without firing a shot"
+tier = 2
+stat = &"no_gun_rounds"
+goal = 1
+reward = &"card_hands_free"
+order = 24

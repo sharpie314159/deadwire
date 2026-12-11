@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rain_comb"
+display_name = "Rain Comb"
+pattern = 4
+base = Color(0.1, 0.14, 0.22, 1)
+accent = Color(0.4, 0.6, 0.9, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.2
+requirement = &"kills"
+amount = 750
+order = 21

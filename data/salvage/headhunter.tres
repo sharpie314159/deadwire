@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[resource]
+script = ExtResource("card")
+id = &"headhunter"
+title = "Headhunter"
+description = "Headshot kills put 3 rounds back"
+rarity = 1
+max_stacks = 2
+tags = PackedStringArray("Crit")
+effect = &"headhunter"
+amount = 3.0

@@ -1,0 +1,171 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/presentation/title_screen.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/presentation/settings_panel.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/brand/menu_backdrop.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/brand/logo_full.png" id="4"]
+[ext_resource type="Shader" path="res://assets/shaders/ui_key_black.gdshader" id="5"]
+
+[sub_resource type="Gradient" id="Gradient_shade"]
+offsets = PackedFloat32Array(0, 0.38, 0.75, 1)
+colors = PackedColorArray(0.0235, 0.039, 0.0745, 0.96, 0.0235, 0.039, 0.0745, 0.8, 0.0235, 0.039, 0.0745, 0.25, 0.0235, 0.039, 0.0745, 0.1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shade"]
+gradient = SubResource("Gradient_shade")
+width = 256
+height = 4
+
+[sub_resource type="Gradient" id="Gradient_floor"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.0235, 0.039, 0.0745, 0, 0.0235, 0.039, 0.0745, 0.9)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_floor"]
+gradient = SubResource("Gradient_floor")
+width = 4
+height = 128
+fill_to = Vector2(0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_logo"]
+atlas = ExtResource("4")
+region = Rect2(0, 250, 1672, 490)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_key"]
+shader = ExtResource("5")
+shader_parameter/gain = 3.0
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_shade")
+expand_mode = 1
+
+[node name="Floor" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -260.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_floor")
+expand_mode = 1
+
+[node name="Column" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 980.0
+grow_vertical = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="Items" type="VBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Logo" type="TextureRect" parent="Column/Items"]
+material = SubResource("ShaderMaterial_key")
+custom_minimum_size = Vector2(760, 223)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Column/Items"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Tagline" type="Label" parent="Column/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "//  STRAIN G IS ON THE WIRE.  HOLD THE LINE."
+
+[node name="Gap" type="Control" parent="Column/Items"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="Menu" type="VBoxContainer" parent="Column/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="PlayButton" type="Button" parent="Column/Items/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleMenuButton"
+text = "PLAY"
+alignment = 0
+
+[node name="GunsmithButton" type="Button" parent="Column/Items/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleMenuButton"
+text = "GUNSMITH"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Column/Items/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleMenuButton"
+text = "SETTINGS"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="Column/Items/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleMenuButton"
+text = "QUIT"
+alignment = 0
+
+[node name="SettingsPanel" type="VBoxContainer" parent="Column/Items"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("2")
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -70.0
+offset_right = -48.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+theme_override_constants/separation = 24
+
+[node name="Build" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"

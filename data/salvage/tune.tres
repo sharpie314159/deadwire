@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[resource]
+script = ExtResource("card")
+id = &"tune"
+title = "Field Surgery"
+description = "Raise one implant a tier"
+rarity = 1
+max_stacks = 2
+effect = &"upgrade"
+amount = 1.0

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("mod")
+stat_id = &"player.max_health"
+op = 0
+value = 60.0
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("mod")
+stat_id = &"move.walk_speed"
+op = 1
+value = -0.12
+
+[sub_resource type="Resource" id="m2"]
+script = ExtResource("mod")
+stat_id = &"move.sprint_speed"
+op = 1
+value = -0.12
+
+[resource]
+script = ExtResource("card")
+id = &"lead_boots"
+title = "Lead Boots"
+description = "+60 maximum health, -12% movement"
+rarity = 1
+max_stacks = 1
+curse = true
+modifiers = Array[ExtResource("mod")]([SubResource("m0"), SubResource("m1"), SubResource("m2")])

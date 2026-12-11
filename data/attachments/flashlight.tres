@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttachmentData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/attachment_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/attachments/attachment_flashlight.glb" id="3"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("2")
+stat_id = &"weapon.aim_time"
+op = 1
+value = 0.04
+source_type = 4
+
+[resource]
+script = ExtResource("1")
+id = &"flashlight"
+display_name = "Flashlight"
+slot = &"underbarrel"
+cost = 1
+unlock_level = 1
+modifiers = Array[ExtResource("2")]([SubResource("m0")])
+model = ExtResource("3")

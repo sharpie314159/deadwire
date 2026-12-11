@@ -1,15 +1,6 @@
-# Godot
 .godot/
-*.translation
-export_presets.cfg
-build/
-# Blender and tools
 tools/blender/out/
 tools/blender/previews/
+__pycache__/
 tools/paths.local.json
-*.blend1
-# OS / editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+build/

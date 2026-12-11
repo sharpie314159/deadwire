@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CamoData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/camo_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"street_grey"
+display_name = "Street Grey"
+pattern = 0
+base = Color(0.42, 0.44, 0.48, 1)
+accent = Color(0.3, 0.32, 0.36, 1)
+detail = Color(0, 0, 0, 1)
+metallic = 0.0
+requirement = &"level"
+amount = 3
+order = 31

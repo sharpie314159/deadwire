@@ -1,0 +1,209 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/enemy_sim.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/actors/enemy_brain.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/actors/health_component.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/actors/hitbox_component.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/presentation/husk_visual.gd" id="5"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/enemy_hauler.glb" id="6"]
+[ext_resource type="Script" path="res://scripts/actors/dismember_component.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/presentation/enemy_audio.gd" id="8"]
+
+[sub_resource type="BoxShape3D" id="head"]
+size = Vector3(0.32, 0.32, 0.32)
+
+[sub_resource type="BoxShape3D" id="torso"]
+size = Vector3(0.66, 0.72, 0.5)
+
+[sub_resource type="BoxShape3D" id="upper_arm"]
+size = Vector3(0.15, 0.17, 0.32)
+
+[sub_resource type="BoxShape3D" id="forearm"]
+size = Vector3(0.14, 0.15, 0.36)
+
+[sub_resource type="BoxShape3D" id="thigh"]
+size = Vector3(0.18, 0.42, 0.2)
+
+[sub_resource type="BoxShape3D" id="shin"]
+size = Vector3(0.17, 0.46, 0.2)
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.35
+height = 1.8
+
+[node name="Hauler" type="CharacterBody3D" node_paths=PackedStringArray("health", "brain", "hitboxes", "agent", "dismember", "shape")]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1")
+health = NodePath("Health")
+brain = NodePath("Brain")
+hitboxes = NodePath("Hitboxes")
+agent = NodePath("Agent")
+dismember = NodePath("Parts")
+shape = NodePath("Shape")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Parts" type="Node" parent="."]
+script = ExtResource("7")
+
+[node name="Brain" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("2")
+enemy = NodePath("..")
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.4
+target_desired_distance = 0.5
+path_height_offset = 0.5
+
+[node name="Visual" type="Node3D" parent="." node_paths=PackedStringArray("enemy", "brain", "model")]
+script = ExtResource("5")
+enemy = NodePath("..")
+brain = NodePath("../Brain")
+model = NodePath("Model")
+
+[node name="Model" parent="Visual" instance=ExtResource("6")]
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("enemy", "brain")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("8")
+enemy = NodePath("..")
+brain = NodePath("../Brain")
+pitch = 0.55
+
+[node name="Hitboxes" type="Node3D" parent="."]
+
+[node name="Head" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.67, -0.04)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"head"
+location = &"head"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/Head"]
+shape = SubResource("head")
+
+[node name="Torso" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"torso"
+location = &"torso"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/Torso"]
+shape = SubResource("torso")
+
+[node name="UpperArmLeft" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.38, -0.14)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"arm"
+location = &"upper_arm_l"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/UpperArmLeft"]
+shape = SubResource("upper_arm")
+
+[node name="ForearmLeft" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 1.36, -0.46)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"arm"
+location = &"forearm_l"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/ForearmLeft"]
+shape = SubResource("forearm")
+
+[node name="ThighLeft" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.69, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"leg"
+location = &"thigh_l"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/ThighLeft"]
+shape = SubResource("thigh")
+
+[node name="ShinLeft" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.25, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"leg"
+location = &"shin_l"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/ShinLeft"]
+shape = SubResource("shin")
+
+[node name="UpperArmRight" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.38, -0.14)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"arm"
+location = &"upper_arm_r"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/UpperArmRight"]
+shape = SubResource("upper_arm")
+
+[node name="ForearmRight" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 1.36, -0.46)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"arm"
+location = &"forearm_r"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/ForearmRight"]
+shape = SubResource("forearm")
+
+[node name="ThighRight" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.69, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"leg"
+location = &"thigh_r"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/ThighRight"]
+shape = SubResource("thigh")
+
+[node name="ShinRight" type="Area3D" parent="Hitboxes" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.25, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+part = &"leg"
+location = &"shin_r"
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hitboxes/ShinRight"]
+shape = SubResource("shin")

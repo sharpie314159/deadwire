@@ -1,0 +1,607 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_map.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_av.glb" id="2"]
+[ext_resource type="Script" path="res://scripts/presentation/av_livery.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/systems/mission_console.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/presentation/map_holograms.gd" id="5"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_console.glb" id="6"]
+[ext_resource type="Script" path="res://scripts/systems/service_portal.gd" id="7"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_stall.glb" id="8"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_arcade.glb" id="9"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_kiosk.glb" id="10"]
+[ext_resource type="Script" path="res://scripts/systems/hub_talker.gd" id="11"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_civilian_b.glb" id="12"]
+[ext_resource type="Script" path="res://scripts/systems/hidden_figurine.gd" id="13"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_neon_cat.glb" id="14"]
+[ext_resource type="Script" path="res://scripts/systems/parkour_course.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/presentation/hub_walker.gd" id="16"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_civilian_a.glb" id="17"]
+[ext_resource type="PackedScene" path="res://assets/models/props/prop_civilian_c.glb" id="18"]
+[ext_resource type="Script" path="res://scripts/presentation/map_dressing.gd" id="19"]
+
+[sub_resource type="Environment" id="Environment_night"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.4, 0.6, 1)
+ambient_light_energy = 0.8
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.1, 0.07, 0.2, 1)
+fog_density = 0.012
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_nav"]
+agent_radius = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40_0p5_32"]
+size = Vector3(40, 0.5, 32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.16, 0.18, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_40_0p5_32floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(40, 0.5, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40_1p2_0p5"]
+size = Vector3(40, 1.2, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grey"]
+albedo_color = Color(0.29, 0.32, 0.38, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_40_1p2_0p5grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(40, 1.2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40_3p5_0p5"]
+size = Vector3(40, 3.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_40_3p5_0p5grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(40, 3.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0p5_3p5_32"]
+size = Vector3(0.5, 3.5, 32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0p5_3p5_32grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(0.5, 3.5, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0p5_1p2_32"]
+size = Vector3(0.5, 1.2, 32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0p5_1p2_32grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(0.5, 1.2, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3_1p4_3"]
+size = Vector3(3, 1.4, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3_1p4_3grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(3, 1.4, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4_1p4_4"]
+size = Vector3(4, 1.4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4_1p4_4grey"]
+material = SubResource("StandardMaterial3D_grey")
+size = Vector3(4, 1.4, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
+albedo_color = Color(0.1, 0.11, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_9_0p04_8yard"]
+material = SubResource("StandardMaterial3D_yard")
+size = Vector3(9, 0.04, 8)
+
+[node name="Aerie" type="Node3D" node_paths=PackedStringArray("player_spawn", "navigation")]
+script = ExtResource("1")
+player_spawn = NodePath("PlayerSpawn")
+navigation = NodePath("Navigation")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_night")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8, -0.36, 0.48, 0, 0.8, 0.6, -0.6, -0.48, 0.64, 0, 10, 0)
+light_color = Color(0.6, 0.65, 1, 1)
+light_energy = 0.4
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_nav")
+
+[node name="Floor" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/Floor"]
+shape = SubResource("BoxShape3D_40_0p5_32")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Floor"]
+mesh = SubResource("BoxMesh_40_0p5_32floor")
+
+[node name="ParapetNorth" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -16.25)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/ParapetNorth"]
+shape = SubResource("BoxShape3D_40_1p2_0p5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/ParapetNorth"]
+mesh = SubResource("BoxMesh_40_1p2_0p5grey")
+
+[node name="ParapetSouth" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 16.25)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/ParapetSouth"]
+shape = SubResource("BoxShape3D_40_3p5_0p5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/ParapetSouth"]
+mesh = SubResource("BoxMesh_40_3p5_0p5grey")
+
+[node name="ParapetWest" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 1.75, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/ParapetWest"]
+shape = SubResource("BoxShape3D_0p5_3p5_32")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/ParapetWest"]
+mesh = SubResource("BoxMesh_0p5_3p5_32grey")
+
+[node name="ParapetEast" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0.6, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/ParapetEast"]
+shape = SubResource("BoxShape3D_0p5_1p2_32")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/ParapetEast"]
+mesh = SubResource("BoxMesh_0p5_1p2_32grey")
+
+[node name="Ledge0" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.7, -12)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/Ledge0"]
+shape = SubResource("BoxShape3D_3_1p4_3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Ledge0"]
+mesh = SubResource("BoxMesh_3_1p4_3grey")
+
+[node name="Ledge1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.7, -12.5)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Navigation/Ledge1"]
+shape = SubResource("BoxShape3D_4_1p4_4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Ledge1"]
+mesh = SubResource("BoxMesh_4_1p4_4grey")
+
+[node name="Pad" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -10)
+mesh = SubResource("BoxMesh_9_0p04_8yard")
+
+[node name="AV" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.5)
+
+[node name="Livery" type="Node" parent="." node_paths=PackedStringArray("av")]
+script = ExtResource("3")
+av = NodePath("../AV")
+
+[node name="MissionConsole" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)
+script = ExtResource("4")
+
+[node name="Holograms" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -4.5)
+script = ExtResource("5")
+
+[node name="Model" parent="MissionConsole" instance=ExtResource("6")]
+
+[node name="Sign" type="Label3D" parent="MissionConsole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "MISSIONS"
+
+[node name="Gunsmith" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -3)
+script = ExtResource("7")
+service = &"gunsmith"
+prompt_text = "open the Gunsmith"
+
+[node name="Model" parent="Gunsmith" instance=ExtResource("8")]
+
+[node name="Sign" type="Label3D" parent="Gunsmith"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "HARDLINE ARMS"
+
+[node name="Range" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -8)
+script = ExtResource("7")
+service = &"range"
+prompt_text = "use the firing range"
+
+[node name="Model" parent="Range" instance=ExtResource("8")]
+
+[node name="Sign" type="Label3D" parent="Range"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "RANGE"
+
+[node name="Clinic" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 5)
+script = ExtResource("7")
+service = &"cyberware"
+prompt_text = "see Doc Kessel"
+
+[node name="Model" parent="Clinic" instance=ExtResource("8")]
+
+[node name="Sign" type="Label3D" parent="Clinic"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "DOC KESSEL"
+
+[node name="HackVendor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 5)
+script = ExtResource("7")
+service = &"hacks"
+prompt_text = "browse hacks"
+
+[node name="Model" parent="HackVendor" instance=ExtResource("8")]
+
+[node name="Sign" type="Label3D" parent="HackVendor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "THE BROKER"
+
+[node name="Skills" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1)
+script = ExtResource("7")
+service = &"skills"
+prompt_text = "use the skill terminal"
+
+[node name="Model" parent="Skills" instance=ExtResource("6")]
+
+[node name="Sign" type="Label3D" parent="Skills"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "SKILLS"
+
+[node name="Contracts" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -3)
+script = ExtResource("7")
+service = &"contracts"
+prompt_text = "read the contracts"
+
+[node name="Model" parent="Contracts" instance=ExtResource("6")]
+
+[node name="Sign" type="Label3D" parent="Contracts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "CONTRACTS"
+
+[node name="FoodCourt" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 11)
+script = ExtResource("7")
+service = &"meal"
+prompt_text = "order a dish"
+
+[node name="Model" parent="FoodCourt" instance=ExtResource("8")]
+
+[node name="Sign" type="Label3D" parent="FoodCourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "NOODLES"
+
+[node name="Arcade" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 11)
+script = ExtResource("7")
+service = &"arcade"
+prompt_text = "play SIGNAL DODGE"
+
+[node name="Model" parent="Arcade" instance=ExtResource("9")]
+
+[node name="Sign" type="Label3D" parent="Arcade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "ARCADE"
+
+[node name="Stash" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 12)
+script = ExtResource("7")
+service = &"stash"
+prompt_text = "open your stash"
+
+[node name="Model" parent="Stash" instance=ExtResource("8")]
+
+[node name="Sign" type="Label3D" parent="Stash"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "STASH"
+
+[node name="Trophies" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 12)
+script = ExtResource("7")
+service = &"trophies"
+prompt_text = "look over your trophies"
+
+[node name="Model" parent="Trophies" instance=ExtResource("10")]
+
+[node name="Sign" type="Label3D" parent="Trophies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "TROPHIES"
+
+[node name="Settings" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 12)
+script = ExtResource("7")
+service = &"settings"
+prompt_text = "change settings"
+
+[node name="Model" parent="Settings" instance=ExtResource("10")]
+
+[node name="Sign" type="Label3D" parent="Settings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "SETTINGS"
+
+[node name="FastTravel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 11)
+script = ExtResource("7")
+service = &"av"
+prompt_text = "go to the AV"
+
+[node name="Model" parent="FastTravel" instance=ExtResource("10")]
+
+[node name="Sign" type="Label3D" parent="FastTravel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 64
+outline_size = 12
+modulate = Color(0.4, 0.95, 1, 1)
+text = "TO THE AV"
+
+[node name="Dealer" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -1.5)
+script = ExtResource("11")
+speaker = "Rook"
+lines = PackedStringArray("Parts cost budget. Nothing here is free of a catch.", "Use a gun and it opens up for you. Levels, kid.", "Elemental rounds. Match the weakness or waste them.")
+impressed_line = "Fifteen rounds out there? Take better care of my guns."
+
+[node name="Model" parent="Dealer" instance=ExtResource("12")]
+
+[node name="Doc" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 6.5)
+script = ExtResource("11")
+speaker = "Doc Kessel"
+lines = PackedStringArray("Load is how much chrome your body forgives.", "Too much and you will hear the Static. I charge to quiet it.", "Actives sit on Z, X and C.")
+impressed_line = ""
+
+[node name="Model" parent="Doc" instance=ExtResource("12")]
+
+[node name="Broker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 6.5)
+script = ExtResource("11")
+speaker = "The Broker"
+lines = PackedStringArray("Programs go in your Cortex. Three slots, choose well.", "Arc Jolt makes a Capacitor very unhappy.")
+impressed_line = ""
+
+[node name="Model" parent="Broker" instance=ExtResource("12")]
+
+[node name="Pilot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -7)
+script = ExtResource("11")
+speaker = "Vesh"
+lines = PackedStringArray("Console picks the job. I just fly.", "Lantern Row first. Find the power switch before anything.")
+impressed_line = "They are saying your name on the Row."
+
+[node name="Model" parent="Pilot" instance=ExtResource("12")]
+
+[node name="Cook" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 12.5)
+script = ExtResource("11")
+speaker = "Mother Oda"
+lines = PackedStringArray("Eat. One dish, one flight.", "The cats up here like being petted.")
+impressed_line = ""
+
+[node name="Model" parent="Cook" instance=ExtResource("12")]
+
+[node name="Cat_roof" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1.45, -13)
+script = ExtResource("13")
+figurine_id = "roof"
+
+[node name="Model" parent="Cat_roof" instance=ExtResource("14")]
+
+[node name="Cat_stall" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 14)
+script = ExtResource("13")
+figurine_id = "stall"
+
+[node name="Model" parent="Cat_stall" instance=ExtResource("14")]
+
+[node name="Cat_pad" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -15)
+script = ExtResource("13")
+figurine_id = "pad"
+
+[node name="Model" parent="Cat_pad" instance=ExtResource("14")]
+
+[node name="ParkourCourse" type="Node3D" parent="."]
+script = ExtResource("15")
+
+[node name="Point0" type="Marker3D" parent="ParkourCourse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -10)
+
+[node name="Point1" type="Marker3D" parent="ParkourCourse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, -11)
+
+[node name="Point2" type="Marker3D" parent="ParkourCourse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.4, -12)
+
+[node name="Point3" type="Marker3D" parent="ParkourCourse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -6)
+
+[node name="Point4" type="Marker3D" parent="ParkourCourse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -7)
+
+[node name="Point5" type="Marker3D" parent="ParkourCourse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -10.5)
+
+[node name="Walker0" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
+script = ExtResource("16")
+target = Vector3(-8, 0, -6)
+
+[node name="Model" parent="Walker0" instance=ExtResource("17")]
+
+[node name="Walker1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -2)
+script = ExtResource("16")
+target = Vector3(8, 0, 6)
+
+[node name="Model" parent="Walker1" instance=ExtResource("12")]
+
+[node name="Walker2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 14)
+script = ExtResource("16")
+target = Vector3(7, 0, 14)
+
+[node name="Model" parent="Walker2" instance=ExtResource("18")]
+
+[node name="Walker3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -12)
+script = ExtResource("16")
+target = Vector3(-9, 0, -12)
+
+[node name="Model" parent="Walker3" instance=ExtResource("17")]
+
+[node name="Walker4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+script = ExtResource("16")
+target = Vector3(2, 0, 3)
+
+[node name="Model" parent="Walker4" instance=ExtResource("12")]
+
+[node name="Walker5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 2)
+script = ExtResource("16")
+target = Vector3(18, 0, 2)
+
+[node name="Model" parent="Walker5" instance=ExtResource("18")]
+
+[node name="Walker6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 1)
+script = ExtResource("16")
+target = Vector3(-10, 0, 10)
+
+[node name="Model" parent="Walker6" instance=ExtResource("17")]
+
+[node name="Walker7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 6)
+script = ExtResource("16")
+target = Vector3(-4, 0, 5)
+
+[node name="Model" parent="Walker7" instance=ExtResource("12")]
+
+[node name="Glow0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 3.2, 0)
+light_color = Color(1, 0.17, 0.84, 1)
+light_energy = 1.6
+omni_range = 11.0
+
+[node name="Glow1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.2, 0)
+light_color = Color(0.16, 0.89, 0.95, 1)
+light_energy = 1.6
+omni_range = 11.0
+
+[node name="Glow2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -10)
+light_color = Color(1, 0.65, 0.19, 1)
+light_energy = 1.6
+omni_range = 11.0
+
+[node name="Glow3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 10)
+light_color = Color(0.6, 0.35, 1, 1)
+light_energy = 1.6
+omni_range = 11.0
+
+[node name="Glow4" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.2, 11)
+light_color = Color(1, 0.65, 0.19, 1)
+light_energy = 1.6
+omni_range = 11.0
+
+[node name="Glow5" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.2, 11)
+light_color = Color(0.16, 0.89, 0.95, 1)
+light_energy = 1.6
+omni_range = 11.0
+
+[node name="Dressing" type="Node3D" parent="." node_paths=PackedStringArray("map", "environment")]
+script = ExtResource("19")
+map = NodePath("..")
+environment = NodePath("../WorldEnvironment")

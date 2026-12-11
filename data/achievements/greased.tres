@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"greased"
+title = "Greased"
+description = "15 slide kills in one mission"
+tier = 1
+stat = &"best_slide_run"
+goal = 15
+reward = &"card_greased"
+order = 12

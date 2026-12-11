@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"deadeye"
+title = "Deadeye"
+description = "2,000 headshot kills"
+tier = 2
+stat = &"head_kills"
+goal = 2000
+reward = &"card_deadeye"
+order = 10

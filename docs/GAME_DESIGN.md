@@ -637,13 +637,21 @@ Part health and a severed-parts bitmask live in the simulation (authoritative); 
 | 22 | Local achievements, no Steam (§27) |
 | 23 | More enemy types (§7.1), more skins and camos (§17.5) |
 
+### Build decisions (Isaac, 2026-12-10)
+- **Scope:** build the entire roadmap, through M19. Carry on past play tests without waiting.
+- **Private build.** Borrowed names stay active until a release is decided.
+- **Gore:** chunky low-poly, no realistic viscera; Full, Reduced and Off settings.
+- **Draft names** are all kept for now.
+- **Static Lance:** side-quest reward only.
+- **Audio:** scripted placeholders until the M9 audio pass.
+- **Balance and layout** not covered by the docs: Claude decides and lists the choices for review.
+- **Weapon and player-model style:** follow the Hornet (`tools/blender/weapons/build_hornet.py`).
+
 ### Still open (drafts Isaac may want to approve)
 - Leaderboards: confirm the approach in §26 (local boards and shareable score cards first; optional self-hosted server later). Decision due at M13.
 - Map names, bosses, story beats and the two endings for maps 2–5 are drafts.
-- Static Lance: confirm it is a side-quest reward only (M4).
 - Names of the world, map, enemies, bosses, weapons, cyberware and modes are drafts. Rename freely.
 - Elemental balance: the affinity multipliers and subtype list are a starting point; tune in playtesting.
-- Gore: how graphic should the Full setting get, and do you want the Off/Reduced options?
 - Controller: aim assist strength and default layout, decided at M9.
 
 ## 24. The Aerie (hub map)

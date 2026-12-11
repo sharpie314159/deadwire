@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[resource]
+script = ExtResource("card")
+id = &"bandolier"
+title = "Bandolier"
+description = "Grenades refill every round"
+rarity = 1
+max_stacks = 1
+effect = &"bandolier"
+amount = 1.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[resource]
+script = ExtResource("card")
+id = &"bounty"
+title = "Bounty Chip"
+description = "+15 points per kill"
+rarity = 0
+max_stacks = 3
+effect = &"bounty"
+amount = 15.0

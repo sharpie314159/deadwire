@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AchievementData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"untouched"
+title = "Not a Scratch"
+description = "Clear 3 rounds in a row unhurt"
+tier = 1
+stat = &"best_clean_rounds"
+goal = 3
+reward = &"card_untouched"
+order = 4

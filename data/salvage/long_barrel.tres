@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SalvageCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/salvage_card_data.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/core/stat_modifier.gd" id="mod"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("mod")
+stat_id = &"weapon.range"
+op = 1
+value = 0.25
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("mod")
+stat_id = &"weapon.falloff_start"
+op = 1
+value = 0.25
+
+[sub_resource type="Resource" id="m2"]
+script = ExtResource("mod")
+stat_id = &"weapon.falloff_end"
+op = 1
+value = 0.25
+
+[resource]
+script = ExtResource("card")
+id = &"long_barrel"
+title = "Long Barrel"
+description = "+25% range"
+rarity = 0
+max_stacks = 3
+modifiers = Array[ExtResource("mod")]([SubResource("m0"), SubResource("m1"), SubResource("m2")])
