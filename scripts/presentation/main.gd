@@ -17,6 +17,10 @@ var _music: MusicPlayer
 @onready var _title_screen: TitleScreen = %TitleScreen
 
 
+func _enter_tree() -> void:
+	NeonTheme.install()
+
+
 func _ready() -> void:
 	_music = MusicPlayer.new()
 	add_child(_music)

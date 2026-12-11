@@ -16,10 +16,14 @@ var _screens: Dictionary[String, Control] = {}
 @onready var _gunsmith_button: Button = %GunsmithButton
 @onready var _settings_button: Button = %SettingsButton
 @onready var _quit_button: Button = %QuitButton
+@onready var _tagline: Label = %Tagline
+@onready var _build: Label = %Build
 
 
 func _ready() -> void:
 	_title.text = ProjectSettings.get_setting("application/config/name")
+	var version: String = ProjectSettings.get_setting("application/config/version", "")
+	_build.text = "%s%s  //  2088" % [_title.text, "  v" + version if not version.is_empty() else ""]
 	_play_button.pressed.connect(play_requested.emit)
 	_quit_button.pressed.connect(quit_requested.emit)
 	_settings_button.pressed.connect(_show_settings.bind(true))
@@ -28,9 +32,7 @@ func _ready() -> void:
 	_add_screen("Skills", SkillPanel)
 	_add_screen("Cyberware", CyberwarePanel)
 	_add_screen("Contracts", RecordsPanel)
-	var co_op: Button = Button.new()
-	co_op.text = "Co-op"
-	co_op.add_theme_font_size_override("font_size", 36)
+	var co_op: Button = _menu_button("Co-op")
 	_menu.add_child(co_op)
 	_menu.move_child(co_op, _play_button.get_index() + 1)
 	co_op.pressed.connect(open_lobby)
@@ -46,17 +48,24 @@ func _take_focus() -> void:
 
 func _show_settings(shown: bool) -> void:
 	_menu.visible = not shown
+	_tagline.visible = not shown
 	if shown:
 		_settings.open()
 	else:
 		_settings_button.grab_focus()
 
 
+func _menu_button(title: String) -> Button:
+	var made: Button = Button.new()
+	made.text = title.to_upper()
+	made.theme_type_variation = &"TitleMenuButton"
+	made.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	return made
+
+
 ## A menu button for a screen that is built when first asked for.
 func _add_screen(title: String, kind: GDScript) -> void:
-	var entry: Button = Button.new()
-	entry.text = title
-	entry.add_theme_font_size_override("font_size", 36)
+	var entry: Button = _menu_button(title)
 	_menu.add_child(entry)
 	_menu.move_child(entry, _gunsmith_button.get_index() + 1 + _screens.size())
 	_screens[title] = null
