@@ -23,7 +23,13 @@ const LOCKED: Color = Color("47566a")
 const GOOD: Color = Color("5dffa0")
 const BAD: Color = Color("ff5468")
 
-const FONT_SIZE: int = 20
+const FONT_SIZE: int = 21
+## Chakra Petch (SIL OFL 1.1, see assets/fonts/CREDITS.md).
+const BODY_FONT: FontFile = preload("res://assets/fonts/chakra_petch/chakra_petch_regular.ttf")
+const STRONG_FONT: FontFile = preload(
+		"res://assets/fonts/chakra_petch/chakra_petch_semibold.ttf")
+const DISPLAY_FONT: FontFile = preload(
+		"res://assets/fonts/chakra_petch/chakra_petch_bold_italic.ttf")
 const CUT: int = 10
 
 static var _made: Theme
@@ -82,16 +88,14 @@ static func octagon(fill: Color, edge: Color, size: float, width: int = 3,
 static func _build() -> Theme:
 	var theme: Theme = Theme.new()
 	var body: FontVariation = FontVariation.new()
-	body.base_font = ThemeDB.fallback_font
-	var display: FontVariation = FontVariation.new()
-	display.base_font = ThemeDB.fallback_font
-	display.variation_embolden = 0.9
-	display.variation_transform = Transform2D(Vector2(1.0, 0.0), Vector2(0.24, 1.0), Vector2.ZERO)
-	display.spacing_glyph = 2
+	body.base_font = BODY_FONT
+	body.spacing_glyph = 1
 	var strong: FontVariation = FontVariation.new()
-	strong.base_font = ThemeDB.fallback_font
-	strong.variation_embolden = 0.55
+	strong.base_font = STRONG_FONT
 	strong.spacing_glyph = 1
+	var display: FontVariation = FontVariation.new()
+	display.base_font = DISPLAY_FONT
+	display.spacing_glyph = 2
 	theme.default_font = body
 	theme.default_font_size = FONT_SIZE
 
