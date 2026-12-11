@@ -28,7 +28,7 @@ Hold out against endless, escalating rounds of the Wired, people turned by a rog
 - Weather and light: rain, bloom on neon, wet-floor reflections (cheap fake by default, screen-space reflections as a High option). No volumetric fog by default.
 - Map 1 is **Lantern Row**, a multi-level night market. Five maps in total: Lantern Row, **Cold Aisle** (server farm), **Helipad 9** (rooftop storm), **Undertow** (flooded undercity) and **The Glasshouse** (executive bio-labs). See §25.
 
-**Borrowed names:** five setting terms (Night City, Biotechnica, Ripperdoc, Quickhacks, Zetatech AV) are borrowed from Cyberpunk 2077 for Isaac's private build, with original replacements ready (`CLAUDE.md` §10). Everything else in this doc is original.
+**Borrowed names:** six setting terms (Night City, Biotechnica, Ripperdoc, Quickhacks, Zetatech AV, the Blackwall) are borrowed from Cyberpunk 2077 for Isaac's private build, with original replacements ready (`CLAUDE.md` §10). Everything else in this doc is original.
 
 **Title: DEADWIRE** (confirmed by Isaac); the in-world year is **2088** and the title screen can read "DEADWIRE 2088". Before any public release, check the name for trademark clashes. Renaming remains a find-and-replace in the docs and the project name.
 
@@ -630,7 +630,7 @@ Part health and a severed-parts bitmask live in the simulation (authoritative); 
 | 15 | Year **2088**; a corporate virus leak starts the outbreak (Biotechnica, Strain G) |
 | 16 | Safe **hub map** the player loads into on Play (§24): top floors of a megabuilding with gun shop, cyberware clinic, hack-program vendor, food stands, and a rooftop AV for mission and mode select |
 | 17 | Hack programs: an active-ability category (Quickhacks, §9.9) sold by a vendor in the hub |
-| 18 | Setting names (Night City, Biotechnica, Ripperdoc, Quickhacks, Zetatech AV) borrowed from Cyberpunk 2077 for the private build only; swap table in `CLAUDE.md` §10; replace before any public release |
+| 18 | Setting names (Night City, Biotechnica, Ripperdoc, Quickhacks, Zetatech AV, and from 2026-12-11 the Blackwall) borrowed from Cyberpunk 2077 for the private build only; swap table in `CLAUDE.md` §10; replace before any public release |
 | 19 | No Steam integration |
 | 20 | **5 maps total**: Lantern Row, Cold Aisle, Helipad 9, Undertow, The Glasshouse (§25) |
 | 21 | Leaderboards: local boards plus shareable score cards with replay verification; optional self-hosted server only if wanted (§26) |

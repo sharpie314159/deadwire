@@ -96,7 +96,7 @@ blender --background --factory-startup --python tools/blender/build_all.py
 ```
 
 ### Signage and text in assets
-Neon signs and any texture or mesh text that uses a borrowed setting term (Night City, Biotechnica, Ripperdoc, Quickhack, Zetatech AV) must take its text from `data/localization/setting_names.json` (`tools/blender/lib/names.py` loads it). Never type those words directly into a Blender script. Re-running `build_all.py` after a rename regenerates all affected signs.
+Neon signs and any texture or mesh text that uses a borrowed setting term (Night City, Biotechnica, Ripperdoc, Quickhack, Zetatech AV, Blackwall) must take its text from `data/localization/setting_names.json` (`tools/blender/lib/names.py` loads it). Never type those words directly into a Blender script. Re-running `build_all.py` after a rename regenerates all affected signs.
 
 ### Export settings (in `lib/export.py`)
 

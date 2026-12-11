@@ -9,7 +9,8 @@
       "hack": "Quickhack",
       "hack_plural": "Quickhacks",
       "hack_vendor": "Quickhack Vendor",
-      "av": "Zetatech AV"
+      "av": "Zetatech AV",
+      "wall": "Blackwall"
     },
     "original": {
       "corp": "Ashgrove Biotech",
@@ -18,7 +19,8 @@
       "hack": "Subroutine",
       "hack_plural": "Subroutines",
       "hack_vendor": "Subroutine Broker",
-      "av": "Corvid"
+      "av": "Corvid",
+      "wall": "Quiet Line"
     }
   }
 }

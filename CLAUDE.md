@@ -2,7 +2,7 @@
 
 > Title: **DEADWIRE**. An original, round-based zombie survival shooter in a **cyberpunk, retro-futuristic** setting, built in **Godot 4** with a minimalist low-poly neon look. Claude Code writes the game code **and** produces every 3D asset in Blender via Python scripts. Targets **Windows and Linux**, mouse and keyboard first, gamepad planned.
 
-**Docs revision: 2026-12-11 (r5).** This file must contain §10 "Borrowed setting names". If it does not, your copy is stale: re-pull `CLAUDE.md` and `docs/` before doing anything.
+**Docs revision: 2026-12-11 (r6).** This file must contain §10 "Borrowed setting names". If it does not, your copy is stale: re-pull `CLAUDE.md` and `docs/` before doing anything.
 
 Read this file at the start of every session. Then read the doc that matches the task:
 
@@ -17,7 +17,7 @@ Read this file at the start of every session. Then read the doc that matches the
 
 ## 1. Non-negotiables
 
-1. **Original work, with one private exception for setting names.** The game is *inspired by* the round-based wave-survival genre and by cyberpunk fiction. Never copy characters, plots, maps, weapon or implant or ability names, perk names, UI, audio, music or art from any existing game (including Call of Duty: Zombies and Cyberpunk 2077). **Exception, approved by Isaac for this private project:** five setting terms are borrowed from Cyberpunk 2077 (see §10): *Night City*, *Biotechnica*, *Ripperdoc*, *Quickhack(s)*, *Zetatech AV*. They live **only** in `data/localization/setting_names.json`; no script, scene, shader or Blender script may hardcode them. They must all be replaced before any public release or sale (§10). Do not borrow any other proper noun.
+1. **Original work, with one private exception for setting names.** The game is *inspired by* the round-based wave-survival genre and by cyberpunk fiction. Never copy characters, plots, maps, weapon or implant or ability names, perk names, UI, audio, music or art from any existing game (including Call of Duty: Zombies and Cyberpunk 2077). **Exception, approved by Isaac for this private project:** six setting terms are borrowed from Cyberpunk 2077 (see §10): *Night City*, *Biotechnica*, *Ripperdoc*, *Quickhack(s)*, *Zetatech AV*, *the Blackwall*. They live **only** in `data/localization/setting_names.json`; no script, scene, shader or Blender script may hardcode them. They must all be replaced before any public release or sale (§10). Do not borrow any other proper noun.
 2. **First-person now, third-person later.** No gameplay code may assume a first-person camera. The camera is a swappable view of the player, not part of the player's logic.
 3. **Single-player now, multiplayer later.** Game rules live in authoritative, presentation-free code. Input becomes *commands*; state changes go through one simulation layer. No hard singletons that represent "the player" (there may be many players later). See `docs/TECHNICAL_ARCHITECTURE.md` §2.
 4. **Static typing everywhere in GDScript.** Every variable, parameter and return type is typed. Treat untyped-declaration warnings as errors (project setting, see architecture doc §4).
@@ -184,7 +184,7 @@ Do not re-open these without asking.
 
 ## 10. Borrowed setting names (private project only)
 
-Isaac approved using these five setting terms from Cyberpunk 2077 while the game is private (Isaac and a few friends). Everything else stays original: mechanics, story, characters, maps, weapons, implants, abilities, art, audio. Each term has a ready original replacement.
+Isaac approved using these six setting terms (the Blackwall added 2026-12-11) from Cyberpunk 2077 while the game is private (Isaac and a few friends). Everything else stays original: mechanics, story, characters, maps, weapons, implants, abilities, art, audio. Each term has a ready original replacement.
 
 | Key | Borrowed (active now) | Original replacement | Where it appears |
 |---|---|---|---|
@@ -193,11 +193,12 @@ Isaac approved using these five setting terms from Cyberpunk 2077 while the game
 | `clinic` | Ripperdoc | Chrome Clinic | The implant shop and in-match clinics, UI, signage |
 | `hack`, `hack_plural`, `hack_vendor` | Quickhack(s), Quickhack Vendor | Subroutine(s), Subroutine Broker | Hack programs, vendor stall, UI |
 | `av` | Zetatech AV | Corvid | The rooftop vehicle and its mission console |
+| `wall` | Blackwall | Quiet Line | The quarantine firewall around the sealed districts' networks (`docs/STORY.md` §3); lore, logs, UI, signage |
 
 **Rules**
-1. All five live in `data/localization/setting_names.json` (keys `corp`, `city`, `clinic`, `hack`, `hack_plural`, `hack_vendor`, `av`) with two sets: `borrowed` (active) and `original`. Switching `active` to `original` renames the whole game.
+1. All six live in `data/localization/setting_names.json` (keys `corp`, `city`, `clinic`, `hack`, `hack_plural`, `hack_vendor`, `av`, `wall`) with two sets: `borrowed` (active) and `original`. Switching `active` to `original` renames the whole game.
 2. Code and scenes reference names by key (`Names.get(&"clinic")`), never by text. Class and file names stay neutral (`ClinicUI`, `HackBrokerUI`, `hub_av.tscn`).
 3. Blender scripts that make neon signs or textures with these words read the same JSON, so signage re-renders with one command.
 4. The docs use the borrowed names for readability; the table above is the translation.
 5. **Before any public release, sale, store page, trailer or distribution beyond Isaac's private group:** set `active` to `original`, rebuild assets and signage, search the repo for the borrowed terms (the lint test must pass), update the docs, and check the title and every remaining name for trademark conflicts. This is a release blocker.
-6. Do not extend the exception. Never borrow other names, characters, implants, abilities, factions, locations or lines from Cyberpunk 2077 even in the private build.
+6. Do not extend the exception without Isaac's say-so (Isaac added the Blackwall on 2026-12-11; only the name is borrowed, its role in DEADWIRE is original). Never borrow other names, characters, implants, abilities, factions, locations or lines from Cyberpunk 2077 even in the private build.
