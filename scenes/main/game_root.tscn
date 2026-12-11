@@ -315,7 +315,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.6)
+color = Color(0.0235, 0.039, 0.0745, 0.82)
 
 [node name="Center" type="CenterContainer" parent="UI/PauseMenu"]
 layout_mode = 1
@@ -325,32 +325,42 @@ anchor_bottom = 1.0
 
 [node name="PauseItems" type="VBoxContainer" parent="UI/PauseMenu/Center"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 8
+
+[node name="PausedTitle" type="Label" parent="UI/PauseMenu/Center/PauseItems"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "PAUSED"
 
 [node name="ResumeButton" type="Button" parent="UI/PauseMenu/Center/PauseItems"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Resume"
+theme_type_variation = &"TitleMenuButton"
+text = "RESUME"
+alignment = 0
 
 [node name="PauseSettingsButton" type="Button" parent="UI/PauseMenu/Center/PauseItems"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Settings"
+theme_type_variation = &"TitleMenuButton"
+text = "SETTINGS"
+alignment = 0
 
 [node name="PauseHubButton" type="Button" parent="UI/PauseMenu/Center/PauseItems"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Return to hub"
+theme_type_variation = &"TitleMenuButton"
+text = "RETURN TO HUB"
+alignment = 0
 
 [node name="QuitToTitleButton" type="Button" parent="UI/PauseMenu/Center/PauseItems"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Quit to title"
+theme_type_variation = &"TitleMenuButton"
+text = "QUIT TO TITLE"
+alignment = 0
 
 [node name="PauseSettings" type="VBoxContainer" parent="UI/PauseMenu/Center"]
 unique_name_in_owner = true
