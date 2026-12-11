@@ -10,6 +10,9 @@ signal node_focused(id: StringName)
 enum State { LOCKED, OPEN, UNLOCKED, EQUIPPED }
 
 const NODE_SIZE: float = 104.0
+## How bright a node's icon is in each state: locked, open, unlocked, equipped.
+const ICON_SHADE: Array[Color] = [Color(0.35, 0.38, 0.45, 0.8), Color(0.7, 0.72, 0.8, 1.0),
+		Color(1, 1, 1, 1), Color(1.15, 1.15, 1.15, 1)]
 
 var tint: Color = NeonTheme.CYAN
 
@@ -37,11 +40,33 @@ func show_branch(nodes: Array[SkillNodeData], states: Dictionary[StringName, Sta
 		var made: Button = Button.new()
 		made.custom_minimum_size = Vector2(NODE_SIZE, NODE_SIZE)
 		made.size = made.custom_minimum_size
-		made.text = node.display_name
-		made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		made.clip_text = true
-		made.add_theme_font_size_override(&"font_size", 14)
-		_style(made, _states.get(node.id, State.LOCKED))
+		var state: State = _states.get(node.id, State.LOCKED)
+		var art: Texture2D = GameIcons.skill(node.id)
+		if art == null:
+			made.text = node.display_name
+			made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			made.clip_text = true
+			made.add_theme_font_size_override(&"font_size", 14)
+		else:
+			made.tooltip_text = node.display_name
+			var picture: TextureRect = GameIcons.overlay(art, made)
+			picture.modulate = ICON_SHADE[state]
+			var holder: CenterContainer = CenterContainer.new()
+			holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			holder.position = Vector2(-50.0, NODE_SIZE + 4.0)
+			holder.size = Vector2(NODE_SIZE + 100.0, 22.0)
+			made.add_child(holder)
+			var caption: Label = UiKit.label(node.display_name, &"HintLabel", holder)
+			# A dark tab behind the name so connector lines don't run through it.
+			var tab: StyleBoxFlat = StyleBoxFlat.new()
+			tab.bg_color = Color(NeonTheme.DEEP, 0.92)
+			tab.content_margin_left = 6.0
+			tab.content_margin_right = 6.0
+			caption.add_theme_stylebox_override(&"normal", tab)
+			caption.add_theme_color_override(&"font_color", Color.WHITE if state ==
+					State.EQUIPPED else NeonTheme.TEXT if state == State.UNLOCKED
+					else NeonTheme.MUTED)
+		_style(made, state, art != null)
 		made.pressed.connect(node_pressed.emit.bind(node.id))
 		made.focus_entered.connect(node_focused.emit.bind(node.id))
 		add_child(made)
@@ -58,7 +83,7 @@ func first_button() -> Button:
 	return null if _nodes.is_empty() else _buttons.get(_nodes[0].id)
 
 
-func _style(button: Button, state: State) -> void:
+func _style(button: Button, state: State, pictured: bool = false) -> void:
 	var edge: Color = tint
 	var fill: Color = Color(NeonTheme.INSET, 0.95)
 	var text: Color = NeonTheme.TEXT
@@ -76,13 +101,22 @@ func _style(button: Button, state: State) -> void:
 			fill = Color(tint, 0.3)
 			text = Color.WHITE
 			glow = 0.55
+	if pictured:
+		# The icon carries its own plate; the node only rings it to show its state.
+		fill = Color(0, 0, 0, 0)
+		edge = Color(edge, 0.0 if state == State.LOCKED or state == State.OPEN else 0.9)
 	var normal: StyleBoxFlat = NeonTheme.octagon(fill, edge, NODE_SIZE, 3, glow)
+	if pictured:
+		for side: Side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+			normal.set_expand_margin(side, 6.0)
 	var hover: StyleBoxFlat = NeonTheme.octagon(Color(tint, 0.18), tint, NODE_SIZE, 3, 0.5)
 	var focus: StyleBoxFlat = NeonTheme.octagon(Color(0, 0, 0, 0), Color.WHITE, NODE_SIZE, 2)
-	focus.expand_margin_left = 5.0
-	focus.expand_margin_right = 5.0
-	focus.expand_margin_top = 5.0
-	focus.expand_margin_bottom = 5.0
+	if pictured:
+		hover.bg_color = Color(0, 0, 0, 0)
+		for side: Side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+			hover.set_expand_margin(side, 6.0)
+	for side: Side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+		focus.set_expand_margin(side, 10.0 if pictured else 5.0)
 	for key: StringName in [&"normal", &"disabled"]:
 		button.add_theme_stylebox_override(key, normal)
 	for key: StringName in [&"hover", &"pressed", &"hover_pressed"]:

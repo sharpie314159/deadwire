@@ -28,6 +28,8 @@ var _sockets: Dictionary[StringName, HBoxContainer] = {}
 var _picker_title: Label
 var _picker: HFlowContainer
 var _card_name: Label
+## Large icon at the top of the detail card.
+var _card_art: TextureRect
 var _card_kind: Label
 var _card_text: Label
 var _card_stats: VBoxContainer
@@ -178,6 +180,11 @@ func _slot_column(columns: HBoxContainer, slots: Array[StringName]) -> VBoxConta
 func _card(row: HBoxContainer) -> void:
 	var box: VBoxContainer = UiKit.titled_panel("Implant detail", row)
 	(box.get_parent() as Control).custom_minimum_size.x = 430.0
+	_card_art = TextureRect.new()
+	_card_art.custom_minimum_size = Vector2(0.0, 190.0)
+	_card_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_card_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	box.add_child(_card_art)
 	_card_name = UiKit.label("", &"HeroLabel", box)
 	_card_name.add_theme_font_size_override(&"font_size", 34)
 	_card_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -228,13 +235,18 @@ func _fill_sockets(slot: StringName, loadout: Array) -> void:
 			fitted.size(), count]
 	for i: int in count:
 		var socket: Button = Button.new()
-		socket.custom_minimum_size = Vector2(84.0, 64.0)
+		socket.custom_minimum_size = Vector2(76.0, 76.0)
 		socket.clip_text = true
 		socket.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		socket.add_theme_font_size_override(&"font_size", 13)
 		if i < fitted.size():
 			socket.theme_type_variation = &"ChosenTile"
-			socket.text = fitted[i].display_name
+			var art: Texture2D = GameIcons.implant(fitted[i].id)
+			if art == null:
+				socket.text = fitted[i].display_name
+			else:
+				socket.tooltip_text = fitted[i].display_name
+				GameIcons.overlay(art, socket, 5.0)
 			socket.pressed.connect(_choose_slot.bind(slot, fitted[i].id))
 			socket.focus_entered.connect(_describe.bind(fitted[i].id))
 		else:
@@ -255,15 +267,23 @@ func _fill_picker(loadout: Array) -> void:
 		var tier: int = MetaProgress.tier(profile, implant.id)
 		var fitted: bool = loadout.has(String(implant.id))
 		var tile: Button = Button.new()
-		tile.custom_minimum_size = Vector2(150.0, 72.0)
+		tile.custom_minimum_size = Vector2(230.0, 84.0)
 		tile.theme_type_variation = &"ChosenTile" if fitted else &"TileButton"
 		tile.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tile.text = "%s\n%s" % [implant.display_name,
 				TIERS[tier] if tier > 0 else "LOCKED"]
+		tile.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		tile.icon = GameIcons.implant(implant.id)
+		tile.expand_icon = true
+		tile.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		tile.add_theme_constant_override(&"icon_max_width", 64)
 		if tier == 0:
 			tile.add_theme_color_override(&"font_color", NeonTheme.MUTED)
+			for key: StringName in [&"icon_normal_color", &"icon_focus_color",
+					&"icon_hover_color"]:
+				tile.add_theme_color_override(key, Color(0.5, 0.52, 0.6, 0.8))
 			var lock: NeonIcon = NeonIcon.make(NeonIcon.Kind.LOCK, NeonTheme.MUTED, 18.0)
-			lock.position = Vector2(126.0, 6.0)
+			lock.position = Vector2(206.0, 6.0)
 			tile.add_child(lock)
 		tile.set_meta(&"implant", implant.id)
 		tile.pressed.connect(_press.bind(implant.id))
@@ -326,11 +346,14 @@ func _describe(id: StringName) -> void:
 	clear(_card_actions)
 	if implant == null:
 		_card_name.text = "EMPTY SOCKET"
+		_card_art.texture = null
 		_card_kind.text = "// %s" % String(_slot).to_upper()
 		_card_text.text = "Pick an implant from the shelf below the body."
 		return
 	var profile: Dictionary = ProgressionService.profile
 	var tier: int = MetaProgress.tier(profile, id)
+	_card_art.texture = GameIcons.implant(id)
+	_card_art.modulate = Color.WHITE if tier > 0 else Color(0.55, 0.58, 0.66)
 	_card_name.text = implant.display_name.to_upper() + \
 			(" " + TIERS[tier].to_upper() if tier > 1 else "")
 	_card_kind.text = "// %s  ·  %s" % [String(implant.slot).to_upper(),

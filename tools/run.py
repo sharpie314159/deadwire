@@ -1,4 +1,4 @@
-"""Project checks. Usage: python tools/run.py [assets|import|test|smoke|all]"""
+"""Project checks. Usage: python tools/run.py [assets|icons|import|test|smoke|all]"""
 import subprocess
 import sys
 
@@ -25,6 +25,12 @@ def assets():
                     "--python", "tools/blender/build_all.py"])
 
 
+def icons():
+    # Draws with the GPU, so it needs a display (not --headless). Run it after adding an
+    # implant or skill node, then "import".
+    run("godot", ["--path", ".", "res://tools/icons/build_icons.tscn"], expect="ICONS OK")
+
+
 def import_project():
     run("godot", ["--headless", "--path", ".", "--import"])
 
@@ -41,7 +47,8 @@ def smoke():
         expect="SMOKE OK: map loaded", strict=True)
 
 
-STEPS = {"assets": [assets], "import": [import_project], "test": [test], "smoke": [smoke],
+STEPS = {"assets": [assets], "icons": [icons], "import": [import_project], "test": [test],
+         "smoke": [smoke],
          "all": [assets, import_project, test, smoke]}
 
 if __name__ == "__main__":

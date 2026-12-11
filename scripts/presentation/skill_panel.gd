@@ -27,6 +27,8 @@ var _xp_text: Label
 var _budget_bar: SegmentBar
 var _budget_text: Label
 var _card_name: Label
+## Large icon at the top of the detail card.
+var _card_art: TextureRect
 var _card_kind: Label
 var _card_text: Label
 var _card_stats: VBoxContainer
@@ -186,6 +188,11 @@ func _middle(row: HBoxContainer) -> void:
 func _card(row: HBoxContainer) -> void:
 	var box: VBoxContainer = UiKit.titled_panel("Node", row)
 	(box.get_parent() as Control).custom_minimum_size.x = 400.0
+	_card_art = TextureRect.new()
+	_card_art.custom_minimum_size = Vector2(0.0, 190.0)
+	_card_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_card_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	box.add_child(_card_art)
 	_card_name = UiKit.label("", &"HeroLabel", box)
 	_card_name.add_theme_font_size_override(&"font_size", 32)
 	_card_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -229,6 +236,8 @@ func _describe(id: StringName) -> void:
 	var equipped: Array = MetaProgress.preset(profile, "skill_presets",
 			MetaProgress.selected(profile, "skill_presets"))
 	_card_name.text = node.display_name.to_upper()
+	_card_art.texture = GameIcons.skill(id)
+	_card_art.modulate = Color.WHITE if unlocked.has(String(id)) else Color(0.6, 0.62, 0.7)
 	var status: String = "EQUIPPED" if equipped.has(String(id)) else (
 			"UNLOCKED" if unlocked.has(String(id)) else "LOCKED")
 	_card_kind.text = "// %s  ·  %s" % [String(node.branch).to_upper(), status]
